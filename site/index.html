@@ -398,7 +398,7 @@
     <p id="basemapstatus" class="hint" role="status"></p>
     <h3>Map layers</h3><div id="layers"></div>
     <h3>Destinations</h3><p class="hint">Most places on by default; cemeteries off. Symbols grow as you zoom.</p><div id="iconkey"></div>
-    <h3>Planning costs</h3><button id="useengineeringrate" class="mini" hidden>Use a $400/ft scenario</button><label class="row">Assumed dollars per mile <input id="costrate" type="number" min="0" step="50000" placeholder="Enter an assumption" aria-label="Assumed dollars per mile" style="width:140px"></label><p class="hint">Starts at the $400 per foot the PSC sheet states, applied to the route length measured here. Clear the box to show no planning estimates. Applies only to defined new routes with no source estimate, excludes site-specific engineering, and historical estimates are not current quotes.</p><h3>What the numbers mean</h3>
+    <h3>Planning costs</h3><button id="useengineeringrate" class="mini" hidden>Use $400/LF</button><label class="row">Unofficial $/LF <input id="costrate" type="number" min="0" step="25" placeholder="Enter a rate" aria-label="Unofficial dollars per linear foot" style="width:110px"></label><p class="hint">Used where there is no applicable engineering estimate. Extras excluded.</p><h3>What the numbers mean</h3>
     <div class="caveat">
       <b>Nearby homes</b> &mdash; assessor homes within a &frac14;-mile (1,320 ft) walk
       along mapped streets. Measured to the property edge; entrances are not mapped.
@@ -677,7 +677,7 @@ const candLines=(candidates.features||[]).filter(f=>f.properties.role==='candida
     residences_served:f.properties.dwelling_units,
     gain_first_sidewalk_access:f.properties.new_units_served,
     trace_method:f.properties.trace_method||'whole road',...metadata.projects[f.properties.psc_id]}}));
-const allFeatures=tracedLines.concat(candLines);
+const allFeatures=tracedLines.concat(candLines).filter(f=>!f.properties.alias_of);
 
 const phasesPresent=[...new Set(allFeatures.map(f=>phaseOf(f.properties)))];
 const typesPresent=[...new Set(allFeatures.map(f=>typeOf(f.properties)))];
@@ -751,24 +751,16 @@ function swStyleFor(f){
   return {color:CONDITION[c][0],weight:3.4,opacity:.95};
 }
 liveSidewalks.on('psc:loaded',e=>{swData=e.data;updateCondition();});
-addGroup('live-sidewalks','Existing sidewalks',liveSidewalks,true,EXISTING_SIDEWALK,true);
-
-/* Sidewalk the town has mapped that the BETA survey did not cover. BETA
-   surveyed town right of way, so most of this is outside it, but the only
-   things we actually know are that it is absent from the survey and
-   whatever the town's own Notes field says -- "School", "Private",
-   "State", or nothing. Do not infer maintenance from that: the Westford
-   Academy walks are noted "School" and are plainly cleared. These count as
-   access like any other sidewalk; they simply have no inspected grade. */
-const OTHER_SIDEWALK='#aab6ba';
 const otherSidewalks=L.geoJSON(null,{renderer:CANVAS,
-  style:{color:OTHER_SIDEWALK,weight:2.6,opacity:.8,dashArray:'5 4',lineCap:'round'},
-  onEachFeature:(f,l)=>l.bindPopup(()=>'<b>Not in the BETA survey</b>'
-    +tbl([['Town note',f.properties.note],['Width',f.properties.width&&Number(f.properties.width)?f.properties.width:null]])
-    +'<p class="condition-note">Not covered by the 2025 BETA survey, so no inspected condition. Counts as sidewalk access. The town note is shown as recorded and says nothing about upkeep.</p>')});
+  style:{color:EXISTING_SIDEWALK,weight:3,opacity:.9,lineCap:'round'},
+  onEachFeature:(f,l)=>l.bindPopup(()=>'<b>Sidewalk.</b><p class="condition-note">Not covered by the 2025 BETA survey.</p>')});
 fetch('other-sidewalks.geojson',{cache:'no-cache'})
   .then(r=>r.ok?r.json():null).then(d=>{if(d)otherSidewalks.addData(d);}).catch(()=>{});
-addGroup('other-sidewalks','Sidewalk not in the BETA survey',otherSidewalks,true,OTHER_SIDEWALK,false);
+const existingSidewalks=L.featureGroup([liveSidewalks,otherSidewalks]);
+existingSidewalks.refresh=()=>liveSidewalks.refresh();
+Object.defineProperty(existingSidewalks,'loaded',{get:()=>liveSidewalks.loaded});
+['psc:loaded','psc:offline'].forEach(event=>liveSidewalks.on(event,()=>existingSidewalks.fire(event)));
+addGroup('live-sidewalks','Existing sidewalks',existingSidewalks,true,EXISTING_SIDEWALK,true);
 
 addGroup('live-crossings','Marked crossings',
   liveArcGIS(`${TOWN}/Crosswalks_Oct_2026/FeatureServer/9`,
@@ -892,12 +884,13 @@ allFeatures.forEach(f=>{
   }
 });
 
-const costRate=()=>Number($('costrate').value)||null;
+const costRateLF=()=>Number($('costrate').value)||null;
+const costRate=()=>costRateLF()?costRateLF()*5280:null;
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 const costFor=p=>PSCCosts.estimate(p,costData.projects[p.psc_id],costRate());
 function costRows(p){
   const c=costFor(p),record=costData.projects[p.psc_id];
-  const rows=[[c?.basis==='source'?(record.source_kind==='engineering'?'Engineering estimate (Sep 2026)':'Source-sheet estimate'):'Planning estimate',c?money(c.amount):'Not available']];
+  const rows=[[c?.basis==='source'?(record.source_kind==='engineering'?'Engineering estimate':'Historical estimate'):c?.basis==='assumption'?'Unofficial estimate':'Estimate',c?money(c.amount):'Not available']];
   if(record?.additional_allowance&&!record.scope_mismatch)rows.push(['Additional allowance (included)',money(record.additional_allowance)]);
   if(record?.scope_mismatch)rows.push(['Engineering estimate (wider scope)',money(record.estimate)]);
   rows.push(['Verified final spending',record?.actual!=null?money(record.actual):'Not yet verified']);return rows;
@@ -918,7 +911,7 @@ function costContext(p){
     else if(r.length_warning&&!r.scope_mismatch)parts.push('Source and mapped lengths differ; verify extent.');
     if(r.shared_project_ids?.length>1)parts.push('Same estimate as '+r.shared_project_ids.filter(id=>id!==p.psc_id).map(esc).join(', ')+'.');
   }
-  if(c?.basis==='assumption')parts.push('Scenario: '+money(costRate())+'/mile × mapped length; extras excluded.');
+  if(c?.basis==='assumption')parts.push(money(costRateLF())+'/LF unofficial estimate. Extras excluded.');
   else if(!r)parts.push(isRough(p)?'Define the extent before estimating.':'No source estimate. A planning rate can be entered in Filters & layers.');
   if(r?.funding)parts.push(...r.funding.map(f=>'<a href="'+f.url+'" target="_blank" rel="noopener">Appropriation</a>: '+money(f.amount)+'; shared project scope.'));
   return '<details class="costnotes"><summary>Cost details</summary>'+parts.map(text=>'<p>'+text+'</p>').join('')+'</details>';
@@ -985,8 +978,13 @@ map.on('popupopen',e=>{
   const element=e.popup.getElement();if(!element)return;
   element.querySelectorAll('[data-nearby-project]').forEach(b=>{
     syncNearbyButtons(b.dataset.nearbyProject);
-    b.onclick=event=>{event.stopPropagation();toggleShed(b.dataset.nearbyProject,b);};
   });
+  // Popup refits replace its content; delegate from the stable outer element.
+  element.onclick=event=>{
+    const b=event.target.closest?.('[data-nearby-project]');
+    if(!b||!element.contains(b))return;
+    event.stopPropagation();toggleShed(b.dataset.nearbyProject,b);
+  };
 });
 
 function applyFilters(){
@@ -1135,8 +1133,7 @@ function renderLegend(){
     Object.entries(vocab).filter(([k])=>keys.has(k)).forEach(([,v])=>add(...v));
   }
   if(Object.keys(shedLayers).length)add('#0b5cab','Counted property locations','box');
-  if(!condMode&&map.hasLayer(liveSidewalks))add(EXISTING_SIDEWALK,'Existing sidewalks');
-  if(map.hasLayer(otherSidewalks))add(OTHER_SIDEWALK,'Not in the BETA survey');
+  if(map.hasLayer(existingSidewalks))add(EXISTING_SIDEWALK,'Existing sidewalks');
   if(!condMode&&['sidewalk','rebuild'].includes(projectView))add('','Extent unverified','dash');
   if(!condMode&&['crossings','other'].includes(projectView))add('#64748b','Project locations · no sidewalk route','box');
 }
@@ -1336,16 +1333,16 @@ $('includerequests').onchange=e=>{includeRequests=e.target.checked;applyFilters(
 $('includeremoved').onchange=e=>{includeRemoved=e.target.checked;applyFilters();};
 $('projfilter').addEventListener('input',applyFilters);
 $('sortby').addEventListener('change',redrawList);
-$('costrate').oninput=()=>redrawList();
+$('costrate').oninput=()=>{redrawList();map._popup?.update();};
 /* The sheet's $400 per foot, applied to the route length we measured from
    the traced geometry -- not to the sheet's own quantities, which mix feet
    and metres and are why uniform_rate_verified is false. Starting with it
    filled in means every defined new route shows a planning figure instead
    of a dash; clearing the box removes them all again. */
-if(!$('costrate').value&&Number.isFinite(costData.rate_evidence?.equivalent_per_mile))
-  $('costrate').value=costData.rate_evidence.equivalent_per_mile;
+if(!$('costrate').value&&Number.isFinite(costData.rate_evidence?.rate_per_source_LF))
+  $('costrate').value=costData.rate_evidence.rate_per_source_LF;
 $('useengineeringrate').hidden=!costData.rate_evidence.uniform_rate_verified;
-$('useengineeringrate').onclick=()=>{$('costrate').value=costData.rate_evidence.equivalent_per_mile;redrawList();};
+$('useengineeringrate').onclick=()=>{$('costrate').value=costData.rate_evidence.rate_per_source_LF;redrawList();map._popup?.update();};
 function renderMeetingBar(){
   $('meetingbar').hidden=condMode;
   $('meetingcount').textContent=meetingIds.size+' selected';

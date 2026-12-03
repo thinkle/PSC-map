@@ -55,7 +55,9 @@
       "committee_priority": null,
       "previous_cs_number": "14",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "alias_of": "PSC-0026",
+      "archive_reason": "Duplicate of Sidewalk row 30: description, limits, type, 2027 target, funding note and estimate are identical. Keep PSC-0026 and its reviewed phase."
     },
     "PSC-0020": {
       "draft_list_number": "16",
@@ -98,7 +100,10 @@
       "list_membership": "proposed_addition",
       "committee_priority": null,
       "planning_group": "proposed_addition",
-      "status": "Proposed"
+      "status": "Proposed",
+      "description": "Extend the existing sidewalk from Southgate Road to Craig Circle, using the existing crossing over South Chelmsford Road.",
+      "reviewed_limits": "Southgate Road to Craig Circle",
+      "scope_note": "New sidewalk from Southgate Road to Craig Circle."
     },
     "PSC-0003": {
       "draft_list_number": "21",
@@ -237,7 +242,9 @@
       "previous_cs_number": "9",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous",
-      "status": "Proposed"
+      "status": "Completed",
+      "alias_of": "PSC-0005",
+      "archive_reason": "Source fields are identical to PSC-0005 (Sidewalk row 7 / Non-Sidewalk row 6). Chair confirms existing north-side Main Street sidewalk was built before current committee tenure."
     },
     "PSC-0012": {
       "draft_list_number": "11",
@@ -292,7 +299,8 @@
     },
     "PSC-0022": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0023": {
       "planning_group": "other_psc",
@@ -300,7 +308,8 @@
     },
     "PSC-0024": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0027": {
       "planning_group": "other_psc",
@@ -491,6 +500,8 @@
   },
   "url_aliases": {
     "NEW-1": "PSC-0054",
-    "NEW-2": "PSC-0055"
+    "NEW-2": "PSC-0055",
+    "PSC-0039": "PSC-0026",
+    "PSC-0037": "PSC-0005"
   }
 }

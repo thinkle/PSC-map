@@ -409,8 +409,6 @@
         "PSC-0013"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
-      "length_warning": "Source length: 500 LF; mapped route: 656 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
-      "unit_note": "Source quantity does not closely match the mapped extent.",
       "actual": null
     },
     "PSC-0003": {
