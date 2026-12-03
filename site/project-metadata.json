@@ -8,7 +8,8 @@
       "committee_priority": null,
       "previous_cs_number": "8",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "status": "Proposed"
     },
     "PSC-0038": {
       "draft_list_number": "10",
@@ -44,7 +45,8 @@
       "committee_priority": null,
       "previous_cs_number": "14",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "status": "Proposed"
     },
     "PSC-0039": {
       "draft_list_number": "14",
@@ -87,28 +89,32 @@
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A17",
       "list_membership": "proposed_addition",
       "committee_priority": null,
-      "planning_group": "proposed_addition"
+      "planning_group": "proposed_addition",
+      "status": "Proposed"
     },
     "PSC-0013": {
       "draft_list_number": "20",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A18",
       "list_membership": "proposed_addition",
       "committee_priority": null,
-      "planning_group": "proposed_addition"
+      "planning_group": "proposed_addition",
+      "status": "Proposed"
     },
     "PSC-0003": {
       "draft_list_number": "21",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A19",
       "list_membership": "proposed_addition",
       "committee_priority": null,
-      "planning_group": "proposed_addition"
+      "planning_group": "proposed_addition",
+      "status": "Proposed"
     },
     "PSC-0021": {
       "draft_list_number": "21",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A19",
       "list_membership": "proposed_addition",
       "committee_priority": null,
-      "planning_group": "proposed_addition"
+      "planning_group": "proposed_addition",
+      "status": "Proposed"
     },
     "PSC-0032": {
       "project_type": "Sidewalk",
@@ -230,7 +236,8 @@
       "committee_priority": null,
       "previous_cs_number": "9",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "status": "Proposed"
     },
     "PSC-0012": {
       "draft_list_number": "11",
@@ -258,11 +265,13 @@
     },
     "PSC-0004": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Completed"
     },
     "PSC-0006": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Completed"
     },
     "PSC-0014": {
       "planning_group": "other_psc",
@@ -274,7 +283,8 @@
     },
     "PSC-0016": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0017": {
       "planning_group": "other_psc",
@@ -294,11 +304,13 @@
     },
     "PSC-0027": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0029": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0030": {
       "planning_group": "other_psc",
@@ -322,31 +334,38 @@
     },
     "PSC-0045": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Completed"
     },
     "PSC-0046": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0047": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0048": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0049": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0050": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0051": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0052": {
       "planning_group": "other_psc",
@@ -354,7 +373,8 @@
     },
     "PSC-0053": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "committee_priority": null,
+      "status": "Proposed"
     },
     "PSC-0054": {
       "planning_group": "other_psc",
