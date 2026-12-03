@@ -359,12 +359,16 @@
     "PSC-0054": {
       "planning_group": "other_psc",
       "is_intake_request": true,
-      "committee_priority": null
+      "committee_priority": null,
+      "analysis_scope": "mapped_route",
+      "scope_note": "Counts and planning cost cover the entire mapped Flagg Road route. This is a planning scenario for the new request."
     },
     "PSC-0055": {
       "planning_group": "other_psc",
       "is_intake_request": true,
-      "committee_priority": null
+      "committee_priority": null,
+      "analysis_scope": "mapped_route",
+      "scope_note": "Counts and planning cost cover the entire mapped Pine Ridge Road route. This is a planning scenario for the new request."
     }
   },
   "previous_list": {

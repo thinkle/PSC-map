@@ -946,7 +946,7 @@ function projectRows(p){
   if((p.source_status||p.status)==='Design Funded')refs.push(['Funding','Design funded']);
   if(isRemoved(p))refs.push(['Inventory','Removed from consideration']);
   if(!isSidewalk(p))return refs.concat( [['Project type',TYPE[typeOf(p)][1]],['Location','Approximate reference point'],...costRows(p)]);
-  const rows=refs.concat([['Route length',isRough(p)?'Extent needs verification':dist(p.length_ft)]]);
+  const rows=refs.concat([['Route length',isRough(p)?'Extent needs verification':distBoth(p.length_ft)]]);
   if(comparable(p))rows.push(['Nearby homes (¼-mile walk)',fmt(metric(p,'residences_served'))],['Mapped property locations',fmt(p.residential_properties)],['Nearby homes without sidewalk access',fmt(metric(p,'gain_first_sidewalk_access'))]);
   if(!isRough(p)&&p.existing_sidewalk_pct!=null)rows.push(['Route already beside a sidewalk',p.existing_sidewalk_pct+'%']);
   return rows.concat(costRows(p));
@@ -959,7 +959,7 @@ function projectContext(p){
   if(!isSidewalk(p))return '<div class="mt">'+(typeOf(p)==='other'?'Project type is missing; confirm its scope before comparing it with sidewalk gaps.':'Location marker only. This project is not a new sidewalk route; sidewalk-access metrics do not apply.')+'</div>';
   if(typeOf(p)==='reconstruction')return '<div class="mt">Rebuild of existing sidewalk. Kept separate from new network gaps.</div>';
   if(isRough(p))return '<div class="mt warnx">Extent needs verification. Household estimates are excluded from comparisons.</div>';
-  if(p.is_candidate)return '<div class="mt">New request, not yet adopted. Household estimates are excluded from comparisons.</div>';
+  if(p.is_candidate)return '<div class="mt">New request, not yet adopted. Figures describe the mapped route.</div>';
   if(p.status==='Completed')return '<div class="mt">Completed work: shown for context, excluded from gap comparisons.</div>';
   return (p.connectivity?'<div class="mt">'+escapeHtml(p.connectivity)+'</div>':'')+
     (Number(p.existing_sidewalk_pct)===100?'<div class="mt">Inventory already shows sidewalk here; phase and remaining work need confirmation.</div>':'');

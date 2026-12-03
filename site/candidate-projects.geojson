@@ -12,7 +12,8 @@
     "dwelling_units": 271,
     "new_units_served": 38,
     "connectivity": "isolated from existing sidewalk at both ends",
-    "psc_id": "PSC-0054"
+    "psc_id": "PSC-0054",
+    "residential_properties": 269
    },
    "geometry": {
     "type": "LineString",
@@ -3839,7 +3840,8 @@
     "dwelling_units": 139,
     "new_units_served": 15,
     "connectivity": "isolated from existing sidewalk at both ends",
-    "psc_id": "PSC-0055"
+    "psc_id": "PSC-0055",
+    "residential_properties": 130
    },
    "geometry": {
     "type": "LineString",

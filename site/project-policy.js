@@ -19,9 +19,9 @@
   }
   const isRemoved=p=>p.status==='Remove';
   const isSidewalk=p=>['sidewalk','reconstruction'].includes(typeOf(p));
-  const isRough=p=>String(p.trace_method||'').startsWith('whole road');
+  const isRough=p=>String(p.trace_method||'').startsWith('whole road')&&p.analysis_scope!=='mapped_route';
   const scopeOf=p=>({sidewalk:'sidewalk',reconstruction:'rebuild',crossing:'crossings',intersection:'crossings',calming:'other',other:'other'}[typeOf(p)]);
-  const comparable=p=>typeOf(p)==='sidewalk'&&!isRough(p)&&!p.needs_location&&!p.is_candidate&&!['Completed','Remove'].includes(p.status);
+  const comparable=p=>typeOf(p)==='sidewalk'&&!isRough(p)&&!p.needs_location&&(!p.is_candidate||p.analysis_scope==='mapped_route')&&!['Completed','Remove'].includes(p.status);
   function metric(p,key){
     if(!comparable(p))return null;
     const value=p[key];
