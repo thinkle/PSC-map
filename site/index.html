@@ -573,7 +573,7 @@ const condOf=p=>{const c=String(p.SidewalkCondition||'').trim();
 
 /* ============================== map ============================== */
 const map=L.map('map',{zoomControl:true}).setView([42.58,-71.44],12);
-map.attributionControl.addAttribution('Residential parcel data: <a href="https://www.mass.gov/info-details/massgis-data-property-tax-parcels">MassGIS</a>');
+map.attributionControl.addAttribution('Residential parcel data: <a href="https://www.mass.gov/info-details/massgis-data-property-tax-parcels" target="_blank" rel="noopener">MassGIS</a>');
 const CANVAS=L.canvas({padding:.3});
 map.createPane('destinationContext').style.zIndex=450;
 const basemaps=PSCBasemap.create(map);
