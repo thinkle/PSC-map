@@ -1,0 +1,39 @@
+/* Shared presentation rules: keep sidewalk investment comparisons distinct
+   from other PSC work. These rules do not alter the source inventory. */
+(function(root){
+  const types={sidewalk:'New sidewalk',reconstruction:'Sidewalk rebuild',crossing:'Crossing',intersection:'Intersection',calming:'Traffic calming / speed',other:'Type needs review'};
+  function typeOf(p){
+    const t=String(p.project_type||'').toLowerCase();
+    if(t.includes('reconstruction'))return 'reconstruction';
+    if(t.includes('sidewalk'))return 'sidewalk';
+    if(t.includes('intersection'))return 'intersection';
+    if(t.includes('crossing'))return 'crossing';
+    if(t.includes('speed')||t.includes('calming'))return 'calming';
+    return 'other';
+  }
+  function statusOf(p){
+    const s=String(p.status||'').trim();
+    if(p.is_candidate||s==='Candidate'||s==='Planned')return 'Proposed';
+    if(s==='Design Funded')return 'Design';
+    return ['Proposed','Design','Construction','Completed'].includes(s)?s:'Unknown';
+  }
+  const isRemoved=p=>p.status==='Remove';
+  const isSidewalk=p=>['sidewalk','reconstruction'].includes(typeOf(p));
+  const isRough=p=>String(p.trace_method||'').startsWith('whole road');
+  const scopeOf=p=>({sidewalk:'sidewalk',reconstruction:'rebuild',crossing:'crossings',intersection:'crossings',calming:'other',other:'other'}[typeOf(p)]);
+  const comparable=p=>typeOf(p)==='sidewalk'&&!isRough(p)&&!p.needs_location&&!p.is_candidate&&!['Completed','Remove'].includes(p.status);
+  function metric(p,key){
+    if(!comparable(p))return null;
+    const value=p[key];
+    return value===undefined||value===null||value===''||!Number.isFinite(Number(value))?null:Number(value);
+  }
+  function sortable(p,key){
+    if(key!=='length_ft')return metric(p,key);
+    if(!isSidewalk(p)||isRough(p))return null;
+    const value=p.length_ft;
+    return value==null||value===''||!Number.isFinite(Number(value))?null:Number(value);
+  }
+  const api={types,typeOf,statusOf,isRemoved,isSidewalk,isRough,scopeOf,comparable,metric,sortable};
+  root.PSCProjectPolicy=api;
+  if(typeof module!=='undefined')module.exports=api;
+})(globalThis);

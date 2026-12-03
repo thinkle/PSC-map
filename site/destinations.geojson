@@ -1,0 +1,692 @@
+{
+ "type": "FeatureCollection",
+ "note": "Town points of interest layer, unclipped",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Nabnasett Fire Station",
+    "CLASS": "Fire",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4120563157274,
+     42.6146515379049
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Old Highway Garage",
+    "CLASS": "Municipal",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4635824667179,
+     42.6001103440634
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Rogers Fire Station",
+    "CLASS": "Fire",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4789029219104,
+     42.5874367592936
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Norman E Day School",
+    "CLASS": "Education",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4794892796688,
+     42.5895816513463
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Lloyd Blanchard Middle school",
+    "CLASS": "Education",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4803618968733,
+     42.5926431288348
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Senior Citizens Center",
+    "CLASS": "Municipal",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4839748003003,
+     42.5790013271363
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Water Department",
+    "CLASS": "Municipal",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4680462003804,
+     42.5806723691515
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Westford Academy",
+    "CLASS": "Education",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4638207213805,
+     42.5774348737155
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Col. John Robinson School",
+    "CLASS": "Education",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.463977455333,
+     42.5699382651804
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "J V Fletcher Library",
+    "CLASS": "Municipal",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4387265821675,
+     42.5818984106103
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Westford Historical Museum",
+    "CLASS": "Municipal",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4378504316469,
+     42.5803771206967
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Roudenbush Community Center",
+    "CLASS": "Municipal",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4355947872267,
+     42.5830802933251
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Roudenbush Daycare Center - Frost School",
+    "CLASS": "Municipal",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4346217882161,
+     42.5836864847018
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Abbot School",
+    "CLASS": "Education",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4322763947529,
+     42.5889773357789
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Housing Authority",
+    "CLASS": "Municipal",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4072963568031,
+     42.5750289592194
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Nashoba Valley Technical High School",
+    "CLASS": "Education",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4092314662317,
+     42.5704325739853
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Forge Village Post Office",
+    "CLASS": "UPS",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4889747230838,
+     42.5803229968296
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Westford Post Office",
+    "CLASS": "UPS",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4439878741924,
+     42.5560352138539
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Nabnasset Post Office",
+    "CLASS": "UPS",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4106394732741,
+     42.6147485695599
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Wright Cemetery",
+    "CLASS": "Cemetery",
+    "ADDRESS": "Groton Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4668303828457,
+     42.6091686701663
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "St. Catherine Cemetery",
+    "CLASS": "Cemetery",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4648218179756,
+     42.5866681351311
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Russian Brotherhood Cemetery",
+    "CLASS": "Cemetery",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.470596473007,
+     42.5782785120063
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Pine Grove Cemetery",
+    "CLASS": "Cemetery",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4699828066976,
+     42.5787824815913
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Rita L Miller School",
+    "CLASS": "Education",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4315845365255,
+     42.641390714183
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Crisafulli School",
+    "CLASS": "Education",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.458671121992,
+     42.5735014779197
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Fairview Cemetery",
+    "CLASS": "Cemetery",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4197056459516,
+     42.5875891178792
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Fair Grounds",
+    "CLASS": "Recreation",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.3972142923897,
+     42.5683575917406
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Jack Walsh Recreation Area",
+    "CLASS": "Recreation",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4121084205525,
+     42.5476808434137
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Westlawn Cemetery",
+    "CLASS": "Cemetery",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4666701651812,
+     42.5711504461376
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Nabnasset School",
+    "CLASS": "Education",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.421758714529,
+     42.6088386014586
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Town Hall",
+    "CLASS": "Town Hall",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4373204375229,
+     42.5821736984865
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Fletcher Fire Station 1",
+    "CLASS": "Fire",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4285467449029,
+     42.5725404512297
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Police Station",
+    "CLASS": "Police",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4368664603637,
+     42.5816442255605
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "East Boston Camps",
+    "CLASS": "Municipal",
+    "ADDRESS": "Depot St"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4473234641762,
+     42.603023039895
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Stony Brook Middle School",
+    "CLASS": "Education",
+    "ADDRESS": "Groton Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4581924104056,
+     42.6071456875505
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "VFW Fields",
+    "CLASS": "Recreation",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4953892279236,
+     42.5820456781694
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Nashoba Valley Ski Area",
+    "CLASS": "Recreation",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4461403241496,
+     42.5410715096818
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Old Nabnassett Field",
+    "CLASS": "Recreation",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4127013011373,
+     42.6139841775577
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "American Legion Field",
+    "CLASS": "Recreation",
+    "ADDRESS": " "
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4593187375032,
+     42.5942979816096
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Marriot Residence Inn",
+    "CLASS": "Hotel",
+    "ADDRESS": "7 Lan Dr"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4299718416496,
+     42.5596223436699
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Highway Garage",
+    "CLASS": "Municipal",
+    "ADDRESS": "North St"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4736945552499,
+     42.6015925802918
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Edwards Beach",
+    "CLASS": "Recreation",
+    "ADDRESS": "Williams Ave"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4194839808771,
+     42.6164952731836
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Forge Beach",
+    "CLASS": "Recreation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4904204186874,
+     42.5786294955012
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Summer Village",
+    "CLASS": "Condo",
+    "ADDRESS": "Dunstable Road"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4578689345404,
+     42.6253741580956
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Community Fields at Nutting Road",
+    "CLASS": "Recreation"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4469276419569,
+     42.6054691797361
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "NAME1": "Stonybrook Conservation Land"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -71.4382265489209,
+     42.5977743912536
+    ]
+   }
+  }
+ ]
+}

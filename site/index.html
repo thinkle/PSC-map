@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Westford PSC project map</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23c2410c'/%3E%3Cpath d='M4 12L12 4' stroke='white' stroke-width='2.4' stroke-dasharray='1 2.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+  :root{--ink:#1b2430;--muted:#5a6672;--faint:#8b96a3;--rule:#dde3ea;--panel:#fff;
+        --accent:#0b5cab}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;height:100%}
+  body{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+       color:var(--ink);display:flex;height:100%;overflow:hidden}
+  #map{flex:1 1 auto;height:100%;min-width:0}
+
+  #side{flex:0 0 372px;height:100%;display:flex;flex-direction:column;
+        overflow:hidden;border-left:1px solid var(--rule);background:var(--panel);
+        position:relative}
+  #sidehead{padding:12px 15px 9px;border-bottom:1px solid var(--rule)}
+  h1{font-size:15px;margin:0;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:11.5px;margin:2px 0 0}
+
+  #toolbar{padding:9px 15px;border-bottom:1px solid var(--rule);
+           display:flex;flex-direction:column;gap:8px}
+  .seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+  .seg button{flex:1;padding:6px 4px;font:500 11.5px/1 inherit;border:none;
+    background:#fff;cursor:pointer;color:var(--muted);border-left:1px solid var(--rule)}
+  .seg button:first-child{border-left:none}
+  .seg button.on{background:var(--ink);color:#fff}
+  .seg button:hover:not(.on){background:#f3f6f9}
+  .tools{display:flex;gap:6px}
+  .tools button{flex:1;padding:6px 8px;font:500 11.5px/1 inherit;
+    border:1px solid var(--rule);border-radius:6px;background:#fff;cursor:pointer;
+    color:#334155;white-space:nowrap}
+  .tools button:hover{border-color:#b9c3cf;background:#f6f8fa}
+  .tools button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  #legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11px;color:var(--muted)}
+  #legend span.it{display:flex;align-items:center;gap:5px}
+  .sw{width:14px;height:4px;border-radius:2px;flex:0 0 auto}
+  .sw.box{height:11px;width:11px}
+  .sw.dash{background:repeating-linear-gradient(90deg,#64748b 0 3px,transparent 3px 6px)}
+
+  #chips{display:flex;flex-wrap:wrap;gap:4px;font-size:11px}
+  .chip{background:#eef3f8;border:1px solid #d3e0ec;color:#24527d;
+    border-radius:20px;padding:2px 8px;display:flex;align-items:center;gap:5px}
+  .chip b{font-weight:600}
+  .chip button{border:none;background:none;cursor:pointer;color:#24527d;
+    font-size:13px;line-height:1;padding:0}
+
+  /* Filters open as a full-height overlay rather than a 250px porthole,
+     so the list keeps the whole sidebar when they are closed. */
+  #filters{position:absolute;left:0;right:0;bottom:0;background:#fff;
+    z-index:600;overflow-y:auto;padding:4px 15px 20px;display:none;
+    border-top:1px solid var(--rule)}
+  #filters.open{display:block}
+  #filters h3{font:600 10.5px/1 inherit;text-transform:uppercase;
+    letter-spacing:.07em;color:var(--muted);margin:16px 0 7px}
+  #filters h3:first-child{margin-top:10px}
+
+  .row{display:flex;align-items:center;gap:8px;font-size:12.5px;padding:4px 5px;
+       border-radius:4px;margin-left:-5px}
+  .row:hover{background:#f2f5f8}
+  .row label{display:flex;align-items:center;gap:8px;flex:1;cursor:pointer;
+    min-width:0}
+  .row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row .n{color:var(--faint);font-variant-numeric:tabular-nums;font-size:11.5px}
+  .only{opacity:0;border:none;background:none;font:600 10px/1 inherit;
+    color:var(--accent);cursor:pointer;text-transform:uppercase;
+    letter-spacing:.05em;padding:3px 5px;border-radius:3px}
+  .row:hover .only{opacity:1}
+  .only:hover{background:#e7eff7}
+  .acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+  .mini{font:500 11px/1 inherit;padding:5px 8px;border:1px solid var(--rule);
+    border-radius:5px;background:#fff;cursor:pointer;color:#334155}
+  .mini:hover{border-color:#b9c3cf;background:#f6f8fa}
+  .live{font-size:9.5px;background:#e8f3ee;color:#0f766e;border-radius:3px;
+        padding:1px 4px;font-weight:600}
+  .hint{font-size:11px;color:var(--faint);margin:6px 0 0}
+
+  #listhead{flex:0 0 auto;padding:8px 15px;display:flex;gap:6px;
+    border-bottom:1px solid var(--rule)}
+  #projfilter{flex:1;min-width:0;padding:6px 9px;font-size:12.5px;
+    border:1px solid var(--rule);border-radius:6px;font-family:inherit}
+  #sortby{padding:6px 4px;font-size:11.5px;border:1px solid var(--rule);
+    border-radius:6px;font-family:inherit;background:#fff;color:#334155}
+  #projects{flex:1 1 auto;overflow-y:auto;padding:9px 15px 32px}
+
+  /* A 372px column will not hold fifty open cards. Every project is one
+     row -- pick badge, name, and a line of figures -- and opens to the full
+     card when you click it. Choosing five for a meeting is five clicks down
+     the left edge instead of a scroll past fifty tables. */
+  .proj{border:1px solid var(--rule);border-left-width:4px;border-radius:6px;
+        margin-bottom:5px;cursor:pointer;background:#fff;overflow:hidden}
+  .proj:hover{background:#f7f9fb}
+  .rowline{display:flex;align-items:stretch}
+  .pickno{flex:0 0 28px;border:0;border-right:1px solid var(--rule);background:#fafbfc;
+    color:var(--faint);font:700 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    cursor:pointer;padding:0}
+  .pickno:hover{background:#e7f0f9;color:var(--accent)}
+  .pickno[aria-pressed="true"]{background:var(--accent);color:#fff;border-right-color:var(--accent)}
+  .rowmain{flex:1 1 auto;min-width:0;border:0;background:none;font:inherit;color:inherit;
+    text-align:left;padding:8px 10px;cursor:pointer}
+  .rnm{display:block;font-weight:600;font-size:12.5px;line-height:1.3;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .proj.open .rnm{white-space:normal}
+  .rmeta{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rid{font:500 9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--faint)}
+  .proj .body{padding:2px 10px 10px;border-top:1px solid var(--rule)}
+  /* Hovering a row lights its line, and hovering a line lights its row. */
+  .proj.lit{background:#eaf2fb;box-shadow:0 0 0 2px var(--accent) inset}
+  .meetnum{background:var(--accent);color:#fff;border-radius:50%;border:2px solid #fff;
+    font:700 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    text-align:center;box-shadow:0 1px 4px #0005;cursor:pointer}
+  /* A tall popup on a short map strip simply ran off the top and autoPan
+     could not rescue it, so the card was unreadable. --popmax tracks the
+     map's own height. */
+  .leaflet-popup-content{max-height:var(--popmax,340px);overflow-y:auto;overscroll-behavior:contain}
+
+  /* Side by side: one column per selected project, rows aligned so the eye
+     reads across. The figures are the same ones the cards show; nothing is
+     ranked or scored here, because which project is "best" is the
+     committee's judgement and not a number we hold. */
+  /* Above Leaflet's own controls, which sit at 1000 and otherwise punch
+     through the board. */
+  #compare{position:fixed;inset:0;z-index:1200;background:#fff;display:flex;
+    flex-direction:column;overflow:hidden}
+  #comparehead{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;
+    padding:14px 20px;border-bottom:1px solid var(--rule);background:#f6f8f6}
+  #comparehead h2{font-size:16px;margin:0;letter-spacing:-.01em}
+  #comparenote{margin:3px 0 0;font-size:11.5px;color:var(--muted);flex:1 1 240px}
+  .comparetools{display:flex;gap:7px;margin-left:auto}
+  .comparetools button{border:1px solid #adc4bc;border-radius:6px;background:#fff;
+    color:#203b39;padding:7px 13px;font:650 12px/1 inherit;cursor:pointer}
+  .comparetools button:hover{background:#eef3f0}
+  #compareclose{background:#203b39;color:#fff;border-color:#203b39}
+  /* No side padding on the scroller: a sticky column pins to the padding
+     box, so a 20px gutter here let the scrolling columns show through beside
+     the pinned labels. The gutter lives in the edge cells instead. */
+  #comparebody{flex:1 1 auto;overflow:auto;padding:0 0 24px}
+  /* Fixed layout, not auto: with auto, the project columns' minimum widths
+     squeezed the row-label column to 83px and "Status" wrapped onto two
+     lines. The colgroup in renderCompare sets every width, so ten projects
+     scroll sideways at a readable size instead of being crushed to fit. */
+  table.cmp{border-collapse:separate;border-spacing:0;font-size:12.5px;
+    table-layout:fixed;width:max-content;min-width:100%}
+  table.cmp th,table.cmp td{padding:8px 10px;text-align:left;vertical-align:top;
+    border-bottom:1px solid var(--rule)}
+  table.cmp thead th{position:sticky;top:0;background:#fff;z-index:2;
+    border-bottom:2px solid var(--rule);vertical-align:bottom}
+  /* The row labels stay put while the columns scroll under them, so the
+     corner above them has to stay put too, or a project name slides into
+     the space where the label heading belongs. */
+  table.cmp .cmpcorner{left:0;z-index:3}
+  table.cmp tbody th{font:600 11.5px/1.4 inherit;color:var(--muted);
+    position:sticky;left:0;background:#fff;z-index:1}
+  table.cmp .cmpcorner,table.cmp tbody th{box-shadow:1px 0 0 var(--rule);
+    padding-left:20px}
+  table.cmp th:last-child,table.cmp td:last-child{padding-right:20px}
+  table.cmp tbody tr:hover td,table.cmp tbody tr:hover th{background:#f6f9fc}
+  table.cmp td{font-variant-numeric:tabular-nums}
+  .cmphead{display:block;border:0;background:none;font:inherit;color:inherit;
+    text-align:left;cursor:pointer;padding:0;width:100%}
+  .cmphead:hover .cmpnm{text-decoration:underline}
+  .cmpbar{display:block;height:4px;border-radius:2px;margin-bottom:7px}
+  .cmpno{display:inline-flex;align-items:center;justify-content:center;
+    width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;
+    font:700 11px/1 inherit;margin-right:6px}
+  .cmpnm{font-weight:650;font-size:12.5px;line-height:1.3;display:block;margin-top:5px}
+  .cmpid{font:500 9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--faint)}
+  .cmpna{color:var(--faint)}
+  table.cmp .cmptot{background:#f6f8f6;font-weight:650}
+  table.cmp thead .cmptot .cmpnm{color:var(--muted)}
+  /* The totals are the figure you least want to have to go looking for, so
+     they hold the right edge while the projects scroll beneath them. Both
+     cells are opaque, including under a row hover, or the scrolling columns
+     would read through them. */
+  table.cmp tbody .cmptot{position:sticky;right:0;z-index:1}
+  table.cmp thead .cmptot{right:0;z-index:3}
+  table.cmp .cmptot{box-shadow:-1px 0 0 var(--rule)}
+  table.cmp tbody tr:hover .cmptot{background:#eef2ee}
+  /* On a phone the two pinned columns would take 390 of a 375px screen and
+     leave nothing to scroll. The labels keep their pin, narrower; the totals
+     give theirs up and sit at the end of the row. */
+  @media(max-width:640px){
+    table.cmp col:first-child{width:170px!important}
+    table.cmp thead .cmptot,table.cmp tbody .cmptot{position:static}
+    table.cmp .cmptot{box-shadow:none}
+  }
+  #comparescroll{font-size:11px;color:var(--faint);padding:0 20px 10px}
+  @media print{
+    @page{size:landscape;margin:12mm}
+    body>#map,body>#side{display:none!important}
+    #compare{position:static;height:auto}
+    #comparebody{overflow:visible;padding:0}
+    .comparetools,#comparescroll{display:none}
+    table.cmp thead th,table.cmp tbody th,
+    table.cmp .cmptot{position:static;box-shadow:none}
+    /* Paper cannot scroll, so the columns have to share the page. Landscape
+       and a smaller face buy enough width for the five or six projects a
+       meeting actually takes up; past that the columns get narrow, which is
+       a fact about paper and not something a layout can fix. */
+    table.cmp{table-layout:fixed;width:100%;font-size:10px}
+    table.cmp col{width:auto!important}
+    table.cmp col:first-child{width:130px!important}
+    table.cmp th,table.cmp td{padding:5px 6px}
+    table.cmp .cmpcorner,table.cmp tbody th,
+    table.cmp th:last-child,table.cmp td:last-child{padding-left:6px;padding-right:6px}
+    .cmpnm{font-size:10px}
+  }
+  .proj.sel{border-color:var(--accent);background:#f3f8fd;
+            box-shadow:0 0 0 1px var(--accent) inset}
+  .proj .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .proj .ph{font:600 9.5px/1 inherit;text-transform:uppercase;letter-spacing:.05em;
+    border-radius:3px;padding:3px 5px;color:#fff}
+  .proj .id{font:500 10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+            color:var(--faint);letter-spacing:.03em}
+  .proj .nm{font-weight:600;font-size:13px;margin:5px 0 6px;line-height:1.3}
+  table.m{border-collapse:collapse;width:100%;font-size:12px}
+  table.m td{padding:1px 0;vertical-align:top;color:var(--muted)}
+  table.m td:last-child{text-align:right;font-variant-numeric:tabular-nums;
+    font-weight:600;color:var(--ink)}
+  .mt{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .warnx{color:#92400e}
+  .prov{font-size:10.5px;color:var(--faint);margin-top:4px}
+  .shedbtn{margin-top:7px;font:500 11px/1 inherit;padding:5px 8px;
+    border:1px solid var(--rule);border-radius:5px;background:#fff;
+    cursor:pointer;color:#334155}
+  .shedbtn:hover{border-color:#b9c3cf;background:#f6f8fa}
+  .shedbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .caveat{font-size:11.5px;color:var(--muted);background:#fbfaf5;
+    border:1px solid #e8e2cf;border-radius:6px;padding:9px 10px;margin-top:6px}
+  .empty{color:var(--faint);font-size:12.5px;padding:14px 2px}
+
+  .dest-icon{background:none;border:none;display:grid;place-items:center;filter:none;opacity:.94}
+  .leaflet-popup-content{font:13px/1.45 -apple-system,BlinkMacSystemFont,sans-serif;
+    margin:11px 13px}
+  .leaflet-popup-content table{border-collapse:collapse;margin-top:6px;font-size:12.5px}
+  .leaflet-popup-content td{padding:1px 0;color:#5a6672}
+  .leaflet-popup-content td:last-child{font-weight:600;color:#1b2430;
+    padding-left:14px;text-align:right}
+  .note{color:#8a5a00;font-size:11.5px;margin-top:7px;display:block;line-height:1.4}
+  @media(max-width:860px){
+    body{flex-direction:column}
+    #map{flex:0 0 46%;min-height:240px}
+    #side{flex:1 1 auto;border-left:none;border-top:1px solid var(--rule)}
+  }
+
+  :root{--ink:#203b39;--muted:#526966;--faint:#617571;--rule:#dce5e1;--accent:#175c61}
+  body{background:#f5f7f3}
+  #side{flex-basis:420px;box-shadow:-5px 0 24px #163c3312;z-index:500}
+  #sidehead{padding:23px 22px 18px;background:#edf3ed}
+  .eyebrow{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#3f6460;margin-bottom:7px}
+  h1{font-size:24px;line-height:1.18;letter-spacing:-.045em;font-weight:650}
+  .sub{font-size:12px;line-height:1.5;margin-top:7px}
+  #toolbar{padding:13px 18px 12px;gap:10px}
+  button,input,select{font-family:inherit}
+  button{touch-action:manipulation}
+  button:focus-visible,input:focus-visible,select:focus-visible,.proj:focus-visible{outline:3px solid #087e8b;outline-offset:3px}
+  .seg{border-radius:8px}.seg button{min-height:34px;font-size:12px;font-weight:600}
+  .seg button.on{background:#203b39}
+  .tools button{font-size:11px;min-height:34px;padding:5px 6px}
+  #legend{line-height:1.5;font-size:10.5px;gap:4px 12px}
+  #chips:empty{display:none}
+  .row{padding:7px 5px}.row input{accent-color:#175c61;width:16px;height:16px}
+  .row .n{margin-left:auto}.only{opacity:1;color:#175c61;min-height:28px;font-size:10px}
+  #filters{padding:0 20px 24px;overscroll-behavior:contain}
+  .filterhead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:white;z-index:2;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .filterhead button{background:#203b39;color:#fff;border:0;border-radius:6px;padding:8px 16px;cursor:pointer}
+  .projline{filter:drop-shadow(0 0 1.6px #fff) drop-shadow(0 0 1.6px #fff)}
+  #btnnumbers,#btnsummary{border:0;background:none;padding:0;margin-left:10px;
+    color:#175c61;font-size:11px;text-decoration:underline;cursor:pointer}
+  #btnsummary[aria-expanded="true"]{font-weight:700}
+  #summaryline{padding:7px 18px;font-size:11.5px;line-height:1.5;color:#2c4a44;
+    background:#f3f7f4;border-bottom:1px solid var(--rule)}
+  #summaryline b{font-variant-numeric:tabular-nums}
+  #resultbar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 0;font-size:11px;color:var(--muted)}
+  #listhead{padding:8px 18px 12px}#projfilter{min-height:36px}
+  #projects{padding:12px 18px 28px;background:#f5f7f3;overscroll-behavior:contain;min-height:0}
+  .proj{padding:0;margin-bottom:6px;background:#fff;border-radius:9px;box-shadow:0 2px 3px #203b3905}
+  .proj .nm{font-size:15px;letter-spacing:-.015em;margin:9px 0 10px}
+  .proj .ph{font-size:10px;font-weight:700;line-height:1.3;text-transform:none;letter-spacing:0;padding:4px 7px}
+  .proj .id{margin-left:auto}.proj .prov{font-size:10px;color:#617571}
+  .proj .warnx{background:#fff3e8;border-radius:4px;padding:7px;color:#913a1a}
+  .shedbtn{min-height:30px;font-size:11px}.empty{padding:20px 4px;line-height:1.6}
+  #filters h3{font-size:11px}.caveat{font-size:12px;line-height:1.6}
+  .condition-note{font-size:11px;color:var(--muted);line-height:1.5;margin:8px 0}
+  @media(max-width:860px){
+    #map{flex:0 0 28%;min-height:150px}#side{flex:1 1 64%;min-height:0;height:auto}
+    #sidehead{padding:10px 16px}.eyebrow{font-size:9px;margin-bottom:4px}h1{font-size:20px}.sub{display:none}
+    #toolbar{padding:8px 14px;gap:6px}.tools button{min-height:32px}.seg button{min-height:30px}
+    #legend{font-size:9px;gap:2px 8px}#resultbar{padding:6px 14px 0}#listhead{padding:6px 14px}
+    #projects{padding:9px 14px 22px}.rowmain{padding:10px 12px}
+  }
+  @media(min-width:600px) and (max-width:860px) and (max-height:600px){
+    body{flex-direction:row}#map{flex:1 1 auto;height:100%;min-height:0}
+    #side{flex:0 0 380px;height:100%;border-left:1px solid var(--rule);border-top:none}
+  }
+  @media(max-width:599px) and (max-height:700px){
+    #map{flex-basis:26%;min-height:130px}#side{flex:1 1 auto}
+    .eyebrow{display:none}#sidehead{padding:8px 14px}
+  }
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+  #side.inventory-mode .viewnote{display:block}
+  .viewlabel{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin-top:12px;color:var(--muted)}
+  #projectview{width:100%;border:1px solid #c5d5cf;border-radius:6px;padding:7px 8px;background:#fff;color:var(--ink);font-size:13px;margin-top:3px}
+  .viewnote{font-size:11px;color:var(--muted);line-height:1.45;margin:0}.viewnote p{margin:0}
+  .tools{flex-wrap:wrap}.tools button{flex:1 1 42%}#projects table.m td:last-child{max-width:140px}
+  @media(max-width:860px){.viewlabel{display:none}#projectview{padding:5px 7px;margin-top:7px}.viewnote{font-size:10px}.tools button{min-height:28px}.tools{gap:4px}#sidehead h1{font-size:20px}}
+  @media(max-height:700px){#toolbar{gap:5px}#sidehead{padding:8px 14px}.eyebrow{display:none}.viewnote{display:none}}
+
+  .home-count{background:none;border:0;box-shadow:none;color:#fff;font-size:10px;line-height:1;font-weight:700;padding:0;pointer-events:none}
+  .home-count:before{display:none}.home-addresses{font-size:11px;max-height:140px;overflow-y:auto}
+  .leaflet-popup-content [data-nearby-project]{display:block;margin:8px 0}
+  .costnotes summary{cursor:pointer;color:var(--accent);padding:5px 0}.costnotes p{font-size:11px;line-height:1.4;margin:5px 0}
+  .leaflet-popup-content details summary{cursor:pointer;color:#175c61;font-size:12px;padding:5px 0}
+
+  #meetingbar{padding:8px 18px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;background:#edf3fb;border-bottom:1px solid #d2dfec;font-size:11px}
+  #meetingbar span{margin-right:auto;color:#284b73}#meetingbar button{background:#fff;border:1px solid #c5d7e9;border-radius:5px;padding:5px 7px;font:inherit;color:#244d76;cursor:pointer}
+  #meetingbar[hidden]{display:none}
+  #meetingbar button:disabled{opacity:.55;cursor:default}
+  #meetingbar #sharestatus{flex-basis:100%;margin:0;color:#203b39}
+  #sharestatus:empty{display:none}
+  #sharemenu{position:relative;margin-left:auto}
+  #sharemenu summary,#btnfilters{cursor:pointer;border:1px solid #adc4bc;border-radius:6px;background:#fff;color:#203b39;padding:7px 10px;font-weight:650}
+  .share-actions{position:absolute;right:0;top:calc(100% + 5px);z-index:550;min-width:190px;padding:8px;background:white;border:1px solid var(--rule);border-radius:8px;box-shadow:0 4px 15px #203b3920}
+  #meetingbar .share-actions button{width:100%;text-align:left;margin:2px 0;padding:8px}
+  #meetinglink{width:100%;font:inherit;padding:5px}.proj.focus:not(.sel){outline:1px solid var(--accent)}
+  [data-pick][aria-pressed="true"]{background:#18565a;color:white;border-color:#18565a}
+  #resultbar{padding-bottom:8px;border-bottom:1px solid var(--rule);gap:8px}
+  #sortby{max-width:65%}
+  .viewnote:empty{display:none}
+  #sidehead{padding-top:12px;padding-bottom:12px}
+  #toolbar .tools{flex-wrap:nowrap}
+  #toolbar .tools button{flex-basis:auto;white-space:normal}
+  @media(max-height:750px){#toolbar{padding-block:5px}#offlinestatus{padding-block:2px!important}#sidehead{padding-block:7px}}
+
+</style>
+</head>
+<body>
+<div id="map" aria-label="Project map"></div>
+<aside id="side">
+  <header id="sidehead">
+    <div class="eyebrow">Westford · Pedestrian Safety Committee</div><h1>Explore PSC projects</h1>
+    <label class="viewlabel" for="projectview">Project view</label>
+    <select id="projectview" aria-label="Project view">
+      <optgroup label="Browse projects">
+        <option value="all">All mapped projects</option>
+        <option value="previous">Complete Streets · current list</option>
+        <option value="proposed_addition">Complete Streets · proposed additions</option>
+        <option value="requests">New projects · request intake</option>
+        <option value="underway">Underway · design or construction</option>
+        <option value="meeting" disabled>Selected projects</option>
+      </optgroup>
+      <optgroup label="Browse by type">
+        <option value="sidewalk">Sidewalk network gaps</option>
+        <option value="rebuild">Sidewalk rebuilds</option>
+        <option value="crossings">Crossings &amp; intersections</option>
+        <option value="other">Other PSC work</option>
+      </optgroup>
+    </select>
+  </header>
+  <div id="listhead">
+    <input aria-label="Search projects" id="projfilter" type="search" placeholder="Search projects">
+    <button id="btnfilters" aria-expanded="false" aria-controls="filters">Filters &amp; layers</button>
+  </div>
+
+  <div id="toolbar">
+    <div class="seg" id="scheme">
+      <button data-s="phase" class="on">Colour by status</button>
+      <button data-s="type">By type</button>
+      <button data-s="impact">By nearby homes</button>
+    </div>
+    <div class="tools">
+      <button id="btnoverview" title="Return to the town overview">Town overview</button>
+      <button id="btnzoom" title="Zoom the map to everything currently shown">Zoom to shown</button>
+      <button id="btncond" aria-pressed="false" title="Colour existing sidewalks by their condition">Sidewalk condition</button>
+    </div>
+    <p id="viewnote" class="viewnote"></p><div id="chips"></div>
+    <div id="legend"></div>
+  </div>
+
+  <div id="filters" role="region" aria-label="Filters and map layers">
+    <div class="filterhead"><b>Refine the map</b><button id="closefilters">Done</button></div>
+    <section id="projectfilters"><h3>Project status</h3><p class="hint">Proposed → Design → Construction → Completed. Numbered stages shown separately.</p><div id="phasekey"></div>
+    <div class="acts" id="phaseacts"></div><label class="row"><input type="checkbox" id="includerequests"> Include new requests</label><label class="row"><input type="checkbox" id="includeremoved"> Include removed projects</label>
+    <h3>Planning list</h3><select id="cslistfilter" aria-label="Planning list"><option value="all">All projects</option><option value="previous">Complete Streets — previous list</option><option value="proposed_addition">Complete Streets proposed additions</option><option value="other_psc">Other PSC-identified projects</option></select><p class="hint">List membership and status are independent. Candidates are projects being considered for the updated list.</p><h3>Project type</h3><div id="typekey"></div>
+    </section><section id="conditionfilters" hidden><h3>Existing sidewalk condition<span id="swcount" class="n"></span></h3>
+    <div id="swkey"></div>
+    <p class="hint">Checkboxes combine; ONLY isolates one. Status and type apply together.</p>
+    </section><h3>Background map</h3>
+    <label class="row" for="basemapchoice">Map style <select id="basemapchoice" aria-label="Background map"><option value="street">Street map</option><option value="osm">Standard OpenStreetMap</option></select></label>
+    <p id="basemapstatus" class="hint" role="status"></p>
+    <h3>Map layers</h3><div id="layers"></div>
+    <h3>Destinations</h3><p class="hint">Most places on by default; cemeteries off. Symbols grow as you zoom.</p><div id="iconkey"></div>
+    <h3>Planning costs</h3><button id="useengineeringrate" class="mini" hidden>Use a $400/ft scenario</button><label class="row">Assumed dollars per mile <input id="costrate" type="number" min="0" step="50000" placeholder="Enter an assumption" aria-label="Assumed dollars per mile" style="width:140px"></label><p class="hint">Starts at the $400 per foot the PSC sheet states, applied to the route length measured here. Clear the box to show no planning estimates. Applies only to defined new routes with no source estimate, excludes site-specific engineering, and historical estimates are not current quotes.</p><h3>What the numbers mean</h3>
+    <div class="caveat">
+      <b>Nearby homes</b> &mdash; assessor homes within a &frac14;-mile (1,320 ft) walk
+      along mapped streets. Measured to the property edge; entrances are not mapped.
+      Condo and apartment homes group at one marker.<br><br>
+      <b>Without sidewalk access</b> &mdash; those not within the same distance of an
+      existing sidewalk.<br><br>
+      <b>Already has sidewalk</b> &mdash; how much of <em>this route</em> already has
+      sidewalk beside it.<br><br>
+      Counts are assessor dwelling units and measure proximity, not benefit or users.
+      Comparisons cover only new routes with a defined extent. Costs keep source
+      estimates, your planning rate, appropriations and final spending separate.<br><br>
+      <b>Rough extent</b> &mdash; the written limits were unreadable, so the whole road
+      was used. Don't quote those figures.
+    </div>
+  </div>
+
+  <div id="meetingbar">
+    <span id="meetingcount" role="status"></span>
+    <button id="showmeeting">Show selected</button>
+    <button id="comparebtn">Compare</button>
+    <button id="clearmeeting">Clear selection</button>
+    <details id="sharemenu">
+      <summary>Share</summary>
+      <div class="share-actions">
+        <button id="copyshown">Copy link to results</button>
+        <button id="copymeeting">Copy link to selection</button>
+        <input id="meetinglink" aria-label="Share link" readonly hidden>
+      </div>
+    </details>
+    <span id="sharestatus" role="status"></span>
+  </div>
+  <div id="offlinestatus" role="status" style="padding:5px 18px;font-size:11px;color:#536965"></div>
+  <div id="resultbar"><span><span id="projcount" role="status"></span><button id="btnnumbers">What these mean</button><button id="btnsummary" aria-expanded="false">Totals</button></span>
+    <select aria-label="Sort projects" id="sortby" title="Sort the list">
+      <option value="reach">Most residences</option>
+      <option value="new">Most without access nearby</option>
+      <option value="len">Longest</option>
+      <option value="previous_cs">Previous Complete Streets order</option><option value="cost">Lowest estimated cost</option><option value="actual">Lowest verified final cost</option><option value="id">By ID</option>
+    </select>
+  </div>
+  <div id="summaryline" role="status" hidden></div>
+  <div id="projects"><p class="empty">Loading projects…</p></div>
+</aside>
+
+<!-- The selected projects side by side. Five columns need the whole window,
+     which the 372px sidebar cannot give them. -->
+<div id="compare" hidden role="dialog" aria-modal="true" aria-labelledby="comparetitle">
+  <div id="comparehead">
+    <h2 id="comparetitle">Projects side by side</h2>
+    <p id="comparenote"></p>
+    <div class="comparetools">
+      <button id="compareprint">Print</button>
+      <button id="compareclose">Close</button>
+    </div>
+  </div>
+  <div id="comparebody"></div>
+  <p id="comparescroll"></p>
+</div>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="project-policy.js"></script>
+<script src="meeting-links.js"></script>
+<script src="project-costs.js"></script>
+<script src="offline.js" defer></script>
+<script src="basemap.js"></script>
+<script>
+/* ===================== destination icon vocabulary ===================== */
+const ICON_CATEGORIES={
+  school:{color:'#8b6d32',label:'School',
+    path:'M3 17h14 M4 17V9l6-4 6 4v8 M8 17v-4h4v4 M6 10h1 M13 10h1 M10 5V2h4v2h-4'},
+  park:{color:'#50834c',label:'Park or recreation',
+    path:'M10 3l4 6h-2.5l3 4.5h-9L8.5 9H6l4-6z M10 13.5V17'},
+  trail:{color:'#50834c',label:'Trail',
+    path:'M5 16c2-1.5 1-4 3-5.5S10.5 7 9 4 M13 16c.5-2.5-1-4 0-6'},
+  post:{color:'#96794a',label:'Post office',
+    path:'M3.5 6h13v8h-13z M3.5 6.5l6.5 4.5 6.5-4.5'},
+  townhall:{color:'#8b6554',label:'Town hall',
+    path:'M3.5 16h13 M4.5 16V9 M8 16V9 M12 16V9 M15.5 16V9 M2.5 9h15L10 4 2.5 9z'},
+  municipal:{color:'#7c6d62',label:'Municipal building',
+    path:'M4 16h12 M5.5 16V7.5h9V16 M8 16v-3.5h4V16 M5.5 7.5L10 4l4.5 3.5'},
+  library:{color:'#8464a0',label:'Library',
+    path:'M10 6.2C8.6 5 6.6 4.7 4 5v9c2.6-.3 4.6 0 6 1.2 1.4-1.2 3.4-1.5 6-1.2V5c-2.6-.3-4.6 0-6 1.2z M10 6.2v9'},
+  fire:{color:'#b46855',label:'Fire station',
+    path:'M10 3.5s3.5 3 3.5 6.2a3.5 3.5 0 11-7 0C6.5 7.8 8 7 8 7s.5 1.5 1.5 1.5S10 5 10 3.5z'},
+  police:{color:'#536f9b',label:'Police',
+    path:'M10 3.5l5.5 2v4.2c0 3.2-2.4 5.3-5.5 6.3-3.1-1-5.5-3.1-5.5-6.3V5.5l5.5-2z'},
+  commercial:{color:'#a06b88',label:'Business or lodging',
+    path:'M4 8h12l-1 8H5L4 8z M7 8V6a3 3 0 016 0v2'},
+  cemetery:{color:'#7f8776',label:'Cemetery',
+    path:'M6.8 15.5V8.6a3.2 3.2 0 016.4 0v6.9 M4.6 15.5h10.8 M10 10v3.2 M8.6 11.3h2.8'},
+  water:{color:'#3c829c',label:'Beach or water',
+    path:'M3.5 13c1.5 0 1.5 1.3 3 1.3s1.5-1.3 3-1.3 1.5 1.3 3 1.3 1.5-1.3 3-1.3 M10 4.5a3 3 0 013 3c0 2-3 4.5-3 4.5S7 9.5 7 7.5a3 3 0 013-3z'},
+  other:{color:'#7d7b70',label:'Other destination',
+    path:'M10 4.5a3.2 3.2 0 013.2 3.2c0 2.4-3.2 7-3.2 7s-3.2-4.6-3.2-7A3.2 3.2 0 0110 4.5z'}};
+function destCategory(p){
+  const name=String(p.NAME1||'').toLowerCase(),cls=String(p.CLASS||'').toLowerCase();
+  if(/librar/.test(name))return 'library';
+  if(/school|academy/.test(name))return 'school';
+  if(/beach|pond|reservoir/.test(name))return 'water';
+  if(/trail|rail trail/.test(name))return 'trail';
+  if(/camp|field|park|recreation|ski|fair ?ground|conservation/.test(name))return 'park';
+  if(cls==='education')return 'school';
+  if(cls==='recreation')return 'park';
+  if(cls==='ups')return 'post';
+  if(cls==='town hall')return 'townhall';
+  if(cls==='police')return 'police';
+  if(cls==='fire')return 'fire';
+  if(cls==='cemetery')return 'cemetery';
+  if(cls==='hotel')return 'commercial';
+  if(cls==='condo')return 'other';
+  if(cls==='municipal')return 'municipal';
+  return 'other';
+}
+function destSvg(cat,s){
+  const c=ICON_CATEGORIES[cat]||ICON_CATEGORIES.other;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 20 20" aria-hidden="true">
+    <rect x="1" y="1" width="18" height="18" rx="4" fill="#f8f5ec" fill-opacity=".93"/>
+    <rect x="1" y="1" width="18" height="18" rx="4" fill="${c.color}" fill-opacity=".09" stroke="${c.color}" stroke-opacity=".35" stroke-width=".65"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="${c.path}" stroke="#f7f4ec" stroke-width="3.8" opacity=".94"/>
+      <path d="${c.path}" stroke="${c.color}" stroke-width="1.6"/>
+    </g></svg>`;
+}
+function destinationSize(cat){
+  return Math.max(16,Math.min(30,16+(map.getZoom()-12)*2.2+(cat==='school'||cat==='park'?2:0)));
+}
+const destIcon=cat=>L.divIcon({className:'dest-icon',iconSize:[30,30],
+  iconAnchor:[15,15],popupAnchor:[0,-12],html:destSvg(cat,destinationSize(cat))});
+
+/* ======================= colour vocabularies =======================
+   One wording per concept: the card badge, the legend and the filter
+   row all say the same thing. Earlier the badge said REMOVE while the
+   legend said "Flagged for removal", which read like a delete button. */
+const PHASE={
+  'Proposed':['#2563eb','Proposed'], 'Design':['#ca8a04','Design'],
+  'Construction':['#ea580c','Construction'], 'Completed':['#16a34a','Completed'],
+  'Unknown':['#4b5563','Status unconfirmed']};
+const TYPE={
+  sidewalk:['#2563eb','New sidewalk'], reconstruction:['#7c3aed','Sidewalk rebuild'],
+  crossing:['#ea580c','Crossing'], intersection:['#b91c1c','Intersection'],
+  calming:['#0891b2','Traffic calming / speed'], other:['#6b7280','Type needs review']};
+const IMPACT=['#dbeafe','#93c5fd','#60a5fa','#2563eb','#1e3a8a'];
+const IMPACT_BREAKS=[50,150,300,500];
+const IMPACT_LABEL=['under 50','50–149','150–299','300–499','500+'];
+/* Sidewalk condition deliberately avoids the project palette: greens and
+   reds here would otherwise read as project phase or as the selection. */
+const CONDITION={
+  'Good':['#487b62','Good'],
+  'Fair':['#9d7a00','Fair'],
+  'Poor':['#bd367c','Poor'],
+  'Unknown':['#a8b3bf','Condition not recorded']};
+const SELECT_HALO='#0b5cab';
+/* Slate, not sage. The sage read as vegetation against the basemap's
+   park fill, which is exactly where sidewalk matters most. Slate was no
+   better: it sat next to the blue of a proposed project. Every hue on this
+   map is spoken for, so the network is near-neutral concrete instead --
+   low enough in saturation to compete with nothing. Both sidewalk layers
+   share it, since they are the same thing surveyed or not, and the dash
+   carries the distinction. The unconfirmed-status grey is darkened so a
+   project still outranks the network it sits on. */
+const EXISTING_SIDEWALK='#7b8a90';
+
+const {typeOf,isSidewalk,isRough,scopeOf,comparable,metric,statusOf,isRemoved}=PSCProjectPolicy;
+const phaseOf=statusOf;
+function impactBucket(n){
+  if(n===null||n===undefined||n==='')return -1;
+  let i=0,v=Number(n);
+  while(i<IMPACT_BREAKS.length&&v>=IMPACT_BREAKS[i])i++;
+  return i;
+}
+const condOf=p=>{const c=String(p.SidewalkCondition||'').trim();
+  return CONDITION[c]?c:'Unknown';};
+
+/* ============================== map ============================== */
+const map=L.map('map',{zoomControl:true}).setView([42.58,-71.44],12);
+map.attributionControl.addAttribution('Residential parcel data: <a href="https://www.mass.gov/info-details/massgis-data-property-tax-parcels">MassGIS</a>');
+const CANVAS=L.canvas({padding:.3});
+map.createPane('destinationContext').style.zIndex=450;
+const basemaps=PSCBasemap.create(map);
+const POPUP={maxWidth:300,autoPanPadding:[14,14]};
+const sizePopups=()=>document.documentElement.style.setProperty(
+  '--popmax',Math.max(130,map.getSize().y-96)+'px');
+map.on('resize',sizePopups);sizePopups();
+/* Clicking a line opens its popup and also fits the map to the line. The
+   fit runs after Leaflet has already panned the popup into view, which
+   undid it and left the card hanging off the top of the map. Re-fit the
+   popup once the map stops moving; update() is a no-op when it already
+   fits. */
+map.on('popupopen',e=>{
+  // Not on moveend: Leaflet's own pan-into-view stops the running fitBounds
+  // animation, which fires moveend early, so a one-shot listener is spent
+  // before the map has finished moving. A short schedule covers the
+  // animation and then stops, so a later drag of the user's is left alone.
+  const refit=()=>{if(map._popup===e.popup){try{e.popup.update();}catch(err){}}};
+  [60,320,700].forEach(ms=>setTimeout(refit,ms));
+});
+
+const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sourceDate=v=>v==null?'Not recorded':new Date(Number(v)).toISOString().slice(0,10);
+const provenanceNote=()=>'<p class="condition-note">BETA field inspection, 31 March &ndash; 17 April 2025. Every surveyed segment is graded. Sidewalk the survey missed is drawn separately, ungraded, and still counts as access. <a href="https://westfordma.gov/DocumentCenter/View/17241/Sidewalk-Condition-Map" target="_blank" rel="noopener">Published BETA map</a></p>';
+const fmt=n=>(n===undefined||n===null||n==='')?'—':Number(n).toLocaleString();
+const dist=ft=>{if(ft===undefined||ft===null||ft==='')return '—';
+  const n=Number(ft);
+  return n<1000?`${Math.round(n).toLocaleString()} ft`:`${(n/5280).toFixed(2)} mi`;};
+const distBoth=ft=>{if(ft===undefined||ft===null||ft==='')return '—';
+  const n=Number(ft);
+  return n<1000?`${Math.round(n).toLocaleString()} ft`
+    :`${(n/5280).toFixed(2)} mi (${Math.round(n).toLocaleString()} ft)`;};
+const tbl=rows=>'<table>'+rows
+  .filter(r=>r[1]!==undefined&&r[1]!==null&&r[1]!=='')
+  .map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')+'</table>';
+
+const groups={};
+function addGroup(key,label,layer,on,swatch,live){
+  groups[key]={label,layer,on:!!on,swatch,live:!!live};
+  if(on)layer.addTo(map);
+}
+async function loadAllArcGIS(url){
+  const PAGE=2000;let offset=0,out=[],guard=0;
+  while(guard++<20){
+    const q=new URLSearchParams({where:'1=1',outFields:'*',returnGeometry:'true',
+      outSR:'4326',orderByFields:'OBJECTID ASC',resultOffset:String(offset),
+      resultRecordCount:String(PAGE),f:'geojson'});
+    const r=await fetch(`${url}/query?${q}`,{signal:AbortSignal.timeout(15000)});
+    if(!r.ok)throw new Error(`${r.status} from ${url}`);
+    const d=await r.json();const got=(d&&d.features)||[];
+    out=out.concat(got);
+    if(got.length<PAGE)break;
+    offset+=got.length;
+  }
+  return {type:'FeatureCollection',features:out};
+}
+function liveArcGIS(url,style,popup,snapshot){
+  const g=L.geoJSON(null,{renderer:CANVAS,style,
+    onEachFeature:(f,l)=>l.bindPopup(()=>popup(f.properties))});
+  g.loaded=false;g.loading=false;
+  if(snapshot)fetch(snapshot).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{if(!g.loaded){g.addData(d);g.fire('psc:loaded',{count:d.features.length,data:d});}}).catch(()=>{});
+  g.refresh=async()=>{
+    if(g.loaded||g.loading)return;
+    g.loading=true;
+    try{const d=await loadAllArcGIS(url);
+      g.clearLayers();g.addData(d);g.loaded=true;
+      g.fire('psc:loaded',{count:d.features.length,data:d});
+    }catch(e){console.warn('Using saved town inventory; live refresh unavailable.',e.message);g.fire('psc:offline');}finally{g.loading=false;}
+  };
+  return g;
+}
+const TOWN='https://services6.arcgis.com/w8CSfL81tpJRKyUg/arcgis/rest/services';
+
+/* ============================ load & build ============================ */
+const FILES=['all-projects.geojson','candidate-projects.geojson',
+  'residences.geojson','destinations.geojson','roads.geojson','project-costs.json','project-metadata.json'];
+Promise.all(FILES.map(f=>fetch(f,{cache:'no-cache'})
+  .then(r=>{if(!r.ok)throw new Error('Could not load '+f);return r.json();})))
+.then(([traced,candidates,homes,dests,roads,costData,metadata])=>{
+
+/* ---- state. Visible sets, not hidden sets: every committee question is
+   "show me only X", so the model should be what IS shown. ---- */
+let scheme='phase', condMode=false, selectedId=null, projectView='all', inventoryLimit=75;
+const lineLayers={}, dotLayers={}, shedLayers={}, nearbyHomeLayers={};
+const meetingIds=new Set();
+// Sets keep insertion order, so the pick order is the number on the map.
+const ordinalOf=id=>[...meetingIds].indexOf(id)+1;
+const expanded=new Set();
+const highlighted=id=>meetingIds.size?meetingIds.has(id):id===selectedId;
+let redrawList=()=>{};
+let swData=null;
+
+const tracedLines=(traced.features||[]).filter(f=>f.properties.role==='traced_line').map(f=>({...f,properties:{...f.properties,source_status:f.properties.status,source_project_type:f.properties.project_type,...metadata.projects[f.properties.psc_id]}}));
+const tracedSheds=(traced.features||[]).filter(f=>f.properties.role==='traced_catchment');
+// Candidates become first-class rows so they obey the same filters; they
+// used to escape every filter and turn up in a crossings-only list.
+const candLines=(candidates.features||[]).filter(f=>f.properties.role==='candidate_line')
+  .map(f=>({...f,properties:{...f.properties,is_candidate:true,
+    psc_id:f.properties.psc_id, status:'Proposed',
+    project_type:f.properties.project_type||'Sidewalk',
+    residences_served:f.properties.dwelling_units,
+    gain_first_sidewalk_access:f.properties.new_units_served,
+    trace_method:f.properties.trace_method||'whole road',...metadata.projects[f.properties.psc_id]}}));
+const allFeatures=tracedLines.concat(candLines);
+
+const phasesPresent=[...new Set(allFeatures.map(f=>phaseOf(f.properties)))];
+const typesPresent=[...new Set(allFeatures.map(f=>typeOf(f.properties)))];
+const activePhases=()=>phasesPresent.filter(p=>p!=='Completed');
+let includeRequests=true,includeRemoved=false;
+const showPhase=new Set(phasesPresent);
+const viewTypes={sidewalk:['sidewalk'],rebuild:['reconstruction'],crossings:['crossing','intersection'],other:['calming','other']};
+const presets={
+  all:{},
+  previous:{list:'previous'},
+  proposed_addition:{list:'proposed_addition'},
+  requests:{requestsOnly:true},
+  underway:{phases:['Design','Construction']},
+};
+const typesFor=view=>viewTypes[view]||typesPresent;
+const showType=new Set(typesFor('all'));
+const showCond=new Set(Object.keys(CONDITION));
+
+const listMembership=p=>p.list_membership||'unverified';
+const planningGroup=p=>p.planning_group||({previous:'previous',proposed_addition:'proposed_addition'}[listMembership(p)]||'other_psc');
+const planningLabel=p=>({previous:'Complete Streets — previous list',proposed_addition:'Complete Streets candidate',other_psc:'Other PSC-identified project'})[planningGroup(p)];
+const matchesCS=p=>$('cslistfilter').value==='all'||planningGroup(p)===$('cslistfilter').value;
+function inView(p){
+  if(viewTypes[projectView]&&scopeOf(p)!==projectView)return false;
+  if(presets[projectView]?.requestsOnly&&!p.is_intake_request)return false;
+  return (!p.is_intake_request||includeRequests)&&(!isRemoved(p)||includeRemoved)&&matchesCS(p);
+}
+const visible=p=>matchesSearch(p)&&(projectView==='meeting'?meetingIds.has(p.psc_id):
+  inView(p)&&showPhase.has(phaseOf(p))&&showType.has(typeOf(p)));
+function matchesSearch(p){const q=document.getElementById('projfilter').value.trim().toLowerCase();return !q||[p.name,p.psc_id,p.status,p.project_type,planningLabel(p),p.corridor_group,p.construction_stage,p.previous_cs_number?'Previous Complete Streets #'+p.previous_cs_number:'',p.draft_list_number?'Draft reference '+p.draft_list_number:'',listMembership(p)==='proposed_addition'?'Proposed addition':'',(PHASE[phaseOf(p)]||PHASE.Unknown)[1]].join(' ').toLowerCase().includes(q);}
+
+function colourOf(p){
+  if(scheme==='type')return (TYPE[typeOf(p)]||TYPE.other)[0];
+  if(scheme==='impact'){
+    const b=impactBucket(metric(p,'residences_served'));
+    return b<0?'#cbd5e1':IMPACT[Math.min(b,IMPACT.length-1)];
+  }
+  return (PHASE[phaseOf(p)]||PHASE.Unknown)[0];
+}
+
+/* The three projects on screen have to be findable at a glance. The
+   existing network was drawn heavier than they were -- weight 5.2 at full
+   opacity against their 4 -- so it won the eye in exactly the view where
+   the projects are the point. Sidewalk is now thinner and desaturated, the
+   project line is thicker, a selected one is thicker still, and .projline
+   gives every project a white casing so it reads over the network it
+   crosses. */
+function baseStyle(f){
+  const p=f.properties, dash=isRough(p)?'9,6':null;
+  if(condMode)return {color:'#64748b',weight:2,opacity:.25,dashArray:dash};
+  return {color:colourOf(p),weight:highlighted(p.psc_id)?7:5,opacity:1,
+          lineCap:'round',dashArray:dash};
+}
+
+/* ---- context layers ---- */
+addGroup('roads','Road centrelines',L.geoJSON(roads,{renderer:CANVAS,
+  style:{color:'#9aa5b1',weight:1.2,opacity:.6},
+  onEachFeature:(f,l)=>l.bindPopup(`<b>${f.properties.FULLNAME||'Unnamed road'}</b>`)
+}),false,'#9aa5b1');
+
+const liveSidewalks=liveArcGIS(`${TOWN}/ADA_Sidewalk_Inventory/FeatureServer/1`,
+  f=>swStyleFor(f),
+  p=>'<b>'+escapeHtml(p.StreetName||'Existing sidewalk')+'</b>'+tbl([['Inspected condition',p.SidewalkCondition||'not recorded'],
+      ['Material',p.SidewalkMaterial],['Width (ft)',p.SidewalkWidth],['Curbing',p.Curbing],
+      ['Grass strip',p.SidewalkGrassStrip],['Length (mi)',p.Miles==null?null:Number(p.Miles).toFixed(2)],
+      ['Inspected',sourceDate(p.InspectionDate)],['Notes',p.Notes]])+provenanceNote(),'existing-sidewalks.geojson');
+function swStyleFor(f){
+  const c=condOf(f.properties);
+  if(!condMode)return {color:EXISTING_SIDEWALK,weight:3,opacity:.9,lineCap:'round'};
+  if(!showCond.has(c))return {opacity:0,weight:0,interactive:false};
+  return {color:CONDITION[c][0],weight:3.4,opacity:.95};
+}
+liveSidewalks.on('psc:loaded',e=>{swData=e.data;updateCondition();});
+addGroup('live-sidewalks','Existing sidewalks',liveSidewalks,true,EXISTING_SIDEWALK,true);
+
+/* Sidewalk the town has mapped that the BETA survey did not cover. BETA
+   surveyed town right of way, so most of this is outside it, but the only
+   things we actually know are that it is absent from the survey and
+   whatever the town's own Notes field says -- "School", "Private",
+   "State", or nothing. Do not infer maintenance from that: the Westford
+   Academy walks are noted "School" and are plainly cleared. These count as
+   access like any other sidewalk; they simply have no inspected grade. */
+const OTHER_SIDEWALK='#aab6ba';
+const otherSidewalks=L.geoJSON(null,{renderer:CANVAS,
+  style:{color:OTHER_SIDEWALK,weight:2.6,opacity:.8,dashArray:'5 4',lineCap:'round'},
+  onEachFeature:(f,l)=>l.bindPopup(()=>'<b>Not in the BETA survey</b>'
+    +tbl([['Town note',f.properties.note],['Width',f.properties.width&&Number(f.properties.width)?f.properties.width:null]])
+    +'<p class="condition-note">Not covered by the 2025 BETA survey, so no inspected condition. Counts as sidewalk access. The town note is shown as recorded and says nothing about upkeep.</p>')});
+fetch('other-sidewalks.geojson',{cache:'no-cache'})
+  .then(r=>r.ok?r.json():null).then(d=>{if(d)otherSidewalks.addData(d);}).catch(()=>{});
+addGroup('other-sidewalks','Sidewalk not in the BETA survey',otherSidewalks,true,OTHER_SIDEWALK,false);
+
+addGroup('live-crossings','Marked crossings',
+  liveArcGIS(`${TOWN}/Crosswalks_Oct_2026/FeatureServer/9`,
+    {color:'#0ea5e9',weight:4,opacity:.9},
+    p=>'<b>Marked crossing</b>'+tbl([['Crosswalk ID',p.Crosswalk_ID],
+        ['Condition',p.Condition],['Material',p.Material],['Area',p.Area_Name]]),'existing-crossings.geojson'),
+  true,'#0ea5e9',true);
+
+function homePopup(p){
+  const addresses=p.addresses||[p.a||'Residential property'];
+  return '<b>'+escapeHtml(addresses.length>1?'Shared residential property':addresses[0])+'</b>'+tbl([
+    ['Residential units (assessor)',fmt(p.u)],['Assessor records',fmt(p.records||1)],
+    ['Property type',escapeHtml(p.d)],['Town',escapeHtml(p.t)],
+    ['Homes estimated from use code',p.e?fmt(p.e):null]])+
+    '<p class="condition-note">Assessor records, including condos and apartments. One marker per property; entrances are not mapped.</p>'+
+    (addresses.length>1?'<details><summary>'+addresses.length+' addresses</summary><div class="home-addresses">'+addresses.map(escapeHtml).join('<br>')+'</div></details>':'');
+}
+function homeMarker(f,ll,counted=false){
+  const p=f.properties,n=Number(p.u||1),multi=n>1;
+  const marker=L.circleMarker(ll,{renderer:counted?undefined:CANVAS,radius:multi?Math.max(11,String(n).length*3.3+5):counted?5:3.5,
+    color:counted?'#fff':'#f7f5ee',weight:counted?1.6:1,
+    fillColor:counted?'#0b5cab':'#527e73',fillOpacity:counted?1:.62});
+  if(multi)marker.bindTooltip(fmt(n),{permanent:true,direction:'center',className:'home-count',opacity:1});
+  marker.bindPopup(()=>homePopup(p),POPUP);return marker;
+}
+addGroup('homes','Residential properties (numbers = homes)',L.geoJSON(homes,{
+  pointToLayer:(f,ll)=>homeMarker(f,ll)}),false,'#527e73');
+
+const destinationCategories=new Set(Object.keys(ICON_CATEGORIES).filter(k=>k!=='cemetery'));
+const destinationLayer=L.geoJSON(dests,{
+  filter:f=>destinationCategories.has(destCategory(f.properties)),
+  pointToLayer:(f,ll)=>L.marker(ll,{pane:'destinationContext',icon:destIcon(destCategory(f.properties)),
+    title:f.properties.NAME1||'Destination'}),
+  onEachFeature:(f,l)=>{const cat=destCategory(f.properties);
+    l.bindTooltip(f.properties.NAME1||ICON_CATEGORIES[cat].label,{direction:'top'});
+    l.bindPopup('<b>'+escapeHtml(f.properties.NAME1||'Destination')+'</b>'+
+      tbl([['Type',ICON_CATEGORIES[cat].label],['Address',escapeHtml(f.properties.ADDRESS||'')]]));}
+});
+addGroup('destinations','Town destinations',destinationLayer,true,'#7d7267');
+map.on('zoomend',()=>destinationLayer.eachLayer(l=>l.setIcon(destIcon(destCategory(l.feature.properties)))));
+function refreshDestinations(autoEnable=false){
+  destinationLayer.clearLayers().addData(dests);
+  if(autoEnable&&destinationCategories.size&&!map.hasLayer(destinationLayer))setLayer('destinations',true);
+}
+
+/* ---- projects: SVG so they stay clickable and can carry a halo ---- */
+const haloLayer=L.layerGroup().addTo(map);
+const projectLayer=L.layerGroup().addTo(map);
+// Short projects — a 150 ft crossing is sub-pixel town-wide — also get a
+// dot, so "where are the crossings?" is answerable by looking.
+const dotLayer=L.layerGroup().addTo(map);
+// The pick order, drawn on the map. A row numbered 3 and the line numbered
+// 3 are the same project -- that is the whole job of this layer.
+const meetingNumbers=L.layerGroup().addTo(map);
+
+/* Row to line, and line back to row. */
+function emphasise(id,on){
+  const f=allFeatures.find(x=>x.properties.psc_id===id);
+  const l=lineLayers[id];
+  if(f&&l&&projectLayer.hasLayer(l)){
+    if(on){l.setStyle({weight:9,opacity:1});l.bringToFront();}
+    else l.setStyle(baseStyle(f));
+  }
+  const dot=dotLayers[id];
+  if(dot&&dotLayer.hasLayer(dot))dot.setStyle(on
+    ?{color:'#111827',weight:4}
+    :{color:highlighted(id)?SELECT_HALO:'#fff',weight:highlighted(id)?3:2});
+}
+function litRow(id,on){
+  const card=document.querySelector(`.proj[data-id="${id}"]`);
+  if(card)card.classList.toggle('lit',on);
+}
+/* The badge goes on the line, not at the centre of its bounding box: an
+   L-shaped route puts that centre in somebody's back garden. */
+function labelPoint(f){
+  const flat=ll=>Array.isArray(ll[0])?flat(ll.reduce((a,b)=>a.length>b.length?a:b)):ll;
+  try{
+    const parts=L.geoJSON(f).getLayers()[0];
+    if(parts.getLatLngs){
+      const pts=flat(parts.getLatLngs());
+      if(pts.length)return pts[Math.floor(pts.length/2)];
+    }
+    if(parts.getLatLng)return parts.getLatLng();
+  }catch(e){}
+  const b=L.geoJSON(f).getBounds();
+  return b.isValid()?b.getCenter():null;
+}
+function drawMeetingNumbers(){
+  meetingNumbers.clearLayers();
+  if(condMode)return;
+  [...meetingIds].forEach((id,i)=>{
+    const f=allFeatures.find(x=>x.properties.psc_id===id);
+    if(!f||!visible(f.properties))return;
+    const at=labelPoint(f);
+    if(!at)return;
+    meetingNumbers.addLayer(L.marker(at,{keyboard:false,
+      title:`${i+1}. ${f.properties.name}`,
+      icon:L.divIcon({className:'meetnum',html:String(i+1),
+                      iconSize:[22,22],iconAnchor:[11,11]})})
+      .on('click',()=>selectProject(id,{zoom:false}))
+      .on('mouseover',()=>litRow(id,true)).on('mouseout',()=>litRow(id,false)));
+  });
+}
+
+allFeatures.forEach(f=>{
+  const p=f.properties, id=p.psc_id;
+  const line=L.geoJSON(f,{style:baseStyle,className:'projline',
+    onEachFeature:(ff,l)=>{l.on('click',()=>selectProject(id));
+      l.bindPopup(()=>projectPopup(p),POPUP);
+      l.on('mouseover',()=>litRow(id,true)).on('mouseout',()=>litRow(id,false));}});
+  lineLayers[id]=line;
+  const len=Number(p.length_ft||0);
+  if(!isSidewalk(p)||!len||len<900){
+    const b=L.geoJSON(f).getBounds(), c=b.getCenter();
+    const dot=L.circleMarker(c,{radius:isSidewalk(p)?6:8,color:'#fff',weight:2,
+      fillColor:colourOf(p),fillOpacity:1});
+    dot.on('click',()=>selectProject(id));
+    dot.bindPopup(()=>projectPopup(p),POPUP);
+    dot.on('mouseover',()=>litRow(id,true)).on('mouseout',()=>litRow(id,false));
+    dotLayers[id]=dot;
+  }
+});
+
+const costRate=()=>Number($('costrate').value)||null;
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
+const costFor=p=>PSCCosts.estimate(p,costData.projects[p.psc_id],costRate());
+function costRows(p){
+  const c=costFor(p),record=costData.projects[p.psc_id];
+  const rows=[[c?.basis==='source'?(record.source_kind==='engineering'?'Engineering estimate (Sep 2026)':'Source-sheet estimate'):'Planning estimate',c?money(c.amount):'Not available']];
+  if(record?.additional_allowance&&!record.scope_mismatch)rows.push(['Additional allowance (included)',money(record.additional_allowance)]);
+  if(record?.scope_mismatch)rows.push(['Engineering estimate (wider scope)',money(record.estimate)]);
+  rows.push(['Verified final spending',record?.actual!=null?money(record.actual):'Not yet verified']);return rows;
+}
+function costContext(p){
+  const r=costData.projects[p.psc_id],c=costFor(p),parts=[];
+  if(r){
+    parts.push(r.source_kind==='engineering'?'Engineering · Sep 2026 · '+esc(r.source_cell)+'.':esc(r.source)+'.');
+    if(r.formula){
+      const terms=r.components.map(t=>fmt(t.length)+' × '+money(t.rate));
+      if(r.additional_allowance)terms.push(money(r.additional_allowance));
+      parts.push(terms.join(' + ')+' = '+money(r.estimate)+'.');
+    }
+    if(r.scope_mismatch)parts.push('Quote covers Blanchard–Main, rather than the short mapped link.');
+    else if(p.psc_id==='PSC-0032')parts.push('Includes Patten sidewalk improvements and WA crossings.');
+    else if(p.psc_id==='PSC-0018')parts.push('Shelly–BFRT scope; Sleigh extension not included.');
+    if(r.unit_note)parts.push(esc(r.unit_note));
+    else if(r.length_warning&&!r.scope_mismatch)parts.push('Source and mapped lengths differ; verify extent.');
+    if(r.shared_project_ids?.length>1)parts.push('Same estimate as '+r.shared_project_ids.filter(id=>id!==p.psc_id).map(esc).join(', ')+'.');
+  }
+  if(c?.basis==='assumption')parts.push('Scenario: '+money(costRate())+'/mile × mapped length; extras excluded.');
+  else if(!r)parts.push(isRough(p)?'Define the extent before estimating.':'No source estimate. A planning rate can be entered in Filters & layers.');
+  if(r?.funding)parts.push(...r.funding.map(f=>'<a href="'+f.url+'" target="_blank" rel="noopener">Appropriation</a>: '+money(f.amount)+'; shared project scope.'));
+  return '<details class="costnotes"><summary>Cost details</summary>'+parts.map(text=>'<p>'+text+'</p>').join('')+'</details>';
+}
+/* The one line under the name in the collapsed row: what you need to tell
+   two projects apart without opening either. */
+function rowMeta(p){
+  const bits=[(PHASE[phaseOf(p)]||PHASE.Unknown)[1]];
+  if(isSidewalk(p)&&!isRough(p)&&p.length_ft)bits.push(dist(p.length_ft));
+  if(!isSidewalk(p))bits.push(TYPE[typeOf(p)][1]);
+  if(comparable(p)){
+    const n=metric(p,'residences_served');
+    if(n!=null&&n!=='')bits.push(fmt(n)+' homes');
+  }
+  if(isRough(p))bits.push('extent unverified');
+  if(isRemoved(p))bits.push('removed');
+  return bits.join(' \u00b7 ');
+}
+function projectRows(p){
+  const refs=[];
+  if(p.previous_cs_number)refs.push(['Previous Complete Streets #',esc(p.previous_cs_number)]);
+  else if(listMembership(p)==='proposed_addition')refs.push(['Planning list','Complete Streets candidate'],['Draft reference',esc(p.draft_list_number)]);
+  else refs.push(['Planning list',planningLabel(p)]);
+  if(p.construction_stage)refs.push(['Cold Spring construction stage',esc(p.construction_stage)+' (of three stages)']);
+  if((p.source_status||p.status)==='Design Funded')refs.push(['Funding','Design funded']);
+  if(isRemoved(p))refs.push(['Inventory','Removed from consideration']);
+  if(!isSidewalk(p))return refs.concat( [['Project type',TYPE[typeOf(p)][1]],['Location','Approximate reference point'],...costRows(p)]);
+  const rows=refs.concat([['Route length',isRough(p)?'Extent needs verification':dist(p.length_ft)]]);
+  if(comparable(p))rows.push(['Nearby homes (¼-mile walk)',fmt(metric(p,'residences_served'))],['Mapped property locations',fmt(p.residential_properties)],['Nearby homes without sidewalk access',fmt(metric(p,'gain_first_sidewalk_access'))]);
+  if(!isRough(p)&&p.existing_sidewalk_pct!=null)rows.push(['Route already beside a sidewalk',p.existing_sidewalk_pct+'%']);
+  return rows.concat(costRows(p));
+}
+function referenceContext(p){
+  return (p.scope_note?'<div class="mt">'+esc(p.scope_note)+'</div>':'')+
+    (p.reference_scope_note?'<div class="prov">'+esc(p.reference_scope_note)+'</div>':'');
+}
+function projectContext(p){
+  if(!isSidewalk(p))return '<div class="mt">'+(typeOf(p)==='other'?'Project type is missing; confirm its scope before comparing it with sidewalk gaps.':'Location marker only. This project is not a new sidewalk route; sidewalk-access metrics do not apply.')+'</div>';
+  if(typeOf(p)==='reconstruction')return '<div class="mt">Rebuild of existing sidewalk. Kept separate from new network gaps.</div>';
+  if(isRough(p))return '<div class="mt warnx">Extent needs verification. Household estimates are excluded from comparisons.</div>';
+  if(p.is_candidate)return '<div class="mt">New request, not yet adopted. Household estimates are excluded from comparisons.</div>';
+  if(p.status==='Completed')return '<div class="mt">Completed work: shown for context, excluded from gap comparisons.</div>';
+  return (p.connectivity?'<div class="mt">'+escapeHtml(p.connectivity)+'</div>':'')+
+    (Number(p.existing_sidewalk_pct)===100?'<div class="mt">Inventory already shows sidewalk here; phase and remaining work need confirmation.</div>':'');
+}
+function projectPopup(p){
+  const ph=(PHASE[phaseOf(p)]||PHASE.Unknown)[1];
+  return '<b>'+escapeHtml(p.name)+'</b>'+nearbyPopupButton(p)+tbl([['Status',ph],...projectRows(p),['Reference',p.psc_id]])+projectContext(p)+referenceContext(p)+costContext(p);
+}
+
+function canShowNearby(p){return comparable(p)&&tracedSheds.some(f=>f.properties.psc_id===p.psc_id);}
+function nearbyPopupButton(p){
+  if(!canShowNearby(p))return '';
+  const on=!!shedLayers[p.psc_id];
+  return '<button type="button" class="shedbtn'+(on?' on':'')+'" data-nearby-project="'+p.psc_id+'" aria-pressed="'+on+'">'+(on?'Hide':'Show')+' nearby homes area</button>';
+}
+function syncNearbyButtons(id){
+  const on=!!shedLayers[id];
+  document.querySelectorAll('[data-nearby-project="'+id+'"]').forEach(b=>{
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.textContent=(on?'Hide':'Show')+' nearby homes area';
+  });
+}
+map.on('popupopen',e=>{
+  const element=e.popup.getElement();if(!element)return;
+  element.querySelectorAll('[data-nearby-project]').forEach(b=>{
+    syncNearbyButtons(b.dataset.nearbyProject);
+    b.onclick=event=>{event.stopPropagation();toggleShed(b.dataset.nearbyProject,b);};
+  });
+});
+
+function applyFilters(){
+  haloLayer.clearLayers();
+  projectLayer.clearLayers();
+  dotLayer.clearLayers();
+  allFeatures.forEach(f=>{
+    const p=f.properties,id=p.psc_id;
+    if(condMode||!visible(p))return;
+    if(highlighted(id)&&isSidewalk(p)){
+      haloLayer.addLayer(L.geoJSON(f,{interactive:false,style:{color:SELECT_HALO,weight:14,
+        opacity:.35,lineCap:'round'}}));
+    }
+    lineLayers[id].setStyle(baseStyle(f));
+    if(isSidewalk(p))projectLayer.addLayer(lineLayers[id]);
+    if(dotLayers[id]){
+      dotLayers[id].setStyle({fillColor:condMode?'#64748b':colourOf(p),fillOpacity:condMode?.35:1,
+        radius:highlighted(id)?10:isSidewalk(p)?6:8,
+        color:highlighted(id)?SELECT_HALO:'#fff',
+        weight:highlighted(id)?3:2});
+      dotLayer.addLayer(dotLayers[id]);
+    }
+  });
+  Object.keys(shedLayers).forEach(id=>{
+    const f=allFeatures.find(x=>x.properties.psc_id===id);
+    if(f&&(condMode||!visible(f.properties))){
+      map.removeLayer(shedLayers[id]);delete shedLayers[id];
+      if(nearbyHomeLayers[id]){map.removeLayer(nearbyHomeLayers[id]);delete nearbyHomeLayers[id];}
+    }
+  });
+  drawMeetingNumbers();
+  renderChips(); renderLegend(); redrawList();renderMeetingBar();
+}
+
+function selectProject(id,opts){
+  if(!lineLayers[id])return;
+  selectedId=id; applyFilters();
+  const l=lineLayers[id];
+  if(l&&(!opts||opts.zoom!==false)){
+    try{const p=allFeatures.find(f=>f.properties.psc_id===id).properties;if(isSidewalk(p))map.fitBounds(l.getBounds().pad(.45),{maxZoom:17});else map.setView(l.getBounds().getCenter(),16);}catch(e){}
+  }
+  markCard(id);if(!meetingIds.size)history.replaceState(null,'',location.pathname+location.search+'#'+id);
+}
+function markCard(id){
+  document.querySelectorAll('.proj.focus').forEach(d=>d.classList.remove('focus'));
+  const card=document.querySelector(`.proj[data-id="${id}"]`);
+  if(!card)return;
+  const box=document.getElementById('projects');
+  const pr=box.getBoundingClientRect(),cr=card.getBoundingClientRect();
+  card.classList.add('focus');
+  // An open card can be taller than the list. Pulling its bottom into view
+  // then pushes its name and number off the top, which is the one part you
+  // need to know which project you are reading.
+  if(cr.height>pr.height||cr.top<pr.top)box.scrollTop+=cr.top-pr.top;
+  else if(cr.bottom>pr.bottom)box.scrollTop+=cr.bottom-pr.bottom;
+}
+/* Show catchment used to change the button label and nothing visible: at
+   street-level zoom the quarter-mile polygon is entirely off-screen. */
+function toggleShed(id,btn){
+  if(shedLayers[id]){map.removeLayer(shedLayers[id]);delete shedLayers[id];
+    if(nearbyHomeLayers[id]){map.removeLayer(nearbyHomeLayers[id]);delete nearbyHomeLayers[id];}
+    syncNearbyButtons(id);renderLegend();return;}
+  const project=allFeatures.find(f=>f.properties.psc_id===id);
+  if(!project||!comparable(project.properties))return;
+  const feats=tracedSheds.filter(f=>f.properties.psc_id===id);
+  if(!feats.length){btn.textContent='No nearby homes area';btn.disabled=true;return;}
+  const lay=L.geoJSON({type:'FeatureCollection',features:feats},{
+    style:{color:'#0b5cab',weight:1.8,opacity:.9,fillColor:'#0b5cab',fillOpacity:.14},
+    onEachFeature:(f,l)=>l.bindPopup(`<b>Nearby homes area</b>`+
+      tbl([['Residential units (assessor)',fmt(metric(project.properties,'residences_served'))],['Property locations',fmt(project.properties.residential_properties)],['Distance',fmt(project.properties.distance_ft||1320)+' feet (¼ mile)']])+
+      '<p class="condition-note">Homes within a &frac14;-mile walk, measured to the property edge. Blue markers are the counted properties; a number means homes sharing that location.</p>')}).addTo(map);
+  lay.bringToBack(); shedLayers[id]=lay;
+  const ids=new Set(project.properties.nearby_property_ids||[]);
+  nearbyHomeLayers[id]=L.geoJSON(homes,{filter:f=>ids.has(f.properties.id),
+    pointToLayer:(f,ll)=>homeMarker(f,ll,true)}).addTo(map);
+  syncNearbyButtons(id);
+  renderLegend();
+  try{const bounds=lay.getBounds();if(nearbyHomeLayers[id].getLayers().length)bounds.extend(nearbyHomeLayers[id].getBounds());map.fitBounds(bounds.pad(.12));}catch(e){}
+}
+
+/* Sidebar controls. Status, type and search filter the same map/list set. */
+const $=id=>document.getElementById(id);
+const esc=escapeHtml;
+function setValues(set,values){set.clear();values.forEach(v=>set.add(v));}
+function filterRows(box,vocab,set,counts,onChange){
+  box.replaceChildren();
+  Object.entries(vocab).forEach(([key,[col,label]])=>{
+    if(!(key in counts))return;
+    const row=document.createElement('div');row.className='row';
+    const lab=document.createElement('label');
+    const cb=document.createElement('input');cb.type='checkbox';cb.checked=set.has(key);
+    cb.setAttribute('aria-label',label);
+    const sw=document.createElement('span');sw.className='sw';sw.style.background=col;
+    const name=document.createElement('span');name.className='nm';name.textContent=label;
+    const n=document.createElement('span');n.className='n';n.textContent=fmt(counts[key]);
+    lab.append(cb,sw,name,n);
+    cb.addEventListener('change',()=>{cb.checked?set.add(key):set.delete(key);onChange();});
+    const only=document.createElement('button');only.className='only';only.textContent='ONLY';
+    only.setAttribute('aria-label','Show only '+label);
+    only.addEventListener('click',()=>{setValues(set,[key]);onChange();});
+    row.append(lab,only);box.append(row);
+  });
+}
+function countBy(features,key){const counts={};features.forEach(f=>{const k=key(f.properties);counts[k]=(counts[k]||0)+1;});return counts;}
+function renderProjectFilters(){
+  $('includerequests').checked=includeRequests;
+  $('includerequests').disabled=!!presets[projectView]?.requestsOnly;
+  $('includeremoved').checked=includeRemoved;
+  const eligible=allFeatures.filter(f=>inView(f.properties)&&matchesSearch(f.properties));
+  filterRows($('phasekey'),PHASE,showPhase,countBy(eligible,phaseOf),applyFilters);
+  filterRows($('typekey'),TYPE,showType,countBy(eligible,typeOf),applyFilters);
+}
+function renderChips(){
+  renderProjectFilters();
+  const box=$('chips');box.replaceChildren();
+  if(condMode||projectView==='meeting')return;
+  const add=(label,fn)=>{
+    const chip=document.createElement('span');chip.className='chip';
+    chip.append(document.createTextNode(label));
+    const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Clear '+label);
+    b.onclick=()=>{fn();applyFilters();};chip.append(b);box.append(chip);
+  };
+  if(showPhase.size<phasesPresent.length)add(showPhase.size===activePhases().length&&activePhases().every(k=>showPhase.has(k))?'Completed hidden':showPhase.size===phasesPresent.length-1&& !showPhase.has('Completed')?'Completed hidden':showPhase.size===1?(PHASE[[...showPhase][0]]||PHASE.Unknown)[1]:'Status: '+showPhase.size+' selected',()=>setValues(showPhase,phasesPresent));
+  if($('cslistfilter').value!=='all')add($('cslistfilter').selectedOptions[0].textContent,()=>{$('cslistfilter').value='all';});
+  if(!includeRequests)add('New requests hidden',()=>{includeRequests=true;});
+  if(includeRequests&&viewTypes[projectView])add('New requests included',()=>{includeRequests=false;});
+  if(includeRemoved)add('Removed projects included',()=>{includeRemoved=false;});
+  if(showType.size<typesFor(projectView).length)add([...showType].map(k=>TYPE[k][1]).join(' + ')||'No types selected',()=>setValues(showType,typesFor(projectView)));
+  if(condMode&&showCond.size<Object.keys(CONDITION).length)add('Condition: '+showCond.size+' selected',()=>{setValues(showCond,Object.keys(CONDITION));updateCondition();});
+}
+function renderLegend(){
+  const box=$('legend');box.replaceChildren();
+  function add(col,label,cls=''){
+    const it=document.createElement('span');it.className='it';
+    const sw=document.createElement('span');sw.className='sw '+cls;sw.style.backgroundColor=col;
+    it.append(sw,document.createTextNode(label));box.append(it);
+  }
+  if(condMode){
+    Object.entries(CONDITION).filter(([k])=>showCond.has(k)).forEach(([,v])=>add(...v));
+
+  }else if(scheme==='impact'){
+    IMPACT.forEach((c,i)=>add(c,IMPACT_LABEL[i]+' residences'));add('#cbd5e1','Excluded from comparison');
+  }else{
+    const vocab=scheme==='phase'?PHASE:TYPE;
+    const keys=new Set(allFeatures.filter(f=>visible(f.properties)).map(f=>scheme==='phase'?phaseOf(f.properties):typeOf(f.properties)));
+    Object.entries(vocab).filter(([k])=>keys.has(k)).forEach(([,v])=>add(...v));
+  }
+  if(Object.keys(shedLayers).length)add('#0b5cab','Counted property locations','box');
+  if(!condMode&&map.hasLayer(liveSidewalks))add(EXISTING_SIDEWALK,'Existing sidewalks');
+  if(map.hasLayer(otherSidewalks))add(OTHER_SIDEWALK,'Not in the BETA survey');
+  if(!condMode&&['sidewalk','rebuild'].includes(projectView))add('','Extent unverified','dash');
+  if(!condMode&&['crossings','other'].includes(projectView))add('#64748b','Project locations · no sidewalk route','box');
+}
+function zoomShown(){
+  if(condMode&&liveSidewalks.getLayers().length){map.fitBounds(liveSidewalks.getBounds().pad(.07),{maxZoom:16});return;}
+  const shown=allFeatures.filter(f=>visible(f.properties));
+  if(shown.length){const bounds=L.latLngBounds([]);shown.forEach(f=>{const b=L.geoJSON(f).getBounds();if(isSidewalk(f.properties))bounds.extend(b);else bounds.extend(b.getCenter());});map.fitBounds(bounds.pad(.07),{maxZoom:16});}
+}
+function openFilters(open){
+  $('filters').classList.toggle('open',open);
+  $('filters').style.top=($('side').clientHeight<500?0:$('toolbar').offsetTop+$('toolbar').offsetHeight)+'px';
+  $('btnfilters').setAttribute('aria-expanded',String(open));
+  $('btnfilters').classList.toggle('on',open);
+  if(open){$('filters').scrollTop=0;$('closefilters').focus();}else $('btnfilters').focus();
+}
+$('btnfilters').onclick=()=>openFilters(!$('filters').classList.contains('open'));
+$('closefilters').onclick=()=>openFilters(false);
+$('btnsummary').onclick=()=>{
+  const on=$('summaryline').hidden;
+  $('summaryline').hidden=!on;$('btnsummary').setAttribute('aria-expanded',String(on));
+};
+$('btnnumbers').onclick=()=>{openFilters(true);
+  $('filters').querySelector('.caveat').scrollIntoView({block:'end'});};
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(!$('compare').hidden)closeCompare();
+  else if($('filters').classList.contains('open'))openFilters(false);
+});
+new ResizeObserver(()=>{if($('filters').classList.contains('open'))$('filters').style.top=($('side').clientHeight<500?0:$('toolbar').offsetTop+$('toolbar').offsetHeight)+'px';}).observe($('toolbar'));
+$('basemapchoice').onchange=()=>basemaps.choose($('basemapchoice').value);
+map.on('psc:basemap',e=>{$('basemapchoice').value=e.mode;$('basemapstatus').textContent=e.message||'';});
+$('basemapchoice').value=basemaps.mode;$('basemapstatus').textContent=basemaps.message;
+$('btnzoom').onclick=zoomShown;
+$('btnoverview').onclick=()=>map.fitBounds(L.geoJSON(allFeatures.filter(f=>isSidewalk(f.properties))).getBounds().pad(.07));
+function quick(label,fn){const b=document.createElement('button');b.className='mini';b.textContent=label;b.onclick=()=>{fn();applyFilters();};$('phaseacts').append(b);}
+function resetView(view,phases=presets[view]?.phases||(viewTypes[view]?activePhases():phasesPresent)){
+  const preset=presets[view];
+  selectedId=null;if(view!=='meeting')clearProjectLink();map.closePopup();
+  projectView=view;$('projectview').value=view;includeRequests=!!preset;includeRemoved=false;$('cslistfilter').value=preset?.list||'all';
+  if(view!=='sidewalk'&&scheme==='impact'){scheme='phase';document.querySelectorAll('#scheme button').forEach(b=>{b.classList.toggle('on',b.dataset.s===scheme);b.setAttribute('aria-pressed',String(b.dataset.s===scheme));});}
+  setValues(showPhase,phases);setValues(showType,typesFor(view));
+  $('projfilter').value='';$('sortby').value=view==='sidewalk'?'reach':view==='previous'?'previous_cs':'id';
+  setConditionMode(false);applyFilters();zoomShown();
+}
+$('projectview').onchange=()=>resetView($('projectview').value);
+quick('Proposed sidewalks',()=>resetView('sidewalk',['Proposed']));
+quick('Crossings & intersections',()=>resetView('crossings',phasesPresent));
+quick('Reset this view',()=>resetView(projectView));
+document.querySelectorAll('#scheme button').forEach(b=>{
+  b.setAttribute('aria-pressed',String(b.dataset.s===scheme));
+  b.onclick=()=>{scheme=b.dataset.s;document.querySelectorAll('#scheme button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b));});if(condMode)setConditionMode(false);applyFilters();};
+});
+function buildSwKey(){
+  const box=$('swkey');
+  if(!swData){box.innerHTML='<p class="condition-note">Loading the town sidewalk inventory…</p>';return;}
+  const counts=countBy(swData.features,condOf);
+  Object.keys(CONDITION).forEach(k=>counts[k]??=0);
+  $('swcount').textContent=' · '+fmt(swData.features.length)+' segments';
+  filterRows(box,CONDITION,showCond,counts,()=>{setConditionMode(true);updateCondition();});
+  const note=document.createElement('p');note.className='condition-note';
+  note.textContent='Inventory segments, not proposed projects.';
+  box.append(note);
+}
+function updateCondition(){
+  if(swData){liveSidewalks.clearLayers();liveSidewalks.addData({type:'FeatureCollection',features:swData.features.filter(f=>!condMode||showCond.has(condOf(f.properties)))});}
+  liveSidewalks.setStyle(swStyleFor);buildSwKey();renderChips();renderLegend();
+  redrawList();
+  $('btnzoom').disabled=condMode?!liveSidewalks.getLayers().length:!allFeatures.some(f=>visible(f.properties));
+}
+function setConditionMode(on){
+  const changed=condMode!==on;$('side').classList.toggle('inventory-mode',on);
+  condMode=on;inventoryLimit=75;$('projectfilters').hidden=on||projectView==='meeting';$('conditionfilters').hidden=!on;
+  $('projectview').disabled=on;$('projectview').hidden=on;
+  document.querySelector('.viewlabel').hidden=on;$('scheme').hidden=on;$('sortby').hidden=on;
+  $('sidehead').querySelector('h1').textContent=on?'Existing sidewalk inventory':'Explore PSC projects';
+  $('btncond').textContent=on?'Back to projects':'Sidewalk condition';
+  if(changed)$('projfilter').value='';$('projfilter').placeholder=on?'Search condition, source or ID':'Search projects';
+  $('sortby').disabled=on;
+  condMode=on;$('btncond').classList.toggle('on',on);$('btncond').setAttribute('aria-pressed',String(on));
+  if(on){setLayer('live-sidewalks',true);liveSidewalks.bringToFront();}
+  applyFilters();updateCondition();
+}
+$('btncond').onclick=()=>{setConditionMode(!condMode);if(condMode){openFilters(true);$('swkey').scrollIntoView({block:'center'});}};
+function setLayer(key,on){
+  const g=groups[key];g.on=on;
+  if(on){g.layer.addTo(map);if(g.layer.refresh)g.layer.refresh();}else map.removeLayer(g.layer);
+  const cb=document.querySelector(`#layers input[data-k="${key}"]`);if(cb)cb.checked=on;
+  renderLegend();
+}
+Object.entries(groups).forEach(([key,g])=>{
+  const lab=document.createElement('label');lab.className='row';
+  lab.innerHTML=`<input type="checkbox" data-k="${key}" ${g.on?'checked':''}><span class="nm">${g.label}</span>`+(g.live?'<span class="live">TOWN GIS</span>':'');
+  lab.querySelector('input').onchange=e=>{setLayer(key,e.target.checked);if(key==='live-sidewalks'&&!e.target.checked&&condMode)setConditionMode(false);};
+  $('layers').append(lab);
+  if(g.live){g.layer.on('psc:loaded',()=>{const badge=lab.querySelector('.live');badge.textContent=g.layer.loaded?'SERVICE':'SNAPSHOT';});g.layer.on('psc:offline',()=>{lab.querySelector('.live').textContent='SNAPSHOT';});}
+});
+const cats=countBy(dests.features||[],destCategory);
+Object.entries(ICON_CATEGORIES).forEach(([key,c])=>{
+  if(!cats[key])return;const row=document.createElement('div');row.className='row';
+  const label=document.createElement('label');
+  label.innerHTML='<input type="checkbox" '+(destinationCategories.has(key)?'checked':'')+' aria-label="Destination: '+c.label+'">'+destSvg(key,20)+'<span class="nm">'+c.label+'</span><span class="n">'+cats[key]+'</span>';
+  label.querySelector('input').onchange=e=>{e.target.checked?destinationCategories.add(key):destinationCategories.delete(key);refreshDestinations(e.target.checked);};
+  row.append(label);$('iconkey').append(row);
+});
+
+/* A single collection powers cards, map features, counts and stable links. */
+const box=$('projects');
+const num=n=>n==null||n===''?-1:Number(n);
+redrawList=()=>{
+  if(condMode){renderInventory();return;}
+  const numericAllowed=projectView==='sidewalk'||(projectView==='meeting'&&[...meetingIds].every(id=>typeOf(allFeatures.find(f=>f.properties.psc_id===id).properties)==='sidewalk'));
+  document.querySelector('#scheme [data-s="impact"]').disabled=!numericAllowed;
+  document.querySelector('#sortby option[value="actual"]').textContent=Object.values(costData.projects).some(r=>r.actual!=null)?'Lowest verified final cost':'Final costs — awaiting records';
+  document.querySelectorAll('#sortby option').forEach(o=>{o.disabled=o.value==='actual'?!Object.values(costData.projects).some(r=>r.actual!=null):['reach','new'].includes(o.value)?!numericAllowed:o.value==='len'&&!['sidewalk','rebuild'].includes(projectView);});
+  if(!numericAllowed&&['reach','new'].includes($('sortby').value))$('sortby').value='id';
+  $('viewnote').textContent=projectView==='requests'?'Projects recorded through request intake.':projectView==='meeting'?'Numbered on the map in the order you picked them.':'';
+  const scroll=box.scrollTop,sort=$('sortby').value;
+  const items=allFeatures.filter(f=>visible(f.properties)).map(f=>f.properties);
+  $('copyshown').disabled=!items.length;
+  const metric=sort==='len'?'length_ft':sort==='new'?'gain_first_sidewalk_access':'residences_served';
+  items.sort((a,b)=>sort==='previous_cs'?PSCCosts.compare(a,b,p=>p.previous_cs_number?Number(p.previous_cs_number):null):['cost','actual'].includes(sort)?PSCCosts.compare(a,b,p=>sort==='cost'?costFor(p)?.amount:costData.projects[p.psc_id]?.actual):sort==='id'?a.psc_id.localeCompare(b.psc_id):num(PSCProjectPolicy.sortable(b,metric))-num(PSCProjectPolicy.sortable(a,metric))||a.psc_id.localeCompare(b.psc_id));
+  if(projectView==='meeting')items.sort((a,b)=>ordinalOf(a.psc_id)-ordinalOf(b.psc_id));
+  $('projcount').textContent=items.length+' '+(items.length===1?'project':'projects');
+  $('summaryline').textContent=summaryText(items);
+  $('btnzoom').disabled=!items.length&&!(condMode&&liveSidewalks.getLayers().length);
+  box.replaceChildren();
+  if(!items.length){
+    const empty=document.createElement('div');empty.className='empty';empty.textContent='No projects match. Try a broader search or reset the filters.';
+    const reset=document.createElement('button');reset.className='mini';reset.textContent='Reset this view';
+    reset.onclick=()=>resetView(projectView);
+    empty.append(document.createElement('br'),reset);box.append(empty);return;
+  }
+  items.forEach(p=>{
+    const id=p.psc_id,[col,phase]=PHASE[phaseOf(p)]||PHASE.Unknown,n=ordinalOf(id);
+    const open=expanded.has(id);
+    const d=document.createElement('article');
+    d.className='proj'+(highlighted(id)?' sel':'')+(open?' open':'');
+    d.dataset.id=id;d.style.borderLeftColor=colourOf(p);
+
+    const line=document.createElement('div');line.className='rowline';
+    const pick=document.createElement('button');pick.className='pickno';pick.dataset.pick='';
+    pick.textContent=n?String(n):'+';
+    pick.setAttribute('aria-pressed',String(!!n));
+    pick.setAttribute('aria-label',(n?'Remove from the selection: ':'Add to the selection: ')+p.name);
+    pick.title=n?'Number '+n+' on the map \u2014 click to remove':'Add to the selection';
+    pick.onclick=e=>{e.stopPropagation();toggleMeeting(id);};
+
+    const main=document.createElement('button');main.className='rowmain';
+    main.setAttribute('aria-expanded',String(open));
+    main.innerHTML=`<span class="rnm">${esc(p.name)}</span>`+
+      `<span class="rmeta"><span class="rid">${esc(id)}</span> \u00b7 ${esc(rowMeta(p))}</span>`;
+    // Opening a row also selects it, so the line it points at lights up.
+    main.onclick=e=>{e.stopPropagation();
+      open?expanded.delete(id):expanded.add(id);selectProject(id,{zoom:false});};
+    line.append(pick,main);d.append(line);
+
+    if(open){
+      const body=document.createElement('div');body.className='body';
+      body.innerHTML=`<div class="top"><span class="ph" style="background:${col}">${phase}</span><span class="id">${id}</span></div>`+
+        tbl(projectRows(p)).replace('<table>','<table class="m">')+projectContext(p)+referenceContext(p)+costContext(p)+(phaseOf(p)==='Unknown'&&!isRemoved(p)?'<div class="mt">Next check: confirm current project status with Engineering.</div>':'')+
+        `<div class="prov">${esc(TYPE[typeOf(p)][1])}${p.is_intake_request?' \u00b7 Request intake':String(p.trace_method).startsWith('uMap')?' \u00b7 Committee-drawn route':''}</div>`;
+      const select=document.createElement('button');select.className='shedbtn';select.textContent='Zoom to it';select.setAttribute('aria-label','Zoom the map to '+p.name);
+      select.onclick=e=>{e.stopPropagation();selectProject(id);};body.append(select);
+      if(canShowNearby(p)){
+        const btn=document.createElement('button');btn.className='shedbtn'+(shedLayers[id]?' on':'');btn.style.marginLeft='6px';btn.dataset.nearbyProject=id;btn.setAttribute('aria-pressed',String(!!shedLayers[id]));btn.textContent=shedLayers[id]?'Hide nearby homes area':'Show nearby homes area';
+        btn.onclick=e=>{e.stopPropagation();toggleShed(id,btn);};body.append(btn);
+      }
+      d.append(body);
+    }
+    d.onmouseenter=()=>emphasise(id,true);
+    d.onmouseleave=()=>emphasise(id,false);
+    box.append(d);
+  });
+  box.scrollTop=scroll;
+};
+function renderInventory(){
+  $('viewnote').innerHTML=provenanceNote();
+  const q=$('projfilter').value.trim().toLowerCase();
+  const rank={'Poor':0,'Fair':1,'Unknown':2,'Good':3};
+  const features=(swData?.features||[]).filter(f=>showCond.has(condOf(f.properties))&&(!q||[f.properties.OBJECTID,condOf(f.properties),f.properties.StreetName,f.properties.SidewalkMaterial].join(' ').toLowerCase().includes(q)));
+  features.sort((a,b)=>rank[condOf(a.properties)]-rank[condOf(b.properties)]||Number(a.properties.OBJECTID||0)-Number(b.properties.OBJECTID||0));
+  $('projcount').textContent=fmt(features.length)+' inventory segments';
+  box.replaceChildren();
+  if(!features.length){box.innerHTML='<p class="empty">No segments match. Change the condition filters or clear the search.</p>';return;}
+  features.slice(0,inventoryLimit).forEach((f,i)=>{
+    const p=f.properties,[col,label]=CONDITION[condOf(p)];
+    const card=document.createElement('article');card.className='proj';card.style.borderLeftColor=col;
+    card.innerHTML='<div class="top"><span class="ph" style="background:'+col+'">'+label+'</span></div><div class="nm">'+esc(p.StreetName||('Sidewalk segment '+(p.OBJECTID??(i+1))))+'</div>'+tbl([['Material',esc(p.SidewalkMaterial)],['Curbing',esc(p.Curbing)],['Inspected',sourceDate(p.InspectionDate)] ]).replace('<table>','<table class="m">');
+    const b=document.createElement('button');b.className='shedbtn';b.textContent='View sidewalk segment';
+    b.onclick=()=>{map.fitBounds(L.geoJSON(f).getBounds().pad(.2),{maxZoom:18});const layer=liveSidewalks.getLayers().find(l=>l.feature===f);if(layer)layer.openPopup();};
+    card.append(b);box.append(card);
+  });
+  if(features.length>inventoryLimit){const more=document.createElement('button');more.className='mini';more.textContent='Show 75 more segments';more.onclick=()=>{inventoryLimit+=75;renderInventory();};box.append(more);}
+}
+$('cslistfilter').onchange=()=>{if($('cslistfilter').value==='other_psc')includeRequests=true;applyFilters();};
+$('includerequests').onchange=e=>{includeRequests=e.target.checked;applyFilters();};
+$('includeremoved').onchange=e=>{includeRemoved=e.target.checked;applyFilters();};
+$('projfilter').addEventListener('input',applyFilters);
+$('sortby').addEventListener('change',redrawList);
+$('costrate').oninput=()=>redrawList();
+/* The sheet's $400 per foot, applied to the route length we measured from
+   the traced geometry -- not to the sheet's own quantities, which mix feet
+   and metres and are why uniform_rate_verified is false. Starting with it
+   filled in means every defined new route shows a planning figure instead
+   of a dash; clearing the box removes them all again. */
+if(!$('costrate').value&&Number.isFinite(costData.rate_evidence?.equivalent_per_mile))
+  $('costrate').value=costData.rate_evidence.equivalent_per_mile;
+$('useengineeringrate').hidden=!costData.rate_evidence.uniform_rate_verified;
+$('useengineeringrate').onclick=()=>{$('costrate').value=costData.rate_evidence.equivalent_per_mile;redrawList();};
+function renderMeetingBar(){
+  $('meetingbar').hidden=condMode;
+  $('meetingcount').textContent=meetingIds.size+' selected';
+  for(const id of ['showmeeting','clearmeeting','copymeeting','comparebtn'])$(id).disabled=!meetingIds.size;
+  $('showmeeting').disabled||=projectView==='meeting';
+  document.querySelector('#projectview option[value="meeting"]').disabled=!meetingIds.size;
+}
+/* One row per fact, one column per project. The labels are the card's own,
+   so the compare board introduces no new vocabulary. Nothing here is
+   ranked, scored or starred: which project is worth doing first is the
+   committee's judgement, and we hold no number that settles it. */
+const COMPARE_ROWS=[
+  ['Status',p=>(PHASE[phaseOf(p)]||PHASE.Unknown)[1]],
+  ['Type',p=>TYPE[typeOf(p)][1]],
+  ['Planning list',p=>p.previous_cs_number
+    ?'Complete Streets #'+p.previous_cs_number:planningLabel(p)],
+  ['Route length',p=>!isSidewalk(p)?null
+    :isRough(p)?'Extent needs verification':dist(p.length_ft),
+    list=>{const t=totals(list);return t.routes?dist(t.feet):null;}],
+  ['Nearby homes (\u00bc-mile walk)',p=>comparable(p)
+    ?fmt(metric(p,'residences_served')):null],
+  ['Nearby homes without sidewalk access',p=>comparable(p)
+    ?fmt(metric(p,'gain_first_sidewalk_access')):null],
+  ['Route already beside a sidewalk',p=>!isRough(p)&&p.existing_sidewalk_pct!=null
+    ?p.existing_sidewalk_pct+'%':null],
+  ['Estimated cost',p=>{const c=costFor(p);return c?money(c.amount):null;},
+    list=>{const t=totals(list);return t.costed?money(t.cost):null;}],
+  ['Verified final spending',p=>{
+    const a=costData.projects[p.psc_id]?.actual;return a==null?null:money(a);}],
+  ['Extent',p=>isRough(p)?'Needs verification':null],
+  ['Inventory',p=>isRemoved(p)?'Removed from consideration':null],
+];
+/* What can honestly be added up. Lengths and dollars add. Nearby-home
+   counts do not: a house within a quarter mile of two projects sits in both
+   counts, so adding them counts that house twice. We show no such total. */
+function totals(list){
+  const routes=list.filter(p=>isSidewalk(p)&&!isRough(p)&&Number(p.length_ft)>0);
+  const costed=list.map(p=>costFor(p)).filter(Boolean);
+  return {n:list.length,
+          feet:routes.reduce((a,p)=>a+Number(p.length_ft),0),routes:routes.length,
+          cost:costed.reduce((a,c)=>a+c.amount,0),costed:costed.length};
+}
+function summaryText(list){
+  const t=totals(list);
+  if(!t.n)return '';
+  const bits=[t.n+' '+(t.n===1?'project':'projects')];
+  if(t.routes)bits.push(dist(t.feet)+' of route, across '+t.routes+
+    (t.routes===t.n?'':' with a measured extent'));
+  if(t.costed)bits.push(money(t.cost)+' estimated'+
+    (t.costed===t.n?'':', across '+t.costed+' of '+t.n));
+  return bits.join(' \u00b7 ')+
+    '. Nearby-home counts are not added: catchments overlap, so a home near '+
+    'two projects would be counted twice.';
+}
+function renderCompare(){
+  const props=[...meetingIds]
+    .map(id=>allFeatures.find(f=>f.properties.psc_id===id)?.properties)
+    .filter(Boolean);
+  $('comparenote').textContent=props.length+' selected '+
+    (props.length===1?'project':'projects')+', numbered as on the map. '+
+    'A dash means the figure is not recorded for that project. '+
+    'Lengths and dollars are totalled; nearby-home counts are not, because '+
+    'catchments overlap and a home near two projects would be counted twice.';
+  const t=document.createElement('table');t.className='cmp';
+  const addTotals=props.length>1;
+  // Fixed layout takes its widths from here, so the label column keeps its
+  // room however many projects are picked.
+  const cg=document.createElement('colgroup');
+  const col=w=>{const c=document.createElement('col');c.style.width=w;return c;};
+  cg.append(col('230px'));   // 210 of label, plus the 20px page gutter
+  props.forEach(()=>cg.append(col('180px')));
+  if(addTotals)cg.append(col('160px'));
+  t.append(cg);
+  const hr=document.createElement('tr');
+  const corner=document.createElement('th');corner.className='cmpcorner';
+  hr.append(corner);
+  props.forEach((p,i)=>{
+    const th=document.createElement('th');
+    const b=document.createElement('button');b.className='cmphead';
+    b.innerHTML=`<span class="cmpbar" style="background:${colourOf(p)}"></span>`+
+      `<span class="cmpno">${i+1}</span><span class="cmpid">${esc(p.psc_id)}</span>`+
+      `<span class="cmpnm">${esc(p.name)}</span>`;
+    b.title='Show '+p.name+' on the map';
+    b.onclick=()=>{closeCompare();selectProject(p.psc_id);};
+    th.append(b);hr.append(th);
+  });
+  if(addTotals){
+    const th=document.createElement('th');th.className='cmptot';
+    th.innerHTML='<span class="cmpbar" style="background:#cbd5e1"></span>'+
+      `<span class="cmpnm">All ${props.length}</span>`;
+    hr.append(th);
+  }
+  const thead=document.createElement('thead');thead.append(hr);t.append(thead);
+  const tb=document.createElement('tbody');
+  COMPARE_ROWS.forEach(([label,fn,sum])=>{
+    const cells=props.map(p=>{try{return fn(p);}catch(e){return null;}});
+    // A row nobody in this set records is noise; leave it out.
+    if(cells.every(v=>v==null||v===''))return;
+    const tr=document.createElement('tr');
+    const th=document.createElement('th');th.scope='row';th.textContent=label;
+    tr.append(th);
+    cells.forEach(v=>{
+      const td=document.createElement('td');
+      if(v==null||v===''){td.textContent='\u2014';td.className='cmpna';
+        td.title='Not recorded for this project';}
+      else td.textContent=v;
+      tr.append(td);
+    });
+    if(addTotals){
+      const td=document.createElement('td');td.className='cmptot';
+      let v=null;if(sum){try{v=sum(props);}catch(e){}}
+      if(v==null){td.textContent='';td.className+=' cmpna';}
+      else td.textContent=v;
+      tr.append(td);
+    }
+    tb.append(tr);
+  });
+  t.append(tb);$('comparebody').replaceChildren(t);
+}
+// Measured, not guessed: the hint appears only when something really is off
+// the right edge. It has to run after the board is shown -- a hidden element
+// measures zero -- and again whenever the window changes size.
+function noteScroll(){
+  const box=$('comparebody');
+  const pinned=box.querySelector('.cmptot')
+    ? 'The row labels and the totals stay put.'
+    : 'The row labels stay put.';
+  $('comparescroll').textContent=
+    !$('compare').hidden&&box.scrollWidth>box.clientWidth+1
+      ? 'Scroll sideways for the rest. '+pinned : '';
+}
+function openCompare(){
+  if(!meetingIds.size)return;
+  renderCompare();$('compare').hidden=false;noteScroll();$('compareclose').focus();
+}
+function closeCompare(){
+  $('compare').hidden=true;$('comparebtn').focus({preventScroll:true});
+}
+$('comparebtn').onclick=openCompare;
+$('compareclose').onclick=closeCompare;
+$('compareprint').onclick=()=>window.print();
+window.addEventListener('resize',noteScroll);
+
+function clearProjectLink(){
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+}
+function toggleMeeting(id){
+  clearProjectLink();
+  meetingIds.has(id)?meetingIds.delete(id):meetingIds.add(id);
+  if(!meetingIds.size&&projectView==='meeting')resetView('all');else applyFilters();
+  const card=document.querySelector(`article[data-id="${id}"]`);
+  (card?.querySelector('[data-pick]')||$('projectview')).focus({preventScroll:true});
+}
+$('showmeeting').onclick=()=>resetView('meeting');
+$('clearmeeting').onclick=()=>{
+  clearProjectLink();
+  meetingIds.clear();selectedId=null;
+  if(projectView==='meeting')resetView('all');else applyFilters();
+  $('projectview').focus();
+};
+let shareTimer;
+async function copyProjects(ids){
+  const hash=PSCMeetingLinks.serializeSelection(ids);
+  if(!hash)return;
+  const url=location.origin+location.pathname+location.search+hash;
+  $('meetinglink').hidden=true;
+  clearTimeout(shareTimer);
+  try{
+    await navigator.clipboard.writeText(url);
+    $('sharemenu').open=false;
+    $('sharemenu').querySelector('summary').focus();
+    $('sharestatus').textContent='Link copied.';
+    shareTimer=setTimeout(()=>$('sharestatus').textContent='',2500);
+  }catch{
+    $('meetinglink').value=url;
+    $('meetinglink').hidden=false;
+    $('meetinglink').focus();
+    $('meetinglink').select();
+  }
+}
+$('copymeeting').onclick=()=>copyProjects(meetingIds);
+$('copyshown').onclick=()=>copyProjects(allFeatures.filter(f=>visible(f.properties)).map(f=>f.properties.psc_id));
+function followHash(){
+  const {ids,selection}=PSCMeetingLinks.parseView(location.hash,allFeatures.map(f=>f.properties.psc_id),metadata.url_aliases);
+  meetingIds.clear();
+  if(!ids.length){selectedId=null;if(projectView==='meeting')resetView('all');else applyFilters();return;}
+  if(condMode)setConditionMode(false);
+  const f=allFeatures.find(f=>f.properties.psc_id===ids[0]);
+  selectedId=ids[0];
+  if(selection){setValues(meetingIds,ids);projectView='meeting';$('projfilter').value='';}
+  else{
+    $('cslistfilter').value='all';projectView=scopeOf(f.properties);setValues(showType,typesFor(projectView));
+    showPhase.add(phaseOf(f.properties));includeRequests=!!f.properties.is_intake_request;includeRemoved=isRemoved(f.properties);
+    if(!matchesSearch(f.properties))$('projfilter').value='';
+  }
+  if(projectView!=='sidewalk'&&scheme==='impact'){scheme='phase';document.querySelectorAll('#scheme button').forEach(b=>{b.classList.toggle('on',b.dataset.s===scheme);b.setAttribute('aria-pressed',String(b.dataset.s===scheme));});}
+  $('projectview').value=projectView;$('projectfilters').hidden=projectView==='meeting';
+  applyFilters();
+  const bounds=L.latLngBounds([]);
+  ids.forEach(id=>{const p=allFeatures.find(f=>f.properties.psc_id===id).properties,b=lineLayers[id].getBounds();bounds.extend(isSidewalk(p)?b:b.getCenter());});
+  map.fitBounds(bounds.pad(.15),{maxZoom:17});markCard(selectedId);
+}
+window.addEventListener('hashchange',followHash);
+buildSwKey();applyFilters();zoomShown();followHash();
+Object.values(groups).forEach(g=>{if(g.on&&g.layer.refresh)g.layer.refresh();});
+}).catch(error=>{
+  console.error(error);
+  document.getElementById('projects').innerHTML='<p class="empty">The map could not load. Reload this page to try again.</p>';
+});
+</script>
+</body>
+</html>

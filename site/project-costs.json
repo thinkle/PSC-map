@@ -1,0 +1,587 @@
+{
+  "note": "Estimates are historical source values, not current quotes. Unknown spending is null, never zero. Duplicates between source tabs must not be summed.",
+  "rate_evidence": {
+    "rate_per_source_LF": 400,
+    "equivalent_per_mile": 2112000,
+    "improvements_rate_per_source_LF": 200,
+    "formula_cells": [
+      "R10",
+      "R17",
+      "R18",
+      "R19",
+      "R20",
+      "R21",
+      "R22",
+      "R23"
+    ],
+    "uniform_rate_verified": false,
+    "warning": "Quantities appear to mix feet and meters; no uniform per-foot rate is established."
+  },
+  "projects": {
+    "PSC-0005": {
+      "estimate": 300000.0,
+      "source": "PSC source spreadsheet \u00b7 Sidewalk row 7",
+      "estimate_date": null,
+      "scope": "Construction of approximately 1,000 feet of sidewalk, wheelchair ramps, and crossings on the north side of  Main Street west of Providence Road to Tadmuck Road intersection",
+      "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+      "actual": null
+    },
+    "PSC-0007": {
+      "estimate": 75000.0,
+      "source": "PSC source spreadsheet \u00b7 Sidewalk row 9",
+      "estimate_date": null,
+      "scope": "Construction of sidewalk to the Norman E. Day School and reconstruction of a pedestrian crossing at North Main Street",
+      "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+      "actual": null
+    },
+    "PSC-0008": {
+      "estimate": 125000.0,
+      "source": "PSC source spreadsheet \u00b7 Sidewalk row 10",
+      "estimate_date": null,
+      "scope": "Construction of a sidewalk connection on the Abbott School driveway, RRFB's at Depot Street crossings",
+      "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+      "actual": null
+    },
+    "PSC-0009": {
+      "estimate": 225000.0,
+      "source": "PSC source spreadsheet \u00b7 Sidewalk row 11",
+      "estimate_date": null,
+      "scope": "Contruction of sidewalk connection from Main Street to Town Common, a bumpout with wheelchair ramps and sidewalk re-construction at the intersection of Lincoln Street and Boston Road, improving the crossing at Town Hall entrance",
+      "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+      "actual": null
+    },
+    "PSC-0010": {
+      "estimate": 300000.0,
+      "source": "PSC source spreadsheet \u00b7 Sidewalk row 13",
+      "estimate_date": null,
+      "scope": "Construction of sidewalk along  Concord Road and intersection improvements at the Concord Road / Kelly Road intersection",
+      "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+      "actual": null
+    },
+    "PSC-0011": {
+      "estimate": 525000.0,
+      "source": "PSC source spreadsheet \u00b7 Sidewalk row 14",
+      "estimate_date": null,
+      "scope": "Construction of sidewalk along the northerly side of Plain Road from Nutting Road to Poplar Road",
+      "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+      "actual": null,
+      "funding": [
+        {
+          "amount": 510725,
+          "label": "Town Meeting appropriation (2016)",
+          "url": "https://www.westfordma.gov/Archive/ViewFile/Item/603#page=37",
+          "notes": "Article 7 motion 3: Plain Road Nutting\u2013Poplar sidewalk plus survey of a Concord Road extension. Shared scope; not final spending."
+        }
+      ]
+    },
+    "PSC-0012": {
+      "estimate": 225000.0,
+      "source": "PSC source spreadsheet \u00b7 Sidewalk row 15",
+      "estimate_date": null,
+      "scope": "Construction of sidewalk along Acton Road from Vose Hill Road to the Bruce Freeman Rail Trail",
+      "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+      "actual": null
+    },
+    "PSC-0018": {
+      "estimate": 236000,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R10",
+      "source_cell": "R10",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Construction of sidewalk along Acton Road from Shelly Lane to the Bruce Freeman Rail Trail (590 LF)",
+      "source_limits": "Acton Road from Shelly Lane to Bruce Freeman Rail Trail",
+      "source_project_name": "Bruce Freeman Rail Trail Sidewalk Connection",
+      "formula": "=590*400",
+      "components": [
+        {
+          "length": 590,
+          "unit": "LF (as labeled in source)",
+          "rate": 400,
+          "amount": 236000
+        }
+      ],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R10",
+      "shared_project_ids": [
+        "PSC-0018"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula. Quote is Shelly Lane to BFRT; the later proposed Sleigh Road extension is not priced here.",
+      "length_warning": "Source length: 590 LF; mapped route: 2,035 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
+      "unit_note": "Sheet labels LF; quantity resembles a meter measurement.",
+      "actual": null,
+      "prior_estimates": [
+        {
+          "estimate": 225000.0,
+          "source": "PSC source spreadsheet \u00b7 Sidewalk row 22",
+          "estimate_date": null,
+          "scope": "Construction of sidewalk along Acton Road from Shelly Lane to the Bruce Freeman Rail Trail",
+          "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+          "actual": null
+        }
+      ]
+    },
+    "PSC-0019": {
+      "estimate": 1125000.0,
+      "source": "PSC source spreadsheet \u00b7 Sidewalk row 23",
+      "estimate_date": null,
+      "scope": "Construction of sidewalk along Carlisle Road from Melissa Drive to Griffin Road",
+      "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+      "actual": null
+    },
+    "PSC-0020": {
+      "estimate": 200000.0,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R14",
+      "source_cell": "R14",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Construction of sidewalk along the northerly side of Concord Road from Littleton Road to the Goddard School Driveway",
+      "source_limits": "Concord Road from Littleton Road to the Goddard School Driveway",
+      "source_project_name": "Concord Road Sidewalk Connection",
+      "formula": null,
+      "components": [],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R14",
+      "shared_project_ids": [
+        "PSC-0020"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "actual": null,
+      "prior_estimates": [
+        {
+          "estimate": 200000.0,
+          "source": "PSC source spreadsheet \u00b7 Sidewalk row 24",
+          "estimate_date": null,
+          "scope": "Construction of sidewalk along the northerly side of Concord Road from Littleton Road to the Goddard School Driveway",
+          "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+          "actual": null
+        }
+      ]
+    },
+    "PSC-0025": {
+      "estimate": 875000.0,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R11",
+      "source_cell": "R11",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Construction of sidewalk along the northerly side of Littleton Road and restriped cross-section to include a bi-directional left-turn lane",
+      "source_limits": "Littleton Road from Olde Boston Square to Lan Drive",
+      "source_project_name": "Littleton Road Sidewalk and Roadway Improvements",
+      "formula": null,
+      "components": [],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R11",
+      "shared_project_ids": [
+        "PSC-0025"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "actual": null,
+      "prior_estimates": [
+        {
+          "estimate": 875000.0,
+          "source": "PSC source spreadsheet \u00b7 Sidewalk row 29",
+          "estimate_date": null,
+          "scope": "Construction of sidewalk along the northerly side of Littleton Road and restriped cross-section to include a bi-directional left-turn lane",
+          "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+          "actual": null
+        }
+      ]
+    },
+    "PSC-0026": {
+      "estimate": 250000.0,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R12",
+      "source_cell": "R12",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Reconstruction of sidewalk and pedestrian crossing along Patten Road and Country Road intersection",
+      "source_limits": "Patten Road from Russian Cemetry to Cold Spring Road",
+      "source_project_name": "Patten Road Sidewalk and Crossing",
+      "formula": null,
+      "components": [],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R12",
+      "shared_project_ids": [
+        "PSC-0026",
+        "PSC-0039"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "actual": null,
+      "prior_estimates": [
+        {
+          "estimate": 250000.0,
+          "source": "PSC source spreadsheet \u00b7 Sidewalk row 30",
+          "estimate_date": null,
+          "scope": "Reconstruction of sidewalk and pedestrian crossing along Patten Road and Country Road intersection",
+          "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+          "actual": null
+        }
+      ]
+    },
+    "PSC-0028": {
+      "estimate": 500000.0,
+      "source": "PSC source spreadsheet \u00b7 Sidewalk row 32",
+      "estimate_date": null,
+      "scope": "Construction of sidewalk along Boston Road from Crown Road to Blakes Hill Road and construction of a pedestrian crossing across Boston Road at Crown Road and Blakes Hill Road",
+      "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+      "actual": null
+    },
+    "PSC-0036": {
+      "estimate": 500000.0,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R8",
+      "source_cell": "R8",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Construction of ADA compliant wheelchair ramps and crosswalks at Westford Academy entrances; align Cold Spring Road with Westford Academy parking lot",
+      "source_limits": "Patten Road from Cold Spring Road to Hartford Road",
+      "source_project_name": "Westford Academy Improvements",
+      "formula": null,
+      "components": [],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R8",
+      "shared_project_ids": [
+        "PSC-0036"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "actual": null,
+      "prior_estimates": [
+        {
+          "estimate": 175000.0,
+          "source": "PSC source spreadsheet \u00b7 Non-Sidewalk row 5",
+          "estimate_date": null,
+          "scope": "Construction of ADA compliant wheelchair ramps and crosswalks at Westford Academy entrances; align Cold Spring Road with Westford Academy parking lot",
+          "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+          "actual": null
+        }
+      ]
+    },
+    "PSC-0037": {
+      "estimate": 300000.0,
+      "source": "PSC source spreadsheet \u00b7 Non-Sidewalk row 6",
+      "estimate_date": null,
+      "scope": "Construction of approximately 1,000 feet of sidewalk, wheelchair ramps, and crossings on the north side of  Main Street west of Providence Road to Tadmuck Road intersection",
+      "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+      "actual": null
+    },
+    "PSC-0038": {
+      "estimate": 250000.0,
+      "source": "PSC source spreadsheet \u00b7 Non-Sidewalk row 7",
+      "estimate_date": null,
+      "scope": "Construction of sidewalk connection on north side of Patten Road from existing crossing to Country Road",
+      "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+      "actual": null
+    },
+    "PSC-0039": {
+      "estimate": 250000.0,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R12",
+      "source_cell": "R12",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Reconstruction of sidewalk and pedestrian crossing along Patten Road and Country Road intersection",
+      "source_limits": "Patten Road from Russian Cemetry to Cold Spring Road",
+      "source_project_name": "Patten Road Sidewalk and Crossing",
+      "formula": null,
+      "components": [],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R12",
+      "shared_project_ids": [
+        "PSC-0026",
+        "PSC-0039"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "actual": null,
+      "prior_estimates": [
+        {
+          "estimate": 250000.0,
+          "source": "PSC source spreadsheet \u00b7 Non-Sidewalk row 8",
+          "estimate_date": null,
+          "scope": "Reconstruction of sidewalk and pedestrian crossing along Patten Road and Country Road intersection",
+          "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+          "actual": null
+        }
+      ]
+    },
+    "PSC-0041": {
+      "estimate": 75000.0,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R15",
+      "source_cell": "R15",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Construction of ADA compliant wheelchair ramps and crosswalks, reducing curb cuts at intersection driveways",
+      "source_limits": "Brookside Road/Plain Road intersection",
+      "source_project_name": "Brookside Road and Plain Road Intersection Improvements",
+      "formula": null,
+      "components": [],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R15",
+      "shared_project_ids": [
+        "PSC-0041"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "actual": null,
+      "prior_estimates": [
+        {
+          "estimate": 75000.0,
+          "source": "PSC source spreadsheet \u00b7 Non-Sidewalk row 10",
+          "estimate_date": null,
+          "scope": "Construction of ADA compliant wheelchair ramps and crosswalks, reducing curb cuts at intersection driveways",
+          "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+          "actual": null
+        }
+      ]
+    },
+    "PSC-0042": {
+      "estimate": 60000.0,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R16",
+      "source_cell": "R16",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Reapplication of all crosswalks with a Town-wide consistent design",
+      "source_limits": "Town-Wide",
+      "source_project_name": "Town-Wide Crosswalk Reapplication",
+      "formula": null,
+      "components": [],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R16",
+      "shared_project_ids": [
+        "PSC-0042"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "actual": null,
+      "prior_estimates": [
+        {
+          "estimate": 60000.0,
+          "source": "PSC source spreadsheet \u00b7 Non-Sidewalk row 11",
+          "estimate_date": null,
+          "scope": "Reapplication of all crosswalks with a Town-wide consistent design",
+          "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
+          "actual": null
+        }
+      ]
+    },
+    "PSC-0002": {
+      "estimate": 2110000,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R17",
+      "source_cell": "R17",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Connect sidewalk on Main St. in Chelmsford to Westford existing sidewalk on Oak Hill Rd.  (1,525 LF)",
+      "source_limits": "Town line (Nabnasset) to Oak Hill",
+      "source_project_name": "Nabnasset/Brookside to Oak Hill Sidewalk Connection",
+      "formula": "=1525*400+1500000",
+      "components": [
+        {
+          "length": 1525,
+          "unit": "LF (as labeled in source)",
+          "rate": 400,
+          "amount": 610000
+        }
+      ],
+      "additional_allowance": 1500000,
+      "shared_estimate_key": "kf-2026-R17",
+      "shared_project_ids": [
+        "PSC-0002"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "length_warning": "Source length: 1,525 LF; mapped route: 1,164 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
+      "unit_note": "Source quantity does not closely match the mapped extent.",
+      "actual": null
+    },
+    "PSC-0013": {
+      "estimate": 200000,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R18",
+      "source_cell": "R18",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Connect existing sidewalk from Southgate Rd to Craig Circle (500 LF)",
+      "source_limits": "Route 110 to Craig Circle",
+      "source_project_name": "South Chelmsford Road",
+      "formula": "=500*400",
+      "components": [
+        {
+          "length": 500,
+          "unit": "LF (as labeled in source)",
+          "rate": 400,
+          "amount": 200000
+        }
+      ],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R18",
+      "shared_project_ids": [
+        "PSC-0013"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "length_warning": "Source length: 500 LF; mapped route: 656 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
+      "unit_note": "Source quantity does not closely match the mapped extent.",
+      "actual": null
+    },
+    "PSC-0003": {
+      "estimate": 2974000,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R19",
+      "source_cell": "R19",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Connect existing sidewalk at Stony Brook Acres to existing sidewalk at Abbot School (3,685 LF)",
+      "source_limits": "East Boston Camps entrance, Abbot School",
+      "source_project_name": "Depot Road",
+      "formula": "=3685*400+1500000",
+      "components": [
+        {
+          "length": 3685,
+          "unit": "LF (as labeled in source)",
+          "rate": 400,
+          "amount": 1474000
+        }
+      ],
+      "additional_allowance": 1500000,
+      "shared_estimate_key": "kf-2026-R19",
+      "shared_project_ids": [
+        "PSC-0003",
+        "PSC-0021"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "actual": null
+    },
+    "PSC-0021": {
+      "estimate": 2974000,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R19",
+      "source_cell": "R19",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Connect existing sidewalk at Stony Brook Acres to existing sidewalk at Abbot School (3,685 LF)",
+      "source_limits": "East Boston Camps entrance, Abbot School",
+      "source_project_name": "Depot Road",
+      "formula": "=3685*400+1500000",
+      "components": [
+        {
+          "length": 3685,
+          "unit": "LF (as labeled in source)",
+          "rate": 400,
+          "amount": 1474000
+        }
+      ],
+      "additional_allowance": 1500000,
+      "shared_estimate_key": "kf-2026-R19",
+      "shared_project_ids": [
+        "PSC-0003",
+        "PSC-0021"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "actual": null
+    },
+    "PSC-0032": {
+      "estimate": 998000,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R20",
+      "source_cell": "R20",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Add sidewalk on Cold Spring Road from Patten to Forge Village (1,065 LF), improve existing sidewalk on Patten and School Crossings to WA (2,860 LF)",
+      "source_limits": "Westford Academy and Forge Village Road",
+      "source_project_name": "Cold Spring/Westford Academy",
+      "formula": "=1065*400+2860*200",
+      "components": [
+        {
+          "length": 1065,
+          "unit": "LF (as labeled in source)",
+          "rate": 400,
+          "amount": 426000
+        },
+        {
+          "length": 2860,
+          "unit": "LF (as labeled in source)",
+          "rate": 200,
+          "amount": 572000
+        }
+      ],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R20",
+      "shared_project_ids": [
+        "PSC-0032"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula. Bundled scope includes 1,065 LF new sidewalk and 2,860 LF improvements/crossings; not just the mapped Cold Spring line. Overlaps other WA/Patten estimates.",
+      "actual": null
+    },
+    "PSC-0033": {
+      "estimate": 1026000,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R21",
+      "source_cell": "R21",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Add sidewalk on Cold Spring Road between Forge Village Road and Graniteville Road (1,315 LF)",
+      "source_limits": "Forge Village Road and Graniteville Road",
+      "source_project_name": "Cold Spring II",
+      "formula": "=1315*400+500000",
+      "components": [
+        {
+          "length": 1315,
+          "unit": "LF (as labeled in source)",
+          "rate": 400,
+          "amount": 526000
+        }
+      ],
+      "additional_allowance": 500000,
+      "shared_estimate_key": "kf-2026-R21",
+      "shared_project_ids": [
+        "PSC-0033"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "length_warning": "Source length: 1,315 LF; mapped route: 4,353 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
+      "unit_note": "Sheet labels LF; quantity resembles a meter measurement.",
+      "actual": null
+    },
+    "PSC-0034": {
+      "estimate": 620000,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R22",
+      "source_cell": "R22",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Add Sidewalk on Cold Spring Road between Graniteville Road and Depot Road (1,550 LF)",
+      "source_limits": "Graniteville Road and Depot Road",
+      "source_project_name": "Cold Spring III",
+      "formula": "=1550*400",
+      "components": [
+        {
+          "length": 1550,
+          "unit": "LF (as labeled in source)",
+          "rate": 400,
+          "amount": 620000
+        }
+      ],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R22",
+      "shared_project_ids": [
+        "PSC-0034"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
+      "length_warning": "Source length: 1,550 LF; mapped route: 5,121 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
+      "unit_note": "Sheet labels LF; quantity resembles a meter measurement.",
+      "actual": null
+    },
+    "PSC-0035": {
+      "estimate": 440000,
+      "source_kind": "engineering",
+      "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R23",
+      "source_cell": "R23",
+      "estimate_date": "September 2026 workbook version",
+      "scope": "Add sidewalk on Graniteville Rd. from Blanchard Lane to Town Center.  (1,100 LF)",
+      "source_limits": "Blanchard Lane and Main Street",
+      "source_project_name": "Graniteville / Town Center Connection",
+      "formula": "=1100*400",
+      "components": [
+        {
+          "length": 1100,
+          "unit": "LF (as labeled in source)",
+          "rate": 400,
+          "amount": 440000
+        }
+      ],
+      "additional_allowance": 0,
+      "shared_estimate_key": "kf-2026-R23",
+      "shared_project_ids": [
+        "PSC-0035"
+      ],
+      "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula. The map was narrowed by the chair to 11\u201317 Graniteville Road (367 ft); the quote covers Blanchard Lane to Main Street (1,100 LF as stated). This is a wider-scope reference, not the cost of the short mapped link.",
+      "length_warning": "Source length: 1,100 LF; mapped route: 367 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
+      "scope_mismatch": true,
+      "actual": null
+    }
+  }
+}
