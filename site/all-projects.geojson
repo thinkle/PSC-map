@@ -3336,7 +3336,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 21,
     "connecting_homes": 108,
-    "fronting_properties": 24
+    "fronting_properties": 24,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -6377,7 +6378,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 39,
     "connecting_homes": 236,
-    "fronting_properties": 40
+    "fronting_properties": 40,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -9029,7 +9031,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 6,
     "connecting_homes": 82,
-    "fronting_properties": 11
+    "fronting_properties": 11,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -11000,7 +11003,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 16,
     "connecting_homes": 49,
-    "fronting_properties": 22
+    "fronting_properties": 22,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -12605,7 +12609,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 0,
     "connecting_homes": 20,
-    "fronting_properties": 4
+    "fronting_properties": 4,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -14873,7 +14878,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 24,
     "connecting_homes": 48,
-    "fronting_properties": 21
+    "fronting_properties": 21,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -17149,7 +17155,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 1,
     "connecting_homes": 81,
-    "fronting_properties": 6
+    "fronting_properties": 6,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -20031,7 +20038,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 30,
     "connecting_homes": 85,
-    "fronting_properties": 33
+    "fronting_properties": 33,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -20074,7 +20082,7 @@
     "name": "Robinson School Sidewalk Connection",
     "layer": "traced",
     "role": "traced_catchment",
-    "residences_served": 82,
+    "residences_served": 75,
     "distance_ft": 1320,
     "distance_model": "street_distance"
    },
@@ -22981,9 +22989,9 @@
     "length_ft": 2352,
     "existing_sidewalk_pct": 100,
     "built_state": "already built",
-    "residences_served": 82,
+    "residences_served": 75,
     "gain_first_sidewalk_access": 0,
-    "already_had_sidewalk_access": 82,
+    "already_had_sidewalk_access": 75,
     "connectivity": "fills a gap between existing sidewalk on both ends",
     "nearby_property_ids": [
      "F_664817_3032043",
@@ -23060,9 +23068,12 @@
     "estimated_units_included": 0,
     "distance_ft": 1320,
     "distance_model": "street_distance",
-    "fronting_homes": 28,
+    "fronting_homes": 21,
     "connecting_homes": 54,
-    "fronting_properties": 22
+    "fronting_properties": 22,
+    "nearby_partial_units": {
+     "F_666016_3031475": 7
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -26501,7 +26512,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 25,
     "connecting_homes": 218,
-    "fronting_properties": 31
+    "fronting_properties": 31,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -27701,7 +27713,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 5,
     "connecting_homes": 33,
-    "fronting_properties": 10
+    "fronting_properties": 10,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -29588,7 +29601,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 4,
     "connecting_homes": 124,
-    "fronting_properties": 6
+    "fronting_properties": 6,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -30805,7 +30819,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 18,
     "connecting_homes": 29,
-    "fronting_properties": 25
+    "fronting_properties": 25,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -39752,7 +39767,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 145,
     "connecting_homes": 708,
-    "fronting_properties": 174
+    "fronting_properties": 174,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "MultiLineString",
@@ -42595,7 +42611,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 20,
     "connecting_homes": 54,
-    "fronting_properties": 30
+    "fronting_properties": 30,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -44400,7 +44417,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 1,
     "connecting_homes": 60,
-    "fronting_properties": 7
+    "fronting_properties": 7,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -49770,7 +49788,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 76,
     "connecting_homes": 82,
-    "fronting_properties": 65
+    "fronting_properties": 65,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -51325,7 +51344,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 5,
     "connecting_homes": 41,
-    "fronting_properties": 6
+    "fronting_properties": 6,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -55575,7 +55595,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 59,
     "connecting_homes": 88,
-    "fronting_properties": 56
+    "fronting_properties": 56,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -57618,7 +57639,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 0,
     "connecting_homes": 182,
-    "fronting_properties": 7
+    "fronting_properties": 7,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -60544,7 +60566,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 30,
     "connecting_homes": 85,
-    "fronting_properties": 33
+    "fronting_properties": 33,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -60587,7 +60610,7 @@
     "name": "Robinson School Sidewalk Connection",
     "layer": "traced",
     "role": "traced_catchment",
-    "residences_served": 127,
+    "residences_served": 120,
     "distance_ft": 1320,
     "distance_model": "street_distance"
    },
@@ -64278,9 +64301,9 @@
     "length_ft": 3393,
     "existing_sidewalk_pct": 6,
     "built_state": "not built",
-    "residences_served": 127,
+    "residences_served": 120,
     "gain_first_sidewalk_access": 9,
-    "already_had_sidewalk_access": 118,
+    "already_had_sidewalk_access": 111,
     "connectivity": "extends the existing sidewalk network at one end",
     "nearby_property_ids": [
      "F_664817_3032043",
@@ -64400,8 +64423,11 @@
     "distance_ft": 1320,
     "distance_model": "street_distance",
     "fronting_homes": 23,
-    "connecting_homes": 104,
-    "fronting_properties": 27
+    "connecting_homes": 97,
+    "fronting_properties": 27,
+    "nearby_partial_units": {
+     "F_666016_3031475": 7
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -68129,7 +68155,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 22,
     "connecting_homes": 60,
-    "fronting_properties": 29
+    "fronting_properties": 29,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -73122,7 +73149,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 34,
     "connecting_homes": 131,
-    "fronting_properties": 56
+    "fronting_properties": 56,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -73205,7 +73233,7 @@
     "name": "Littleton Road Sidewalk and Roadway Improvements #1",
     "layer": "traced",
     "role": "traced_catchment",
-    "residences_served": 222,
+    "residences_served": 206,
     "distance_ft": 1320,
     "distance_model": "street_distance"
    },
@@ -80576,9 +80604,9 @@
     "length_ft": 8467,
     "existing_sidewalk_pct": 89,
     "built_state": "already built",
-    "residences_served": 222,
+    "residences_served": 206,
     "gain_first_sidewalk_access": 0,
-    "already_had_sidewalk_access": 222,
+    "already_had_sidewalk_access": 206,
     "connectivity": "extends the existing sidewalk network at one end",
     "nearby_property_ids": [
      "F_673287_3028832",
@@ -80644,8 +80672,11 @@
     "distance_ft": 1320,
     "distance_model": "street_distance",
     "fronting_homes": 55,
-    "connecting_homes": 167,
-    "fronting_properties": 44
+    "connecting_homes": 151,
+    "fronting_properties": 44,
+    "nearby_partial_units": {
+     "F_679716_3031087": 26
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -83519,7 +83550,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 9,
     "connecting_homes": 39,
-    "fronting_properties": 14
+    "fronting_properties": 14,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -88348,7 +88380,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 35,
     "connecting_homes": 116,
-    "fronting_properties": 50
+    "fronting_properties": 50,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -91058,7 +91091,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 10,
     "connecting_homes": 85,
-    "fronting_properties": 16
+    "fronting_properties": 16,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -93898,7 +93932,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 54,
     "connecting_homes": 24,
-    "fronting_properties": 39
+    "fronting_properties": 39,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -94021,7 +94056,7 @@
     "name": "Graniteville Rd. to Town Center",
     "layer": "traced",
     "role": "traced_catchment",
-    "residences_served": 366,
+    "residences_served": 350,
     "distance_ft": 1320,
     "distance_model": "street_distance"
    },
@@ -101164,9 +101199,9 @@
     "length_ft": 6603,
     "existing_sidewalk_pct": 18,
     "built_state": "not built",
-    "residences_served": 366,
+    "residences_served": 350,
     "gain_first_sidewalk_access": 25,
-    "already_had_sidewalk_access": 341,
+    "already_had_sidewalk_access": 325,
     "connectivity": "fills a gap between existing sidewalk on both ends",
     "nearby_property_ids": [
      "F_665790_3041326",
@@ -101382,9 +101417,12 @@
     "estimated_units_included": 0,
     "distance_ft": 1320,
     "distance_model": "street_distance",
-    "fronting_homes": 55,
-    "connecting_homes": 311,
-    "fronting_properties": 65
+    "fronting_homes": 56,
+    "connecting_homes": 294,
+    "fronting_properties": 65,
+    "nearby_partial_units": {
+     "F_670803_3038662": 69
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -104916,7 +104954,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 31,
     "connecting_homes": 87,
-    "fronting_properties": 23
+    "fronting_properties": 23,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -107168,7 +107207,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 6,
     "connecting_homes": 33,
-    "fronting_properties": 11
+    "fronting_properties": 11,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -110786,7 +110826,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 25,
     "connecting_homes": 55,
-    "fronting_properties": 32
+    "fronting_properties": 32,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -110877,7 +110918,7 @@
     "name": "Cold Spring from Graniteville Rd. to Depot Rd.",
     "layer": "traced",
     "role": "traced_catchment",
-    "residences_served": 144,
+    "residences_served": 145,
     "distance_ft": 1320,
     "distance_model": "street_distance"
    },
@@ -114100,9 +114141,9 @@
     "length_ft": 5121,
     "existing_sidewalk_pct": null,
     "built_state": "n/a (not a sidewalk project)",
-    "residences_served": 144,
+    "residences_served": 145,
     "gain_first_sidewalk_access": 2,
-    "already_had_sidewalk_access": 142,
+    "already_had_sidewalk_access": 143,
     "connectivity": "isolated from existing sidewalk at both ends",
     "nearby_property_ids": [
      "F_668575_3040247",
@@ -114181,6 +114222,7 @@
      "F_670721_3040732",
      "F_670730_3040309",
      "F_670735_3040927",
+     "F_670803_3038662",
      "F_670809_3040130",
      "F_670831_3041153",
      "F_670844_3040778",
@@ -114245,13 +114287,16 @@
      "F_673041_3041845",
      "F_673409_3041771"
     ],
-    "residential_properties": 139,
+    "residential_properties": 140,
     "estimated_units_included": 0,
     "distance_ft": 1320,
     "distance_model": "street_distance",
-    "fronting_homes": 47,
+    "fronting_homes": 48,
     "connecting_homes": 97,
-    "fronting_properties": 52
+    "fronting_properties": 52,
+    "nearby_partial_units": {
+     "F_670803_3038662": 1
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -114370,7 +114415,7 @@
     "name": "Graniteville Rd. from Blanchard to Town Center",
     "layer": "traced",
     "role": "traced_catchment",
-    "residences_served": 53,
+    "residences_served": 86,
     "distance_ft": 1320,
     "distance_model": "street_distance"
    },
@@ -116245,9 +116290,9 @@
     "length_ft": 963,
     "existing_sidewalk_pct": null,
     "built_state": "n/a (not a sidewalk project)",
-    "residences_served": 53,
+    "residences_served": 86,
     "gain_first_sidewalk_access": 9,
-    "already_had_sidewalk_access": 44,
+    "already_had_sidewalk_access": 77,
     "connectivity": "extends the existing sidewalk network at one end",
     "nearby_property_ids": [
      "F_670449_3037606",
@@ -116255,6 +116300,7 @@
      "F_670584_3037005",
      "F_670637_3037468",
      "F_670747_3037131",
+     "F_670803_3038662",
      "F_670902_3036474",
      "F_670986_3037039",
      "F_671000_3036228",
@@ -116288,13 +116334,16 @@
      "F_672344_3037217",
      "F_672432_3037077"
     ],
-    "residential_properties": 37,
+    "residential_properties": 38,
     "estimated_units_included": 0,
     "distance_ft": 1320,
     "distance_model": "street_distance",
-    "fronting_homes": 10,
-    "connecting_homes": 43,
-    "fronting_properties": 12
+    "fronting_homes": 11,
+    "connecting_homes": 75,
+    "fronting_properties": 12,
+    "nearby_partial_units": {
+     "F_670803_3038662": 33
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -118757,7 +118806,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 7,
     "connecting_homes": 43,
-    "fronting_properties": 10
+    "fronting_properties": 10,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -121389,7 +121439,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 6,
     "connecting_homes": 82,
-    "fronting_properties": 11
+    "fronting_properties": 11,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -122790,7 +122841,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 9,
     "connecting_homes": 18,
-    "fronting_properties": 10
+    "fronting_properties": 10,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -125412,7 +125464,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 9,
     "connecting_homes": 39,
-    "fronting_properties": 14
+    "fronting_properties": 14,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -128658,7 +128711,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 34,
     "connecting_homes": 39,
-    "fronting_properties": 28
+    "fronting_properties": 28,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -130374,7 +130428,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 6,
     "connecting_homes": 117,
-    "fronting_properties": 11
+    "fronting_properties": 11,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -131672,7 +131727,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 3,
     "connecting_homes": 27,
-    "fronting_properties": 4
+    "fronting_properties": 4,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -135925,7 +135981,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 13,
     "connecting_homes": 77,
-    "fronting_properties": 25
+    "fronting_properties": 25,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -136028,7 +136085,7 @@
     "name": "West Street Crosswalk",
     "layer": "traced",
     "role": "traced_catchment",
-    "residences_served": 209,
+    "residences_served": 117,
     "distance_ft": 1320,
     "distance_model": "street_distance"
    },
@@ -137527,9 +137584,9 @@
     "length_ft": 254,
     "existing_sidewalk_pct": null,
     "built_state": "n/a (not a sidewalk project)",
-    "residences_served": 209,
+    "residences_served": 117,
     "gain_first_sidewalk_access": 0,
-    "already_had_sidewalk_access": 209,
+    "already_had_sidewalk_access": 117,
     "connectivity": "fills a gap between existing sidewalk on both ends",
     "nearby_property_ids": [
      "F_661609_3041499",
@@ -137574,8 +137631,11 @@
     "distance_ft": 1320,
     "distance_model": "street_distance",
     "fronting_homes": 3,
-    "connecting_homes": 206,
-    "fronting_properties": 5
+    "connecting_homes": 114,
+    "fronting_properties": 5,
+    "nearby_partial_units": {
+     "F_662757_3042321": 73
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -138122,7 +138182,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 3,
     "connecting_homes": 4,
-    "fronting_properties": 8
+    "fronting_properties": 8,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -154235,7 +154296,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 168,
     "connecting_homes": 298,
-    "fronting_properties": 219
+    "fronting_properties": 219,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -156332,7 +156394,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 2,
     "connecting_homes": 44,
-    "fronting_properties": 6
+    "fronting_properties": 6,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -158060,7 +158123,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 135,
     "connecting_homes": 362,
-    "fronting_properties": 7
+    "fronting_properties": 7,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -158899,7 +158963,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 2,
     "connecting_homes": 3,
-    "fronting_properties": 4
+    "fronting_properties": 4,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -160277,7 +160342,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 3,
     "connecting_homes": 38,
-    "fronting_properties": 4
+    "fronting_properties": 4,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -162062,7 +162128,8 @@
     "distance_model": "street_distance",
     "fronting_homes": 1,
     "connecting_homes": 76,
-    "fronting_properties": 7
+    "fronting_properties": 7,
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",

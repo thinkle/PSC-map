@@ -9,13 +9,13 @@
     "layer": "candidate",
     "role": "candidate_line",
     "length_ft": 5129.0,
-    "dwelling_units": 97,
+    "dwelling_units": 130,
     "new_units_served": 25,
     "connectivity": "isolated from existing sidewalk at both ends",
     "psc_id": "PSC-052",
-    "residential_properties": 95,
+    "residential_properties": 96,
     "fronting_homes": 43,
-    "connecting_homes": 54,
+    "connecting_homes": 87,
     "fronting_properties": 56,
     "estimated_units_included": 0,
     "nearby_property_ids": [
@@ -113,8 +113,12 @@
      "F_670352_3034588",
      "F_670390_3034908",
      "F_670555_3033385",
-     "F_670564_3032831"
-    ]
+     "F_670564_3032831",
+     "F_671076_3030924"
+    ],
+    "nearby_partial_units": {
+     "F_671076_3030924": 33
+    }
    },
    "geometry": {
     "type": "LineString",
@@ -296,7 +300,7 @@
     "name": "Flagg Rd (new request)",
     "layer": "candidate",
     "role": "candidate_walkshed",
-    "dwelling_units": 97,
+    "dwelling_units": 130,
     "psc_id": "PSC-052"
    },
    "geometry": {
@@ -4907,7 +4911,8 @@
      "F_666678_3038251",
      "F_666719_3037984",
      "F_666755_3037197"
-    ]
+    ],
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -8519,7 +8524,8 @@
      "F_677389_3030924",
      "F_677448_3030213",
      "F_677526_3030363"
-    ]
+    ],
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -12804,7 +12810,8 @@
      "F_674240_3024351",
      "F_674255_3023904",
      "F_674407_3024162"
-    ]
+    ],
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",
@@ -14486,7 +14493,8 @@
      "F_673037_3026139",
      "F_673065_3026397",
      "F_673124_3027602"
-    ]
+    ],
+    "nearby_partial_units": {}
    },
    "geometry": {
     "type": "LineString",

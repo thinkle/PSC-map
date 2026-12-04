@@ -787,22 +787,23 @@ addGroup('live-crossings','Marked crossings',
         ['Condition',p.Condition],['Material',p.Material],['Area',p.Area_Name]]),'existing-crossings.geojson'),
   true,'#0ea5e9',true);
 
-function homePopup(p){
+function homePopup(p,partial=null){
   const addresses=p.addresses||[p.a||'Residential property'];
   return '<b>'+escapeHtml(addresses.length>1?'Shared residential property':addresses[0])+'</b>'+tbl([
-    ['Residential units (assessor)',fmt(p.u)],['Assessor records',fmt(p.records||1)],
+    ['Residential units (assessor)',fmt(p.u)],
+    ['Counted for this project',partial!=null?fmt(partial)+' (units on streets within the walk)':null],['Assessor records',fmt(p.records||1)],
     ['Property type',escapeHtml(p.d)],['Town',escapeHtml(p.t)],
     ['Homes estimated from use code',p.e?fmt(p.e):null]])+
     '<p class="condition-note">Assessor records, including condos and apartments. One marker per property; entrances are not mapped.</p>'+
     (addresses.length>1?'<details><summary>'+addresses.length+' addresses</summary><div class="home-addresses">'+addresses.map(escapeHtml).join('<br>')+'</div></details>':'');
 }
-function homeMarker(f,ll,counted=false){
-  const p=f.properties,n=Number(p.u||1),multi=n>1;
+function homeMarker(f,ll,counted=false,partial=null){
+  const p=f.properties,n=Number(partial??p.u??1),multi=n>1||Number(p.u||1)>1;
   const marker=L.circleMarker(ll,{renderer:counted?undefined:CANVAS,radius:multi?Math.max(11,String(n).length*3.3+5):counted?5:3.5,
     color:counted?'#fff':'#f7f5ee',weight:counted?1.6:1,
     fillColor:counted?'#0b5cab':'#527e73',fillOpacity:counted?1:.62});
   if(multi)marker.bindTooltip(fmt(n),{permanent:true,direction:'center',className:'home-count',opacity:1});
-  marker.bindPopup(()=>homePopup(p),POPUP);return marker;
+  marker.bindPopup(()=>homePopup(p,partial),POPUP);return marker;
 }
 addGroup('homes','Residential properties (numbers = homes)',L.geoJSON(homes,{
   pointToLayer:(f,ll)=>homeMarker(f,ll)}),false,'#527e73');
@@ -1087,8 +1088,9 @@ function toggleShed(id,btn){
       '<p class="condition-note">Homes within a &frac14;-mile walk, measured to the property edge. Blue markers are the counted properties; a number means homes sharing that location.</p>')}).addTo(map);
   lay.bringToBack(); shedLayers[id]=lay;
   const ids=new Set(project.properties.nearby_property_ids||[]);
+  const partial=project.properties.nearby_partial_units||{};
   nearbyHomeLayers[id]=L.geoJSON(homes,{filter:f=>ids.has(f.properties.id),
-    pointToLayer:(f,ll)=>homeMarker(f,ll,true)}).addTo(map);
+    pointToLayer:(f,ll)=>homeMarker(f,ll,true,partial[f.properties.id]??null)}).addTo(map);
   syncNearbyButtons(id);
   renderLegend();
   try{const bounds=lay.getBounds();if(nearbyHomeLayers[id].getLayers().length)bounds.extend(nearbyHomeLayers[id].getBounds());map.fitBounds(bounds.pad(.12));}catch(e){}
