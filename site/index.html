@@ -414,6 +414,10 @@
       property but many homes.<br><br>
       <b>Already has sidewalk</b> &mdash; how much of <em>this route</em> already has
       sidewalk beside it.<br><br>
+      <b>Crossings</b> &mdash; homes within a &frac14;-mile walk of the crossing on any
+      street, busy roads included, since crossing one is the point. No fronting split.<br><br>
+      <b>Completed work, crossings and unverified extents</b> show their counts for
+      context but are left out of sorting and comparisons.<br><br>
       Counts are assessor dwelling units and measure proximity, not benefit or users.
       Comparisons cover only new routes with a defined extent. Costs keep source
       estimates, your planning rate, appropriations and final spending separate.<br><br>
@@ -566,7 +570,7 @@ const SELECT_HALO='#0b5cab';
    carries the distinction. */
 const EXISTING_SIDEWALK='#7b8a90';
 
-const {typeOf,isSidewalk,isRough,scopeOf,comparable,metric,statusOf,isRemoved}=PSCProjectPolicy;
+const {typeOf,isSidewalk,isRough,scopeOf,comparable,metric,shown,statusOf,isRemoved}=PSCProjectPolicy;
 const phaseOf=statusOf;
 function impactBucket(n){
   if(n===null||n===undefined||n==='')return -1;
@@ -955,10 +959,8 @@ function rowMeta(p){
   const bits=[...csLabels(p),(PHASE[phaseOf(p)]||PHASE.Proposed)[1]];
   if(isSidewalk(p)&&!isRough(p)&&p.length_ft)bits.push(dist(p.length_ft));
   if(!isSidewalk(p))bits.push(TYPE[typeOf(p)][1]);
-  if(comparable(p)){
-    const n=metric(p,'residences_served');
-    if(n!=null&&n!=='')bits.push(fmt(n)+' homes');
-  }
+  const n=shown(p,'residences_served');
+  if(n!=null)bits.push(fmt(n)+' homes');
   if(isRough(p))bits.push('extent unverified');
   if(isRemoved(p))bits.push('removed');
   if(p.cs_split)bits.push('partly built');
@@ -977,9 +979,11 @@ function projectRows(p){
   if(p.funding_source)refs.push(['Funding',esc(p.funding_source)]);
   if(p.planned_construction)refs.push(['Planned construction',esc(p.planned_construction)]);
   if(isRemoved(p))refs.push(['Inventory','Removed from consideration']);
-  if(!isSidewalk(p))return refs.concat( [['Project type',TYPE[typeOf(p)][1]],['Location','Approximate reference point'],...costRows(p)]);
+  const near=shown(p,'residences_served');
+  if(!isSidewalk(p))return refs.concat( [['Project type',TYPE[typeOf(p)][1]],['Location','Approximate reference point'],
+    ...(near==null?[]:[[scopeOf(p)==='crossings'?'Homes within a ¼-mile walk of the crossing':'Nearby homes (¼-mile walk)',fmt(near)]]),...costRows(p)]);
   const rows=refs.concat([['Route length',isRough(p)?'Extent needs verification':distBoth(p.length_ft)]]);
-  if(comparable(p))rows.push(['Nearby homes (¼-mile walk)',fmt(metric(p,'residences_served'))],['Mapped property locations',fmt(p.residential_properties)],['Homes fronting the new sidewalk',fmt(metric(p,'fronting_homes'))],['Homes connecting within the walk',fmt(metric(p,'connecting_homes'))],['Properties along the route (any use)',fmt(metric(p,'fronting_properties'))]);
+  if(near!=null)rows.push(['Nearby homes (¼-mile walk)',fmt(near)],['Mapped property locations',fmt(p.residential_properties)],['Homes fronting the new sidewalk',fmt(shown(p,'fronting_homes'))],['Homes connecting within the walk',fmt(shown(p,'connecting_homes'))],['Properties along the route (any use)',fmt(shown(p,'fronting_properties'))]);
   if(!isRough(p)&&p.existing_sidewalk_pct!=null)rows.push(['Route already beside a sidewalk',p.existing_sidewalk_pct+'%']);
   return rows.concat(costRows(p));
 }
@@ -988,9 +992,9 @@ function referenceContext(p){
     (p.reference_scope_note?'<div class="prov">'+esc(p.reference_scope_note)+'</div>':'');
 }
 function projectContext(p){
-  if(!isSidewalk(p))return '<div class="mt">'+(typeOf(p)==='other'?'Project type is missing; confirm its scope before comparing it with sidewalk gaps.':'Location marker only. This project is not a new sidewalk route; sidewalk-access metrics do not apply.')+'</div>';
+  if(!isSidewalk(p))return '<div class="mt">'+(typeOf(p)==='other'?'Project type is missing; confirm its scope before comparing it with sidewalk gaps.':scopeOf(p)==='crossings'?'Not a new sidewalk route. The home count is everyone within a ¼-mile walk of this spot on any street; it is shown for context and not ranked against sidewalk gaps.':'Not a new sidewalk route. The home count is shown for context and not ranked against sidewalk gaps.')+'</div>';
   if(typeOf(p)==='reconstruction')return '<div class="mt">Rebuild of existing sidewalk. Kept separate from new network gaps.</div>';
-  if(isRough(p))return '<div class="mt warnx">Extent needs verification. Household estimates are excluded from comparisons.</div>';
+  if(isRough(p))return '<div class="mt warnx">Extent needs verification. The home count assumes the whole road and is excluded from comparisons.</div>';
   if(p.is_candidate&&p.outside_project)return '<div class="mt">Funded outside the Complete Streets list; shown for coordination. Figures describe the mapped route.</div>';
   if(p.is_candidate)return '<div class="mt">New request, not yet adopted. Figures describe the mapped route.</div>';
   if(p.status==='Completed')return '<div class="mt">Completed work: shown for context, excluded from gap comparisons.</div>';
@@ -1002,7 +1006,7 @@ function projectPopup(p){
   return '<b>'+escapeHtml(p.name)+'</b>'+nearbyPopupButton(p)+tbl([['Status',ph],...projectRows(p),['Reference',p.psc_id]])+projectContext(p)+referenceContext(p)+costContext(p);
 }
 
-function canShowNearby(p){return comparable(p)&&tracedSheds.some(f=>f.properties.psc_id===p.psc_id);}
+function canShowNearby(p){return shown(p,'residences_served')!=null&&tracedSheds.some(f=>f.properties.psc_id===p.psc_id);}
 function nearbyPopupButton(p){
   if(!canShowNearby(p))return '';
   const on=!!shedLayers[p.psc_id];
@@ -1088,13 +1092,13 @@ function toggleShed(id,btn){
     if(nearbyHomeLayers[id]){map.removeLayer(nearbyHomeLayers[id]);delete nearbyHomeLayers[id];}
     syncNearbyButtons(id);renderLegend();return;}
   const project=allFeatures.find(f=>f.properties.psc_id===id);
-  if(!project||!comparable(project.properties))return;
+  if(!project||!canShowNearby(project.properties))return;
   const feats=tracedSheds.filter(f=>f.properties.psc_id===id);
   if(!feats.length){btn.textContent='No nearby homes area';btn.disabled=true;return;}
   const lay=L.geoJSON({type:'FeatureCollection',features:feats},{
     style:{color:'#0b5cab',weight:1.8,opacity:.9,fillColor:'#0b5cab',fillOpacity:.14},
     onEachFeature:(f,l)=>l.bindPopup(`<b>Nearby homes area</b>`+
-      tbl([['Residential units (assessor)',fmt(metric(project.properties,'residences_served'))],['Property locations',fmt(project.properties.residential_properties)],['Distance',fmt(project.properties.distance_ft||1320)+' feet (¼ mile)']])+
+      tbl([['Residential units (assessor)',fmt(shown(project.properties,'residences_served'))],['Property locations',fmt(project.properties.residential_properties)],['Distance',fmt(project.properties.distance_ft||1320)+' feet (¼ mile)']])+
       '<p class="condition-note">Homes within a &frac14;-mile walk, measured to the property edge. Blue markers are the counted properties; a number means homes sharing that location.</p>')}).addTo(map);
   lay.bringToBack(); shedLayers[id]=lay;
   const ids=new Set(project.properties.nearby_property_ids||[]);
@@ -1395,6 +1399,7 @@ function renderMeetingBar(){
    so the compare board introduces no new vocabulary. Nothing here is
    ranked, scored or starred: which project is worth doing first is the
    committee's judgement, and we hold no number that settles it. */
+const shownFmt=(p,k)=>{const v=shown(p,k);return v==null?null:fmt(v);};
 const COMPARE_ROWS=[
   ['Status',p=>(PHASE[phaseOf(p)]||PHASE.Proposed)[1]],
   ['Type',p=>TYPE[typeOf(p)][1]],
@@ -1402,14 +1407,10 @@ const COMPARE_ROWS=[
   ['Route length',p=>!isSidewalk(p)?null
     :isRough(p)?'Extent needs verification':dist(p.length_ft),
     list=>{const t=totals(list);return t.routes?dist(t.feet):null;}],
-  ['Nearby homes (\u00bc-mile walk)',p=>comparable(p)
-    ?fmt(metric(p,'residences_served')):null],
-  ['Homes fronting the new sidewalk',p=>comparable(p)
-    ?fmt(metric(p,'fronting_homes')):null],
-  ['Homes connecting within the walk',p=>comparable(p)
-    ?fmt(metric(p,'connecting_homes')):null],
-  ['Properties along the route (any use)',p=>comparable(p)
-    ?fmt(metric(p,'fronting_properties')):null],
+  ['Nearby homes (\u00bc-mile walk)',p=>shownFmt(p,'residences_served')],
+  ['Homes fronting the new sidewalk',p=>shownFmt(p,'fronting_homes')],
+  ['Homes connecting within the walk',p=>shownFmt(p,'connecting_homes')],
+  ['Properties along the route (any use)',p=>shownFmt(p,'fronting_properties')],
   ['Route already beside a sidewalk',p=>!isRough(p)&&p.existing_sidewalk_pct!=null
     ?p.existing_sidewalk_pct+'%':null],
   ['Estimated cost',p=>{const c=costFor(p);return c?money(c.amount):null;},

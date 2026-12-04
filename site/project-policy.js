@@ -30,13 +30,24 @@
     const value=p[key];
     return value===undefined||value===null||value===''||!Number.isFinite(Number(value))?null:Number(value);
   }
+  // Shown, not ranked: every mapped project displays its own counts
+  // (completed work, crossings, rough extents), while metric() alone feeds
+  // sorting, colouring and comparison. The fronting/connecting split is a
+  // new-sidewalk idea, so other types show only their nearby-homes total.
+  const SPLIT=['fronting_homes','connecting_homes','fronting_properties'];
+  function shown(p,key){
+    if(p.needs_location||isRemoved(p))return null;
+    if(SPLIT.includes(key)&&!isSidewalk(p))return null;
+    const value=p[key];
+    return value===undefined||value===null||value===''||!Number.isFinite(Number(value))?null:Number(value);
+  }
   function sortable(p,key){
     if(key!=='length_ft')return metric(p,key);
     if(!isSidewalk(p)||isRough(p))return null;
     const value=p.length_ft;
     return value==null||value===''||!Number.isFinite(Number(value))?null:Number(value);
   }
-  const api={types,typeOf,statusOf,isRemoved,isSidewalk,isRough,scopeOf,comparable,metric,sortable};
+  const api={types,typeOf,statusOf,isRemoved,isSidewalk,isRough,scopeOf,comparable,metric,shown,sortable};
   root.PSCProjectPolicy=api;
   if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
