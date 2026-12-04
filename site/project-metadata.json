@@ -131,12 +131,83 @@
       "corridor_group": "Cold Spring Road",
       "name": "Cold Spring I — Patten to Forge Village",
       "classification_source": "Reviewed against the engineering project description and the chair’s December 2, 2026 clarification: three proposed sidewalk stages. Status describes project progress; I/II/III describes build sequence.",
-      "scope_note": "Also includes Patten Road sidewalk improvements and Westford Academy crossings in the engineering estimate.",
+      "scope_note": "Also includes improving the existing Patten Road sidewalk and the Westford Academy school crossings (2,860 LF in the engineering estimate). The map shows that stretch dotted: the town's existing Patten Rd sidewalk, about 2,900 ft, through the Cold Spring Rd junction. It is not counted in the route length or nearby homes, which cover the new Cold Spring Rd sidewalk.",
       "draft_list_number": "22",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A20",
       "list_membership": "proposed_addition",
       "planning_group": "proposed_addition",
-      "proposed_cs_number": "13"
+      "proposed_cs_number": "13",
+      "scope_parts": [
+        {
+          "label": "Patten Rd existing sidewalk improvements and Westford Academy crossings",
+          "kind": "existing_sidewalk_improvement",
+          "source_length_lf": 2860,
+          "mapped_length_ft": 2900,
+          "basis": "Continuous existing sidewalk along Patten Rd in the town sidewalk layer; matches the 2,860 LF in the engineering estimate.",
+          "coordinates": [
+            [
+              -71.462255,
+              42.578268
+            ],
+            [
+              -71.463109,
+              42.578211
+            ],
+            [
+              -71.463939,
+              42.578211
+            ],
+            [
+              -71.464609,
+              42.578261
+            ],
+            [
+              -71.466059,
+              42.578441
+            ],
+            [
+              -71.468059,
+              42.578491
+            ],
+            [
+              -71.468379,
+              42.578481
+            ],
+            [
+              -71.468699,
+              42.578441
+            ],
+            [
+              -71.470049,
+              42.578131
+            ],
+            [
+              -71.470669,
+              42.577921
+            ],
+            [
+              -71.471209,
+              42.577771
+            ],
+            [
+              -71.471509,
+              42.577711
+            ],
+            [
+              -71.472389,
+              42.577611
+            ],
+            [
+              -71.472669,
+              42.577561
+            ],
+            [
+              -71.472786,
+              42.577522
+            ]
+          ]
+        }
+      ]
     },
     "PSC-049": {
       "project_type": "Sidewalk",

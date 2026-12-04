@@ -744,8 +744,12 @@ function colourOf(p){
    gives every project a white casing so it reads over the network it
    crosses. */
 function baseStyle(f){
-  const p=f.properties, dash=isRough(p)?'9,6':null;
+  const p=f.properties, dash=p._scope_part?'1,9':isRough(p)?'9,6':null;
   if(condMode)return {color:'#64748b',weight:2,opacity:.25,dashArray:dash};
+  // Work on existing sidewalk that is part of the project's estimate:
+  // drawn dotted with the project, not part of its new-route figures.
+  if(p._scope_part)return {color:colourOf(p),weight:highlighted(p.psc_id)?7:5,opacity:.9,
+          lineCap:'round',dashArray:dash};
   return {color:colourOf(p),weight:highlighted(p.psc_id)?7:5,opacity:1,
           lineCap:'round',dashArray:dash};
 }
@@ -841,7 +845,7 @@ function emphasise(id,on){
   const l=lineLayers[id];
   if(f&&l&&projectLayer.hasLayer(l)){
     if(on){l.setStyle({weight:9,opacity:1});l.bringToFront();}
-    else l.setStyle(baseStyle(f));
+    else l.setStyle(baseStyle);
   }
   const dot=dotLayers[id];
   if(dot&&dotLayer.hasLayer(dot))dot.setStyle(on
@@ -886,9 +890,15 @@ function drawMeetingNumbers(){
 
 allFeatures.forEach(f=>{
   const p=f.properties, id=p.psc_id;
-  const line=L.geoJSON(f,{style:baseStyle,className:'projline',
+  const parts=(p.scope_parts||[]).filter(s=>Array.isArray(s.coordinates)&&s.coordinates.length>1)
+    .map(s=>({type:'Feature',geometry:{type:'LineString',coordinates:s.coordinates},properties:{...p,_scope_part:s}}));
+  const line=L.geoJSON({type:'FeatureCollection',features:[f,...parts]},{style:baseStyle,className:'projline',
     onEachFeature:(ff,l)=>{l.on('click',()=>selectProject(id));
-      l.bindPopup(()=>projectPopup(p),POPUP);
+      const part=ff.properties._scope_part;
+      l.bindPopup(()=>part?'<b>'+esc(part.label)+'</b>'+tbl([['Project',esc(p.name)+' ('+esc(id)+')'],
+        ['In the estimate',part.source_length_lf?fmt(part.source_length_lf)+' LF':null],
+        ['Mapped',part.mapped_length_ft?fmt(part.mapped_length_ft)+' ft':null]])+
+        '<p class="condition-note">Improvements to existing sidewalk included in this project\'s estimate. Not counted in its route length or nearby homes.</p>':projectPopup(p),POPUP);
       l.on('mouseover',()=>litRow(id,true)).on('mouseout',()=>litRow(id,false));}});
   lineLayers[id]=line;
   const len=Number(p.length_ft||0);
@@ -1028,7 +1038,7 @@ function applyFilters(){
       haloLayer.addLayer(L.geoJSON(f,{interactive:false,style:{color:SELECT_HALO,weight:14,
         opacity:.35,lineCap:'round'}}));
     }
-    lineLayers[id].setStyle(baseStyle(f));
+    lineLayers[id].setStyle(baseStyle);
     if(isSidewalk(p))projectLayer.addLayer(lineLayers[id]);
     if(dotLayers[id]){
       dotLayers[id].setStyle({fillColor:condMode?'#64748b':colourOf(p),fillOpacity:condMode?.35:1,
