@@ -14,8 +14,8 @@
     "connectivity": "isolated from existing sidewalk at both ends",
     "psc_id": "PSC-052",
     "residential_properties": 124,
-    "fronting_homes": 218,
-    "connecting_homes": 80,
+    "fronting_homes": 43,
+    "connecting_homes": 255,
     "fronting_properties": 56
    },
    "geometry": {
@@ -5493,8 +5493,8 @@
     "connectivity": "isolated from existing sidewalk at both ends",
     "psc_id": "PSC-053",
     "residential_properties": 166,
-    "fronting_homes": 40,
-    "connecting_homes": 302,
+    "fronting_homes": 36,
+    "connecting_homes": 306,
     "fronting_properties": 46
    },
    "geometry": {
@@ -14942,8 +14942,8 @@
     "residential_properties": 58,
     "new_units_served": 0,
     "connectivity": "extends the existing sidewalk network at one end",
-    "fronting_homes": 412,
-    "connecting_homes": 77,
+    "fronting_homes": 10,
+    "connecting_homes": 479,
     "fronting_properties": 16
    },
    "geometry": {
@@ -18107,8 +18107,8 @@
     "residential_properties": 23,
     "new_units_served": 0,
     "connectivity": "extends the existing sidewalk network at one end",
-    "fronting_homes": 435,
-    "connecting_homes": 20,
+    "fronting_homes": 3,
+    "connecting_homes": 452,
     "fronting_properties": 13
    },
    "geometry": {
