@@ -392,7 +392,41 @@
       "description": "State-funded MassDOT project 610930 (NMMPO TIP, FFY 2029-30; Town of Westford proponent): reconstruct Littleton Rd (Rt 110) from Powers Rd to Minot's Corner with a two-way left-turn lane, a curbed sidewalk on the north side and a shared-use path on the south side, plus the Vine Brook culvert replacement. Construction planned to begin summer 2029.",
       "reviewed_limits": "Powers Rd to Minot's Corner (Boston Rd / Carlisle Rd)",
       "analysis_scope": "mapped_route",
-      "scope_note": "Line follows Littleton Rd junction to junction (~5,090 ft); the TIP describes ~4,000 ft, so the design limits are probably shorter at one or both ends. It overlaps CS #13 (PSC-013) from Lan Dr to Minot's Corner. Sources: reports/LITTLETON-RD-STATE-PROJECT.md."
+      "scope_note": "Two-way left-turn lane, curbed sidewalk on the north side and a shared-use path on the south side of Littleton Rd, plus the Vine Brook culvert. The path's west end meets Powers Rd on the same (south) side; the Powers Rd path (PSC-055) begins ~0.30 mi south at Concord Rd; the gap is PSC-056. Line runs junction to junction (~5,090 ft); the TIP says ~4,000 ft, so design limits may be shorter. Overlaps CS #13 (PSC-013) from Lan Dr to Minot's Corner.",
+      "outside_project": {
+        "label": "MassDOT project / TIP #",
+        "number": "610930",
+        "url": "https://hwy.massdot.state.ma.us/ProjectInfo/Main.asp?ACTION=ViewProject&PROJECT_NO=610930"
+      },
+      "funding_source": "NMMPO TIP FFY 2029–2030 (federal STBG + state match), $8,164,913; Town of Westford is proponent and designer",
+      "planned_construction": "Begins summer 2029 (MassDOT); bid advertising planned 5/5/2029"
+    },
+    "PSC-055": {
+      "planning_group": "other_psc",
+      "proposed_cs_number": null,
+      "is_intake_request": true,
+      "status": "Design",
+      "description": "Shared-use path along Powers Rd from the Concord Rd (Rt 225) intersection to Trailside Way, connecting the 37 Powers Rd multifamily development and the Trailside Way trailhead. Presented to the PSC 2026-09-16.",
+      "reviewed_limits": "Concord Rd (Rt 225) to Trailside Way",
+      "analysis_scope": "mapped_route",
+      "outside_project": {
+        "label": "State grant",
+        "number": "MBTA Communities Catalyst Fund, application Westford 00597",
+        "url": "https://westfordma.gov/AgendaCenter/ViewFile/Agenda/_10272026-7009"
+      },
+      "funding_source": "$2,872,404 MBTA Communities Catalyst Fund (EOHLC award 2026-09-30; Select Board agenda 2026-10-27)",
+      "planned_construction": "Not stated in public documents",
+      "scope_note": "Shared-use path on Powers Rd from Concord Rd to Trailside Way, presented to the PSC 2026-09-16. Expected to link north to the Littleton Rd south-side path (PSC-054); the ~0.30 mi of Powers Rd from Rt 110 to Concord Rd (PSC-056) is not in either project. Side of road and width are not yet public; the line follows the centreline. Home counts do not yet include the 37 Powers Rd units."
+    },
+    "PSC-056": {
+      "planning_group": "other_psc",
+      "proposed_cs_number": null,
+      "is_intake_request": true,
+      "status": "Proposed",
+      "description": "Path or sidewalk on Powers Rd from Littleton Rd (Rt 110) to Concord Rd (Rt 225), linking the south-side shared-use path of MassDOT 610930 (PSC-054) to the Powers Rd Shared Use Path (PSC-055).",
+      "reviewed_limits": "Littleton Rd (Rt 110) to Concord Rd (Rt 225)",
+      "analysis_scope": "mapped_route",
+      "scope_note": "Missing link between two funded paths: 610930's south-side path ends at Powers Rd and the Powers Rd path begins at Concord Rd. Neither funded project covers this stretch in any public document. Confirm with Engineering whether 610930's Powers Rd tie-in or the Powers Rd grant reaches further."
     }
   },
   "previous_list": {

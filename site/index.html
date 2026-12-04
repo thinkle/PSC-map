@@ -896,8 +896,11 @@ allFeatures.forEach(f=>{
 const costRateLF=()=>Number($('costrate').value)||null;
 const costRate=()=>costRateLF()?costRateLF()*5280:null;
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
-const costFor=p=>PSCCosts.estimate(p,costData.projects[p.psc_id],costRate());
+// Projects funded outside the town list carry their real funding in the Funding row;
+// a $/LF placeholder would mislead and would inflate town cost totals.
+const costFor=p=>p.outside_project?null:PSCCosts.estimate(p,costData.projects[p.psc_id],costRate());
 function costRows(p){
+  if(p.outside_project)return [['Town cost','Funded outside the town list (see Funding); not counted in totals']];
   const c=costFor(p),record=costData.projects[p.psc_id];
   const rows=[[c?.basis==='source'?(record.source_kind==='engineering'?'Engineering estimate':'Historical estimate'):c?.basis==='assumption'?'Unofficial estimate':'Estimate',c?money(c.amount):'Not available']];
   if(record?.additional_allowance&&!record.scope_mismatch)rows.push(['Additional allowance (included)',money(record.additional_allowance)]);
@@ -905,6 +908,7 @@ function costRows(p){
   rows.push(['Verified final spending',record?.actual!=null?money(record.actual):'Not yet verified']);return rows;
 }
 function costContext(p){
+  if(p.outside_project)return '';
   const r=costData.projects[p.psc_id],c=costFor(p),parts=[];
   if(r){
     parts.push(r.source_kind==='engineering'?'Engineering · Sep 2026 · '+esc(r.source_cell)+'.':esc(r.source)+'.');
@@ -949,6 +953,9 @@ function projectRows(p){
   if(p.proposed_cs_number)refs.push(['Proposed Complete Streets #',esc(p.proposed_cs_number)]);
   if(p.construction_stage)refs.push(['Cold Spring construction stage',esc(p.construction_stage)+' (of three stages)']);
   if((p.source_status||p.status)==='Design Funded')refs.push(['Funding','Design funded']);
+  if(p.outside_project?.number){const o=p.outside_project;refs.push([esc(o.label||'Outside project'),/^https:\/\//.test(o.url||'')?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener">'+esc(o.number)+'</a>':esc(o.number)]);}
+  if(p.funding_source)refs.push(['Funding',esc(p.funding_source)]);
+  if(p.planned_construction)refs.push(['Planned construction',esc(p.planned_construction)]);
   if(isRemoved(p))refs.push(['Inventory','Removed from consideration']);
   if(!isSidewalk(p))return refs.concat( [['Project type',TYPE[typeOf(p)][1]],['Location','Approximate reference point'],...costRows(p)]);
   const rows=refs.concat([['Route length',isRough(p)?'Extent needs verification':distBoth(p.length_ft)]]);
@@ -964,6 +971,7 @@ function projectContext(p){
   if(!isSidewalk(p))return '<div class="mt">'+(typeOf(p)==='other'?'Project type is missing; confirm its scope before comparing it with sidewalk gaps.':'Location marker only. This project is not a new sidewalk route; sidewalk-access metrics do not apply.')+'</div>';
   if(typeOf(p)==='reconstruction')return '<div class="mt">Rebuild of existing sidewalk. Kept separate from new network gaps.</div>';
   if(isRough(p))return '<div class="mt warnx">Extent needs verification. Household estimates are excluded from comparisons.</div>';
+  if(p.is_candidate&&p.outside_project)return '<div class="mt">Funded outside the Complete Streets list; shown for coordination. Figures describe the mapped route.</div>';
   if(p.is_candidate)return '<div class="mt">New request, not yet adopted. Figures describe the mapped route.</div>';
   if(p.status==='Completed')return '<div class="mt">Completed work: shown for context, excluded from gap comparisons.</div>';
   return (p.connectivity?'<div class="mt">'+escapeHtml(p.connectivity)+'</div>':'')+
@@ -1306,7 +1314,7 @@ redrawList=()=>{
       const body=document.createElement('div');body.className='body';
       body.innerHTML=`<div class="top"><span class="ph" style="background:${col}">${phase}</span><span class="id">${id}</span></div>`+
         tbl(projectRows(p)).replace('<table>','<table class="m">')+projectContext(p)+referenceContext(p)+costContext(p)+
-        `<div class="prov">${esc(TYPE[typeOf(p)][1])}${p.is_intake_request?' \u00b7 Request intake':String(p.trace_method).startsWith('uMap')?' \u00b7 Committee-drawn route':''}</div>`;
+        `<div class="prov">${esc(TYPE[typeOf(p)][1])}${p.outside_project?' \u00b7 State-funded / grant project':p.is_intake_request?' \u00b7 Request intake':String(p.trace_method).startsWith('uMap')?' \u00b7 Committee-drawn route':''}</div>`;
       const select=document.createElement('button');select.className='shedbtn';select.textContent='Zoom to it';select.setAttribute('aria-label','Zoom the map to '+p.name);
       select.onclick=e=>{e.stopPropagation();selectProject(id);};body.append(select);
       if(canShowNearby(p)){
