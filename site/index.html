@@ -666,7 +666,10 @@ let redrawList=()=>{};
 let swData=null;
 
 const tracedLines=(traced.features||[]).filter(f=>f.properties.role==='traced_line').map(f=>({...f,properties:{...f.properties,source_status:f.properties.status,source_project_type:f.properties.project_type,...metadata.projects[f.properties.psc_id]}}));
-const tracedSheds=(traced.features||[]).filter(f=>f.properties.role==='traced_catchment');
+// Intake projects (new_project.py) carry their walkshed in candidate-projects.geojson;
+// include them so every mapped project can show its nearby-homes area.
+const tracedSheds=(traced.features||[]).filter(f=>f.properties.role==='traced_catchment')
+  .concat((candidates.features||[]).filter(f=>f.properties.role==='candidate_walkshed'));
 // Candidates become first-class rows so they obey the same filters; they
 // used to escape every filter and turn up in a crossings-only list.
 const candLines=(candidates.features||[]).filter(f=>f.properties.role==='candidate_line')
