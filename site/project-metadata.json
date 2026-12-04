@@ -391,7 +391,7 @@
     "PSC-054": {
       "planning_group": "other_psc",
       "proposed_cs_number": null,
-      "is_intake_request": true,
+      "is_intake_request": false,
       "status": "Design",
       "description": "State-funded MassDOT project 610930 (NMMPO TIP, FFY 2029-30; Town of Westford proponent): reconstruct Littleton Rd (Rt 110) from Powers Rd to Minot's Corner with a two-way left-turn lane, a curbed sidewalk on the north side and a shared-use path on the south side, plus the Vine Brook culvert replacement. Construction planned to begin summer 2029.",
       "reviewed_limits": "Powers Rd to Minot's Corner (Boston Rd / Carlisle Rd)",
@@ -408,7 +408,7 @@
     "PSC-055": {
       "planning_group": "other_psc",
       "proposed_cs_number": null,
-      "is_intake_request": true,
+      "is_intake_request": false,
       "status": "Design",
       "description": "Shared-use path along Powers Rd from the Concord Rd (Rt 225) intersection to Trailside Way, connecting the 37 Powers Rd multifamily development and the Trailside Way trailhead. Presented to the PSC 2026-09-16.",
       "reviewed_limits": "Concord Rd (Rt 225) to Trailside Way",
@@ -425,7 +425,7 @@
     "PSC-056": {
       "planning_group": "other_psc",
       "proposed_cs_number": null,
-      "is_intake_request": true,
+      "is_intake_request": false,
       "status": "Proposed",
       "description": "Path or sidewalk on Powers Rd from Littleton Rd (Rt 110) to Concord Rd (Rt 225), linking the south-side shared-use path of MassDOT 610930 (PSC-054) to the Powers Rd Shared Use Path (PSC-055).",
       "reviewed_limits": "Littleton Rd (Rt 110) to Concord Rd (Rt 225)",
