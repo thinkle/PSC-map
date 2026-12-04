@@ -352,6 +352,7 @@
       <optgroup label="Browse projects">
         <option value="all">All mapped projects</option>
         <option value="previous">Complete Streets · current list</option>
+        <option value="proposed_list">Complete Streets · proposed new list</option>
         <option value="proposed_addition">Complete Streets · proposed additions</option>
         <option value="requests">New projects · request intake</option>
         <option value="underway">Underway · design or construction</option>
@@ -389,7 +390,7 @@
     <div class="filterhead"><b>Refine the map</b><button id="closefilters">Done</button></div>
     <section id="projectfilters"><h3>Project status</h3><p class="hint">Proposed → Design → Construction → Completed. Numbered stages shown separately.</p><div id="phasekey"></div>
     <div class="acts" id="phaseacts"></div><label class="row"><input type="checkbox" id="includerequests"> Include new requests</label><label class="row"><input type="checkbox" id="includeremoved"> Include removed projects</label>
-    <h3>Planning list</h3><select id="cslistfilter" aria-label="Planning list"><option value="all">All projects</option><option value="previous">Complete Streets — previous list</option><option value="proposed_addition">Complete Streets proposed additions</option><option value="other_psc">Other PSC-identified projects</option></select><p class="hint">List membership and status are independent. Candidates are projects being considered for the updated list.</p><h3>Project type</h3><div id="typekey"></div>
+    <h3>Planning list</h3><select id="cslistfilter" aria-label="Planning list"><option value="all">All projects</option><option value="previous">Complete Streets — current list</option><option value="proposed_addition">Proposed Complete Streets additions</option><option value="other_psc">Other PSC-identified projects</option></select><p class="hint">List membership and status are independent. Candidates are projects being considered for the updated list.</p><h3>Project type</h3><div id="typekey"></div>
     </section><section id="conditionfilters" hidden><h3>Existing sidewalk condition<span id="swcount" class="n"></span></h3>
     <div id="swkey"></div>
     <p class="hint">Checkboxes combine; ONLY isolates one. Status and type apply together.</p>
@@ -436,7 +437,7 @@
       <option value="reach">Most residences</option>
       <option value="new">Most without access nearby</option>
       <option value="len">Longest</option>
-      <option value="previous_cs">Previous Complete Streets order</option><option value="cost">Lowest estimated cost</option><option value="actual">Lowest verified final cost</option><option value="id">By ID</option>
+      <option value="previous_cs">Current Complete Streets order</option><option value="proposed_cs">Proposed Complete Streets order</option><option value="cost">Lowest estimated cost</option><option value="actual">Lowest verified final cost</option><option value="id">By ID</option>
     </select>
   </div>
   <div id="summaryline" role="status" hidden></div>
@@ -533,8 +534,7 @@ const destIcon=cat=>L.divIcon({className:'dest-icon',iconSize:[30,30],
    legend said "Flagged for removal", which read like a delete button. */
 const PHASE={
   'Proposed':['#2563eb','Proposed'], 'Design':['#ca8a04','Design'],
-  'Construction':['#ea580c','Construction'], 'Completed':['#16a34a','Completed'],
-  'Unknown':['#4b5563','Status unconfirmed']};
+  'Construction':['#ea580c','Construction'], 'Completed':['#16a34a','Completed']};
 const TYPE={
   sidewalk:['#2563eb','New sidewalk'], reconstruction:['#7c3aed','Sidewalk rebuild'],
   crossing:['#ea580c','Crossing'], intersection:['#b91c1c','Intersection'],
@@ -556,8 +556,7 @@ const SELECT_HALO='#0b5cab';
    map is spoken for, so the network is near-neutral concrete instead --
    low enough in saturation to compete with nothing. Both sidewalk layers
    share it, since they are the same thing surveyed or not, and the dash
-   carries the distinction. The unconfirmed-status grey is darkened so a
-   project still outranks the network it sits on. */
+   carries the distinction. */
 const EXISTING_SIDEWALK='#7b8a90';
 
 const {typeOf,isSidewalk,isRough,scopeOf,comparable,metric,statusOf,isRemoved}=PSCProjectPolicy;
@@ -687,8 +686,9 @@ const showPhase=new Set(phasesPresent);
 const viewTypes={sidewalk:['sidewalk'],rebuild:['reconstruction'],crossings:['crossing','intersection'],other:['calming','other']};
 const presets={
   all:{},
-  previous:{list:'previous'},
+  previous:{list:'previous',withRemoved:true},
   proposed_addition:{list:'proposed_addition'},
+  proposed_list:{proposedList:true,withRemoved:true},
   requests:{requestsOnly:true},
   underway:{phases:['Design','Construction']},
 };
@@ -698,16 +698,25 @@ const showCond=new Set(Object.keys(CONDITION));
 
 const listMembership=p=>p.list_membership||'unverified';
 const planningGroup=p=>p.planning_group||({previous:'previous',proposed_addition:'proposed_addition'}[listMembership(p)]||'other_psc');
-const planningLabel=p=>({previous:'Complete Streets — previous list',proposed_addition:'Complete Streets candidate',other_psc:'Other PSC-identified project'})[planningGroup(p)];
-const matchesCS=p=>$('cslistfilter').value==='all'||planningGroup(p)===$('cslistfilter').value;
+const planningLabel=p=>({previous:'Complete Streets — current list',proposed_addition:'Proposed Complete Streets addition',other_psc:'Other PSC-identified project'})[planningGroup(p)];
+/* Town list numbers: "CS #7" is the current adopted list; "Proposed CS #1"
+   is the committee's working order for the new list. Neither is the PSC ID. */
+const csLabels=p=>[p.previous_cs_number?'CS #'+p.previous_cs_number:'',
+  ...(p.cs_parts||[]).map(n=>'CS #'+n),
+  p.proposed_cs_number?'Proposed CS #'+p.proposed_cs_number:''].filter(Boolean);
+const csOrder=n=>{const m=String(n).match(/^(\d+)([A-Z]?)$/);return m?Number(m[1])+(m[2]?(m[2].charCodeAt(0)-64)/10:0):Number(n);};
+/* An original list item engineering split into built and open parts. */
+const csSplitNote=p=>p.cs_split?'Partly built: '+p.cs_split.built.map(n=>'#'+n).join(', ')+' done, '+p.cs_split.open.map(n=>'#'+n).join(', ')+' open':'';
+const matchesCS=p=>$('cslistfilter').value==='all'||planningGroup(p)===$('cslistfilter').value||($('cslistfilter').value==='previous'&&!!p.cs_parts?.length);
 function inView(p){
   if(viewTypes[projectView]&&scopeOf(p)!==projectView)return false;
   if(presets[projectView]?.requestsOnly&&!p.is_intake_request)return false;
-  return (!p.is_intake_request||includeRequests)&&(!isRemoved(p)||includeRemoved)&&matchesCS(p);
+  if(presets[projectView]?.proposedList&&!p.proposed_cs_number)return false;
+  return (!p.is_intake_request||includeRequests)&&(!isRemoved(p)||includeRemoved||presets[projectView]?.withRemoved)&&matchesCS(p);
 }
 const visible=p=>matchesSearch(p)&&(projectView==='meeting'?meetingIds.has(p.psc_id):
   inView(p)&&showPhase.has(phaseOf(p))&&showType.has(typeOf(p)));
-function matchesSearch(p){const q=document.getElementById('projfilter').value.trim().toLowerCase();return !q||[p.name,p.psc_id,p.status,p.project_type,planningLabel(p),p.corridor_group,p.construction_stage,p.previous_cs_number?'Previous Complete Streets #'+p.previous_cs_number:'',p.draft_list_number?'Draft reference '+p.draft_list_number:'',listMembership(p)==='proposed_addition'?'Proposed addition':'',(PHASE[phaseOf(p)]||PHASE.Unknown)[1]].join(' ').toLowerCase().includes(q);}
+function matchesSearch(p){const q=document.getElementById('projfilter').value.trim().toLowerCase();return !q||[p.name,p.psc_id,p.status,p.project_type,planningLabel(p),p.corridor_group,p.construction_stage,...csLabels(p),p.draft_list_number?'Draft reference '+p.draft_list_number:'',listMembership(p)==='proposed_addition'?'Proposed addition':'',(PHASE[phaseOf(p)]||PHASE.Proposed)[1]].join(' ').toLowerCase().includes(q);}
 
 function colourOf(p){
   if(scheme==='type')return (TYPE[typeOf(p)]||TYPE.other)[0];
@@ -715,7 +724,7 @@ function colourOf(p){
     const b=impactBucket(metric(p,'residences_served'));
     return b<0?'#cbd5e1':IMPACT[Math.min(b,IMPACT.length-1)];
   }
-  return (PHASE[phaseOf(p)]||PHASE.Unknown)[0];
+  return (PHASE[phaseOf(p)]||PHASE.Proposed)[0];
 }
 
 /* The three projects on screen have to be findable at a glance. The
@@ -919,7 +928,7 @@ function costContext(p){
 /* The one line under the name in the collapsed row: what you need to tell
    two projects apart without opening either. */
 function rowMeta(p){
-  const bits=[(PHASE[phaseOf(p)]||PHASE.Unknown)[1]];
+  const bits=[...csLabels(p),(PHASE[phaseOf(p)]||PHASE.Proposed)[1]];
   if(isSidewalk(p)&&!isRough(p)&&p.length_ft)bits.push(dist(p.length_ft));
   if(!isSidewalk(p))bits.push(TYPE[typeOf(p)][1]);
   if(comparable(p)){
@@ -928,13 +937,16 @@ function rowMeta(p){
   }
   if(isRough(p))bits.push('extent unverified');
   if(isRemoved(p))bits.push('removed');
+  if(p.cs_split)bits.push('partly built');
   return bits.join(' \u00b7 ');
 }
 function projectRows(p){
   const refs=[];
-  if(p.previous_cs_number)refs.push(['Previous Complete Streets #',esc(p.previous_cs_number)]);
-  else if(listMembership(p)==='proposed_addition')refs.push(['Planning list','Complete Streets candidate'],['Draft reference',esc(p.draft_list_number)]);
+  if(p.previous_cs_number)refs.push(['Current Complete Streets #',esc(p.previous_cs_number)]);
   else refs.push(['Planning list',planningLabel(p)]);
+  if(p.cs_parts?.length)refs.push(['Complete Streets part',p.cs_parts.map(n=>'#'+esc(n)).join(', ')]);
+  if(p.cs_split)refs.push(['Original list item',esc(csSplitNote(p))]);
+  if(p.proposed_cs_number)refs.push(['Proposed Complete Streets #',esc(p.proposed_cs_number)]);
   if(p.construction_stage)refs.push(['Cold Spring construction stage',esc(p.construction_stage)+' (of three stages)']);
   if((p.source_status||p.status)==='Design Funded')refs.push(['Funding','Design funded']);
   if(isRemoved(p))refs.push(['Inventory','Removed from consideration']);
@@ -958,7 +970,7 @@ function projectContext(p){
     (Number(p.existing_sidewalk_pct)===100?'<div class="mt">Inventory already shows sidewalk here; phase and remaining work need confirmation.</div>':'');
 }
 function projectPopup(p){
-  const ph=(PHASE[phaseOf(p)]||PHASE.Unknown)[1];
+  const ph=(PHASE[phaseOf(p)]||PHASE.Proposed)[1];
   return '<b>'+escapeHtml(p.name)+'</b>'+nearbyPopupButton(p)+tbl([['Status',ph],...projectRows(p),['Reference',p.psc_id]])+projectContext(p)+referenceContext(p)+costContext(p);
 }
 
@@ -1107,7 +1119,7 @@ function renderChips(){
     const b=document.createElement('button');b.textContent='×';b.setAttribute('aria-label','Clear '+label);
     b.onclick=()=>{fn();applyFilters();};chip.append(b);box.append(chip);
   };
-  if(showPhase.size<phasesPresent.length)add(showPhase.size===activePhases().length&&activePhases().every(k=>showPhase.has(k))?'Completed hidden':showPhase.size===phasesPresent.length-1&& !showPhase.has('Completed')?'Completed hidden':showPhase.size===1?(PHASE[[...showPhase][0]]||PHASE.Unknown)[1]:'Status: '+showPhase.size+' selected',()=>setValues(showPhase,phasesPresent));
+  if(showPhase.size<phasesPresent.length)add(showPhase.size===activePhases().length&&activePhases().every(k=>showPhase.has(k))?'Completed hidden':showPhase.size===phasesPresent.length-1&& !showPhase.has('Completed')?'Completed hidden':showPhase.size===1?(PHASE[[...showPhase][0]]||PHASE.Proposed)[1]:'Status: '+showPhase.size+' selected',()=>setValues(showPhase,phasesPresent));
   if($('cslistfilter').value!=='all')add($('cslistfilter').selectedOptions[0].textContent,()=>{$('cslistfilter').value='all';});
   if(!includeRequests)add('New requests hidden',()=>{includeRequests=true;});
   if(includeRequests&&viewTypes[projectView])add('New requests included',()=>{includeRequests=false;});
@@ -1175,7 +1187,7 @@ function resetView(view,phases=presets[view]?.phases||(viewTypes[view]?activePha
   projectView=view;$('projectview').value=view;includeRequests=!!preset;includeRemoved=false;$('cslistfilter').value=preset?.list||'all';
   if(view!=='sidewalk'&&scheme==='impact'){scheme='phase';document.querySelectorAll('#scheme button').forEach(b=>{b.classList.toggle('on',b.dataset.s===scheme);b.setAttribute('aria-pressed',String(b.dataset.s===scheme));});}
   setValues(showPhase,phases);setValues(showType,typesFor(view));
-  $('projfilter').value='';$('sortby').value=view==='sidewalk'?'reach':view==='previous'?'previous_cs':'id';
+  $('projfilter').value='';$('sortby').value=view==='sidewalk'?'reach':view==='previous'?'previous_cs':view==='proposed_list'?'proposed_cs':'id';
   setConditionMode(false);applyFilters();zoomShown();
 }
 $('projectview').onchange=()=>resetView($('projectview').value);
@@ -1254,7 +1266,7 @@ redrawList=()=>{
   const items=allFeatures.filter(f=>visible(f.properties)).map(f=>f.properties);
   $('copyshown').disabled=!items.length;
   const metric=sort==='len'?'length_ft':sort==='new'?'gain_first_sidewalk_access':'residences_served';
-  items.sort((a,b)=>sort==='previous_cs'?PSCCosts.compare(a,b,p=>p.previous_cs_number?Number(p.previous_cs_number):null):['cost','actual'].includes(sort)?PSCCosts.compare(a,b,p=>sort==='cost'?costFor(p)?.amount:costData.projects[p.psc_id]?.actual):sort==='id'?a.psc_id.localeCompare(b.psc_id):num(PSCProjectPolicy.sortable(b,metric))-num(PSCProjectPolicy.sortable(a,metric))||a.psc_id.localeCompare(b.psc_id));
+  items.sort((a,b)=>sort==='previous_cs'||sort==='proposed_cs'?PSCCosts.compare(a,b,p=>{const n=sort==='previous_cs'?p.previous_cs_number||p.cs_parts?.[0]:p.proposed_cs_number;return n?csOrder(n):null;}):['cost','actual'].includes(sort)?PSCCosts.compare(a,b,p=>sort==='cost'?costFor(p)?.amount:costData.projects[p.psc_id]?.actual):sort==='id'?a.psc_id.localeCompare(b.psc_id):num(PSCProjectPolicy.sortable(b,metric))-num(PSCProjectPolicy.sortable(a,metric))||a.psc_id.localeCompare(b.psc_id));
   if(projectView==='meeting')items.sort((a,b)=>ordinalOf(a.psc_id)-ordinalOf(b.psc_id));
   $('projcount').textContent=items.length+' '+(items.length===1?'project':'projects');
   $('summaryline').textContent=summaryText(items);
@@ -1267,7 +1279,7 @@ redrawList=()=>{
     empty.append(document.createElement('br'),reset);box.append(empty);return;
   }
   items.forEach(p=>{
-    const id=p.psc_id,[col,phase]=PHASE[phaseOf(p)]||PHASE.Unknown,n=ordinalOf(id);
+    const id=p.psc_id,[col,phase]=PHASE[phaseOf(p)]||PHASE.Proposed,n=ordinalOf(id);
     const open=expanded.has(id);
     const d=document.createElement('article');
     d.className='proj'+(highlighted(id)?' sel':'')+(open?' open':'');
@@ -1293,7 +1305,7 @@ redrawList=()=>{
     if(open){
       const body=document.createElement('div');body.className='body';
       body.innerHTML=`<div class="top"><span class="ph" style="background:${col}">${phase}</span><span class="id">${id}</span></div>`+
-        tbl(projectRows(p)).replace('<table>','<table class="m">')+projectContext(p)+referenceContext(p)+costContext(p)+(phaseOf(p)==='Unknown'&&!isRemoved(p)?'<div class="mt">Next check: confirm current project status with Engineering.</div>':'')+
+        tbl(projectRows(p)).replace('<table>','<table class="m">')+projectContext(p)+referenceContext(p)+costContext(p)+
         `<div class="prov">${esc(TYPE[typeOf(p)][1])}${p.is_intake_request?' \u00b7 Request intake':String(p.trace_method).startsWith('uMap')?' \u00b7 Committee-drawn route':''}</div>`;
       const select=document.createElement('button');select.className='shedbtn';select.textContent='Zoom to it';select.setAttribute('aria-label','Zoom the map to '+p.name);
       select.onclick=e=>{e.stopPropagation();selectProject(id);};body.append(select);
@@ -1355,10 +1367,9 @@ function renderMeetingBar(){
    ranked, scored or starred: which project is worth doing first is the
    committee's judgement, and we hold no number that settles it. */
 const COMPARE_ROWS=[
-  ['Status',p=>(PHASE[phaseOf(p)]||PHASE.Unknown)[1]],
+  ['Status',p=>(PHASE[phaseOf(p)]||PHASE.Proposed)[1]],
   ['Type',p=>TYPE[typeOf(p)][1]],
-  ['Planning list',p=>p.previous_cs_number
-    ?'Complete Streets #'+p.previous_cs_number:planningLabel(p)],
+  ['Planning list',p=>csLabels(p).join(' \u00b7 ')||planningLabel(p)],
   ['Route length',p=>!isSidewalk(p)?null
     :isRough(p)?'Extent needs verification':dist(p.length_ft),
     list=>{const t=totals(list);return t.routes?dist(t.feet):null;}],

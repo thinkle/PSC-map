@@ -5,54 +5,53 @@
       "draft_list_number": "8",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A8",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "8",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous",
-      "status": "Proposed"
+      "status": "Proposed",
+      "proposed_cs_number": "1"
     },
     "PSC-0038": {
       "draft_list_number": "10",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A9",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "10",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "proposed_cs_number": "2"
     },
     "PSC-0018": {
       "draft_list_number": "12",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A10",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "12",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "proposed_cs_number": "3"
     },
     "PSC-0025": {
       "draft_list_number": "13",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A11",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "13",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "proposed_cs_number": "4"
     },
     "PSC-0026": {
       "draft_list_number": "14",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A12",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "14",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous",
-      "status": "Proposed"
+      "status": "Proposed",
+      "proposed_cs_number": "5"
     },
     "PSC-0039": {
       "draft_list_number": "14",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A12",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "14",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous",
@@ -63,63 +62,64 @@
       "draft_list_number": "16",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A14",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "16",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "proposed_cs_number": "7"
     },
     "PSC-0041": {
       "draft_list_number": "17",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A15",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "17",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "status": "Proposed",
+      "proposed_cs_number": "8"
     },
     "PSC-0042": {
       "draft_list_number": "18",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A16",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "18",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "proposed_cs_number": "9"
     },
     "PSC-0002": {
       "draft_list_number": "19",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A17",
       "list_membership": "proposed_addition",
-      "committee_priority": null,
       "planning_group": "proposed_addition",
-      "status": "Proposed"
+      "status": "Proposed",
+      "proposed_cs_number": "10"
     },
     "PSC-0013": {
       "draft_list_number": "20",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A18",
       "list_membership": "proposed_addition",
-      "committee_priority": null,
       "planning_group": "proposed_addition",
       "status": "Proposed",
       "description": "Extend the existing sidewalk from Southgate Road to Craig Circle, using the existing crossing over South Chelmsford Road.",
       "reviewed_limits": "Southgate Road to Craig Circle",
-      "scope_note": "New sidewalk from Southgate Road to Craig Circle."
+      "scope_note": "New sidewalk from Southgate Road to Craig Circle.",
+      "proposed_cs_number": "11"
     },
     "PSC-0003": {
       "draft_list_number": "21",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A19",
       "list_membership": "proposed_addition",
-      "committee_priority": null,
       "planning_group": "proposed_addition",
-      "status": "Proposed"
+      "status": "Proposed",
+      "proposed_cs_number": "12"
     },
     "PSC-0021": {
       "draft_list_number": "21",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A19",
       "list_membership": "proposed_addition",
-      "committee_priority": null,
       "planning_group": "proposed_addition",
-      "status": "Proposed"
+      "status": "Proposed",
+      "proposed_cs_number": "12"
     },
     "PSC-0032": {
       "project_type": "Sidewalk",
@@ -132,8 +132,8 @@
       "draft_list_number": "22",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A20",
       "list_membership": "proposed_addition",
-      "committee_priority": null,
-      "planning_group": "proposed_addition"
+      "planning_group": "proposed_addition",
+      "proposed_cs_number": "13"
     },
     "PSC-0033": {
       "project_type": "Sidewalk",
@@ -145,8 +145,8 @@
       "draft_list_number": "23",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A21",
       "list_membership": "proposed_addition",
-      "committee_priority": null,
-      "planning_group": "proposed_addition"
+      "planning_group": "proposed_addition",
+      "proposed_cs_number": "14"
     },
     "PSC-0034": {
       "project_type": "Sidewalk",
@@ -158,8 +158,8 @@
       "draft_list_number": "24",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A22",
       "list_membership": "proposed_addition",
-      "committee_priority": null,
-      "planning_group": "proposed_addition"
+      "planning_group": "proposed_addition",
+      "proposed_cs_number": "15"
     },
     "PSC-0035": {
       "project_type": "Sidewalk",
@@ -168,14 +168,13 @@
       "draft_list_number": "25",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A23",
       "list_membership": "proposed_addition",
-      "committee_priority": null,
-      "planning_group": "proposed_addition"
+      "planning_group": "proposed_addition",
+      "proposed_cs_number": "16"
     },
     "PSC-0009": {
       "draft_list_number": "1",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A24",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "1",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous"
@@ -184,7 +183,6 @@
       "draft_list_number": "2",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A25",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "2",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous"
@@ -193,7 +191,6 @@
       "draft_list_number": "3",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A26",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "3",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous"
@@ -202,7 +199,6 @@
       "draft_list_number": "4",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A27",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "4",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous"
@@ -211,7 +207,6 @@
       "draft_list_number": "6",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A29",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "6",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous"
@@ -220,16 +215,15 @@
       "draft_list_number": "7",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A30",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "7",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "status": "Completed"
     },
     "PSC-0005": {
       "draft_list_number": "9",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A31",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "9",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous"
@@ -238,7 +232,6 @@
       "draft_list_number": "9",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A31",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "9",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous",
@@ -250,7 +243,6 @@
       "draft_list_number": "11",
       "draft_list_source": "September 2026 engineering working list · CS Prioritization Plan!A32",
       "list_membership": "previous",
-      "committee_priority": null,
       "previous_cs_number": "11",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous"
@@ -259,143 +251,135 @@
       "list_membership": "proposed_addition",
       "draft_list_number": "26",
       "draft_list_source": "Copy of CS Prioritization Plan!A24 · 26 (PSC #38)",
-      "committee_priority": null,
-      "planning_group": "proposed_addition"
+      "planning_group": "proposed_addition",
+      "proposed_cs_number": "17"
     },
     "PSC-0019": {
       "list_membership": "previous",
       "previous_cs_number": "15",
       "previous_cs_source": "Previous town Complete Streets plan · Carlisle Road sidewalk connection",
-      "committee_priority": null,
       "reference_scope_note": "Previous #15 described the broader Carlisle connection. Kyle’s update splits completed and future phases into 15A/15B; those are not new committee priorities.",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "status": "Proposed",
+      "cs_split": {
+        "built": [
+          "15A"
+        ],
+        "open": [
+          "15B"
+        ],
+        "note": "Original #15 extent. 15A (Melissa Dr–Applewood Dr) built; 15B (Applewood Dr–Griffin Rd) open as PSC-0027."
+      }
     },
     "PSC-0004": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Completed"
     },
     "PSC-0006": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Completed"
     },
     "PSC-0014": {
-      "planning_group": "other_psc",
-      "committee_priority": null
+      "planning_group": "other_psc"
     },
     "PSC-0015": {
-      "planning_group": "other_psc",
-      "committee_priority": null
+      "planning_group": "other_psc"
     },
     "PSC-0016": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Proposed"
     },
     "PSC-0017": {
-      "planning_group": "other_psc",
-      "committee_priority": null
+      "planning_group": "other_psc"
     },
     "PSC-0022": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Proposed"
     },
     "PSC-0023": {
-      "planning_group": "other_psc",
-      "committee_priority": null
+      "planning_group": "other_psc"
     },
     "PSC-0024": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Proposed"
     },
     "PSC-0027": {
       "planning_group": "other_psc",
-      "committee_priority": null,
-      "status": "Proposed"
+      "status": "Proposed",
+      "cs_parts": [
+        "15B"
+      ],
+      "cs_parts_source": "Engineering working list: 15B \"Construction of sidewalk along Carlisle Road from Applewood Drive to Griffin Road (5,140 LF)\", open",
+      "proposed_cs_number": "6"
     },
     "PSC-0029": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Proposed"
     },
     "PSC-0030": {
-      "planning_group": "other_psc",
-      "committee_priority": null
+      "planning_group": "other_psc"
     },
     "PSC-0031": {
-      "planning_group": "other_psc",
-      "committee_priority": null
+      "planning_group": "other_psc"
     },
     "PSC-0040": {
       "planning_group": "other_psc",
-      "committee_priority": null
+      "cs_parts": [
+        "5",
+        "15A"
+      ],
+      "cs_parts_source": "Built work covering CS #5 (Western Union driveway to Melissa Dr/Lyberty Way, green in engineering sheet) and #15A (Melissa Dr to Applewood Dr, green). Original #5 has no separate mapped record."
     },
     "PSC-0043": {
-      "planning_group": "other_psc",
-      "committee_priority": null
+      "planning_group": "other_psc"
     },
     "PSC-0044": {
-      "planning_group": "other_psc",
-      "committee_priority": null
+      "planning_group": "other_psc"
     },
     "PSC-0045": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Completed"
     },
     "PSC-0046": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Proposed"
     },
     "PSC-0047": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Proposed"
     },
     "PSC-0048": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Proposed"
     },
     "PSC-0049": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Proposed"
     },
     "PSC-0050": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Proposed"
     },
     "PSC-0051": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Proposed"
     },
     "PSC-0052": {
-      "planning_group": "other_psc",
-      "committee_priority": null
+      "planning_group": "other_psc"
     },
     "PSC-0053": {
       "planning_group": "other_psc",
-      "committee_priority": null,
       "status": "Proposed"
     },
     "PSC-0054": {
       "planning_group": "other_psc",
       "is_intake_request": true,
-      "committee_priority": null,
       "analysis_scope": "mapped_route",
       "scope_note": "Counts and planning cost cover the entire mapped Flagg Road route. This is a planning scenario for the new request."
     },
     "PSC-0055": {
       "planning_group": "other_psc",
       "is_intake_request": true,
-      "committee_priority": null,
       "analysis_scope": "mapped_route",
       "scope_note": "Counts and planning cost cover the entire mapped Pine Ridge Road route. This is a planning scenario for the new request."
     }
@@ -503,5 +487,10 @@
     "NEW-2": "PSC-0055",
     "PSC-0039": "PSC-0026",
     "PSC-0037": "PSC-0005"
+  },
+  "proposed_list": {
+    "status": "Starting point for committee review, not adopted",
+    "seeded_date": "2026-12-04",
+    "basis": "Previous town list in order, dropping items engineering marks completed (green in the October 2026 working sheet), then proposed additions in engineering draft order. A split item carries only its open part (#15 carries 15B, PSC-0027). #16 Concord Road was marked Remove by an earlier committee vote but is back under consideration, so it stays on. Projects that shared a source number share a proposed number. The committee edits the Proposed CS # column in the working sheet; imports update proposed_cs_number."
   }
 }

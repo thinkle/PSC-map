@@ -13,15 +13,18 @@
   }
   function statusOf(p){
     const s=String(p.status||'').trim();
-    if(p.is_candidate||s==='Candidate'||s==='Planned')return 'Proposed';
+    // Anything not yet in design, construction or completed is Proposed.
+    // Complete Streets list membership is a separate field (planning_group).
     if(s==='Design Funded')return 'Design';
-    return ['Proposed','Design','Construction','Completed'].includes(s)?s:'Unknown';
+    return ['Design','Construction','Completed'].includes(s)?s:'Proposed';
   }
   const isRemoved=p=>p.status==='Remove';
   const isSidewalk=p=>['sidewalk','reconstruction'].includes(typeOf(p));
   const isRough=p=>String(p.trace_method||'').startsWith('whole road')&&p.analysis_scope!=='mapped_route';
   const scopeOf=p=>({sidewalk:'sidewalk',reconstruction:'rebuild',crossing:'crossings',intersection:'crossings',calming:'other',other:'other'}[typeOf(p)]);
-  const comparable=p=>typeOf(p)==='sidewalk'&&!isRough(p)&&!p.needs_location&&(!p.is_candidate||p.analysis_scope==='mapped_route')&&!['Completed','Remove'].includes(p.status);
+  const comparable=p=>typeOf(p)==='sidewalk'&&!isRough(p)&&!p.needs_location&&(!p.is_candidate||p.analysis_scope==='mapped_route')&&!['Completed','Remove'].includes(p.status)
+    // A split original list item overlaps its own open part; rank the part.
+    &&!p.cs_split;
   function metric(p,key){
     if(!comparable(p))return null;
     const value=p[key];
