@@ -3370,7 +3370,10 @@
     "residential_properties": 133,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 23,
+    "connecting_homes": 115,
+    "fronting_properties": 24
    },
    "geometry": {
     "type": "LineString",
@@ -7128,7 +7131,10 @@
     "residential_properties": 163,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 40,
+    "connecting_homes": 433,
+    "fronting_properties": 40
    },
    "geometry": {
     "type": "LineString",
@@ -10353,7 +10359,10 @@
     "residential_properties": 98,
     "estimated_units_included": 1,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 10,
+    "connecting_homes": 101,
+    "fronting_properties": 11
    },
    "geometry": {
     "type": "LineString",
@@ -13144,7 +13153,10 @@
     "residential_properties": 92,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 18,
+    "connecting_homes": 84,
+    "fronting_properties": 22
    },
    "geometry": {
     "type": "LineString",
@@ -14755,7 +14767,10 @@
     "residential_properties": 20,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 1,
+    "connecting_homes": 20,
+    "fronting_properties": 4
    },
    "geometry": {
     "type": "LineString",
@@ -17870,7 +17885,10 @@
     "residential_properties": 88,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 26,
+    "connecting_homes": 161,
+    "fronting_properties": 21
    },
    "geometry": {
     "type": "LineString",
@@ -20143,7 +20161,10 @@
     "residential_properties": 70,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 1,
+    "connecting_homes": 170,
+    "fronting_properties": 6
    },
    "geometry": {
     "type": "LineString",
@@ -24489,7 +24510,10 @@
     "residential_properties": 163,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 33,
+    "connecting_homes": 149,
+    "fronting_properties": 33
    },
    "geometry": {
     "type": "LineString",
@@ -28399,7 +28423,10 @@
     "residential_properties": 103,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 32,
+    "connecting_homes": 87,
+    "fronting_properties": 22
    },
    "geometry": {
     "type": "LineString",
@@ -31880,7 +31907,10 @@
     "residential_properties": 266,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 31,
+    "connecting_homes": 241,
+    "fronting_properties": 31
    },
    "geometry": {
     "type": "LineString",
@@ -34030,7 +34060,10 @@
     "residential_properties": 75,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 11,
+    "connecting_homes": 69,
+    "fronting_properties": 10
    },
    "geometry": {
     "type": "LineString",
@@ -35916,7 +35949,10 @@
     "residential_properties": 35,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 46,
+    "connecting_homes": 84,
+    "fronting_properties": 6
    },
    "geometry": {
     "type": "LineString",
@@ -38572,7 +38608,10 @@
     "residential_properties": 155,
     "estimated_units_included": 38,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 23,
+    "connecting_homes": 151,
+    "fronting_properties": 25
    },
    "geometry": {
     "type": "LineString",
@@ -47611,7 +47650,10 @@
     "residential_properties": 826,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 161,
+    "connecting_homes": 742,
+    "fronting_properties": 174
    },
    "geometry": {
     "type": "MultiLineString",
@@ -51453,7 +51495,10 @@
     "residential_properties": 51,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 452,
+    "connecting_homes": 31,
+    "fronting_properties": 30
    },
    "geometry": {
     "type": "LineString",
@@ -53979,7 +54024,10 @@
     "residential_properties": 75,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 4,
+    "connecting_homes": 74,
+    "fronting_properties": 7
    },
    "geometry": {
     "type": "LineString",
@@ -60978,7 +61026,10 @@
     "residential_properties": 216,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 79,
+    "connecting_homes": 214,
+    "fronting_properties": 65
    },
    "geometry": {
     "type": "LineString",
@@ -62968,7 +63019,10 @@
     "residential_properties": 63,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 6,
+    "connecting_homes": 62,
+    "fronting_properties": 6
    },
    "geometry": {
     "type": "LineString",
@@ -68238,7 +68292,10 @@
     "residential_properties": 145,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 70,
+    "connecting_homes": 105,
+    "fronting_properties": 56
    },
    "geometry": {
     "type": "LineString",
@@ -70860,7 +70917,10 @@
     "residential_properties": 11,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 0,
+    "connecting_homes": 622,
+    "fronting_properties": 7
    },
    "geometry": {
     "type": "LineString",
@@ -75250,7 +75310,10 @@
     "residential_properties": 163,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 33,
+    "connecting_homes": 149,
+    "fronting_properties": 33
    },
    "geometry": {
     "type": "LineString",
@@ -79639,7 +79702,10 @@
     "residential_properties": 134,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 26,
+    "connecting_homes": 125,
+    "fronting_properties": 27
    },
    "geometry": {
     "type": "LineString",
@@ -84101,7 +84167,10 @@
     "residential_properties": 127,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 24,
+    "connecting_homes": 275,
+    "fronting_properties": 29
    },
    "geometry": {
     "type": "LineString",
@@ -90506,7 +90575,10 @@
     "residential_properties": 204,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 47,
+    "connecting_homes": 161,
+    "fronting_properties": 56
    },
    "geometry": {
     "type": "LineString",
@@ -98236,7 +98308,10 @@
     "residential_properties": 59,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 57,
+    "connecting_homes": 167,
+    "fronting_properties": 44
    },
    "geometry": {
     "type": "LineString",
@@ -101186,7 +101261,10 @@
     "residential_properties": 59,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 10,
+    "connecting_homes": 49,
+    "fronting_properties": 14
    },
    "geometry": {
     "type": "LineString",
@@ -106549,7 +106627,10 @@
     "residential_properties": 146,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 44,
+    "connecting_homes": 133,
+    "fronting_properties": 50
    },
    "geometry": {
     "type": "LineString",
@@ -109460,7 +109541,10 @@
     "residential_properties": 70,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 31,
+    "connecting_homes": 64,
+    "fronting_properties": 16
    },
    "geometry": {
     "type": "LineString",
@@ -114161,7 +114245,10 @@
     "residential_properties": 122,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 56,
+    "connecting_homes": 140,
+    "fronting_properties": 39
    },
    "geometry": {
     "type": "LineString",
@@ -121895,7 +121982,10 @@
     "residential_properties": 239,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 180,
+    "connecting_homes": 223,
+    "fronting_properties": 65
    },
    "geometry": {
     "type": "LineString",
@@ -125428,7 +125518,10 @@
     "residential_properties": 106,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 31,
+    "connecting_homes": 183,
+    "fronting_properties": 23
    },
    "geometry": {
     "type": "LineString",
@@ -128387,7 +128480,10 @@
     "residential_properties": 52,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 9,
+    "connecting_homes": 44,
+    "fronting_properties": 11
    },
    "geometry": {
     "type": "LineString",
@@ -133112,7 +133208,10 @@
     "residential_properties": 116,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 26,
+    "connecting_homes": 204,
+    "fronting_properties": 32
    },
    "geometry": {
     "type": "LineString",
@@ -138707,7 +138806,10 @@
     "residential_properties": 218,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 136,
+    "connecting_homes": 204,
+    "fronting_properties": 52
    },
    "geometry": {
     "type": "LineString",
@@ -141569,7 +141671,10 @@
     "residential_properties": 63,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 98,
+    "connecting_homes": 65,
+    "fronting_properties": 12
    },
    "geometry": {
     "type": "LineString",
@@ -144109,7 +144214,10 @@
     "residential_properties": 57,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 9,
+    "connecting_homes": 49,
+    "fronting_properties": 10
    },
    "geometry": {
     "type": "LineString",
@@ -147314,7 +147422,10 @@
     "residential_properties": 98,
     "estimated_units_included": 1,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 10,
+    "connecting_homes": 101,
+    "fronting_properties": 11
    },
    "geometry": {
     "type": "LineString",
@@ -149542,7 +149653,10 @@
     "residential_properties": 77,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 9,
+    "connecting_homes": 70,
+    "fronting_properties": 10
    },
    "geometry": {
     "type": "LineString",
@@ -152240,7 +152354,10 @@
     "residential_properties": 59,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 10,
+    "connecting_homes": 49,
+    "fronting_properties": 14
    },
    "geometry": {
     "type": "LineString",
@@ -155988,7 +156105,10 @@
     "residential_properties": 57,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 40,
+    "connecting_homes": 43,
+    "fronting_properties": 28
    },
    "geometry": {
     "type": "LineString",
@@ -158006,7 +158126,10 @@
     "residential_properties": 163,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 6,
+    "connecting_homes": 172,
+    "fronting_properties": 11
    },
    "geometry": {
     "type": "LineString",
@@ -160025,7 +160148,10 @@
     "residential_properties": 40,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 3,
+    "connecting_homes": 39,
+    "fronting_properties": 4
    },
    "geometry": {
     "type": "LineString",
@@ -164366,7 +164492,10 @@
     "residential_properties": 98,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 20,
+    "connecting_homes": 81,
+    "fronting_properties": 25
    },
    "geometry": {
     "type": "LineString",
@@ -166228,7 +166357,10 @@
     "residential_properties": 43,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 3,
+    "connecting_homes": 214,
+    "fronting_properties": 5
    },
    "geometry": {
     "type": "LineString",
@@ -168681,7 +168813,10 @@
     "residential_properties": 58,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 5,
+    "connecting_homes": 98,
+    "fronting_properties": 8
    },
    "geometry": {
     "type": "LineString",
@@ -188498,7 +188633,10 @@
     "residential_properties": 506,
     "estimated_units_included": 57,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 273,
+    "connecting_homes": 366,
+    "fronting_properties": 219
    },
    "geometry": {
     "type": "LineString",
@@ -190594,7 +190732,10 @@
     "residential_properties": 17,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 2,
+    "connecting_homes": 46,
+    "fronting_properties": 6
    },
    "geometry": {
     "type": "LineString",
@@ -192520,7 +192661,10 @@
     "residential_properties": 159,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 135,
+    "connecting_homes": 375,
+    "fronting_properties": 7
    },
    "geometry": {
     "type": "LineString",
@@ -194597,7 +194741,10 @@
     "residential_properties": 34,
     "estimated_units_included": 6,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 2,
+    "connecting_homes": 32,
+    "fronting_properties": 4
    },
    "geometry": {
     "type": "LineString",
@@ -196706,7 +196853,10 @@
     "residential_properties": 50,
     "estimated_units_included": 1,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 4,
+    "connecting_homes": 51,
+    "fronting_properties": 4
    },
    "geometry": {
     "type": "LineString",
@@ -198562,7 +198712,10 @@
     "residential_properties": 13,
     "estimated_units_included": 0,
     "distance_ft": 1320,
-    "distance_model": "street_distance"
+    "distance_model": "street_distance",
+    "fronting_homes": 1,
+    "connecting_homes": 119,
+    "fronting_properties": 7
    },
    "geometry": {
     "type": "LineString",

@@ -404,8 +404,12 @@
       <b>Nearby homes</b> &mdash; assessor homes within a &frac14;-mile (1,320 ft) walk
       along mapped streets. Measured to the property edge; entrances are not mapped.
       Condo and apartment homes group at one marker.<br><br>
-      <b>Without sidewalk access</b> &mdash; those not within the same distance of an
-      existing sidewalk.<br><br>
+      <b>Fronting</b> &mdash; nearby homes whose lot edge is within 60 ft of the route:
+      the sidewalk goes past their door. <b>Connecting</b> &mdash; the rest, who reach it
+      along a side street. Both gain a sidewalk route they did not have.<br><br>
+      <b>Properties along the route</b> &mdash; lots of any use touching the route; more
+      owners usually means a harder project to build. One apartment complex is one
+      property but many homes.<br><br>
       <b>Already has sidewalk</b> &mdash; how much of <em>this route</em> already has
       sidewalk beside it.<br><br>
       Counts are assessor dwelling units and measure proximity, not benefit or users.
@@ -435,7 +439,8 @@
   <div id="resultbar"><span><span id="projcount" role="status"></span><button id="btnnumbers">What these mean</button><button id="btnsummary" aria-expanded="false">Totals</button></span>
     <select aria-label="Sort projects" id="sortby" title="Sort the list">
       <option value="reach">Most residences</option>
-      <option value="new">Most without access nearby</option>
+      <option value="connect">Most homes connecting</option>
+      <option value="front">Most properties along the route</option>
       <option value="len">Longest</option>
       <option value="previous_cs">Current Complete Streets order</option><option value="proposed_cs">Proposed Complete Streets order</option><option value="cost">Lowest estimated cost</option><option value="actual">Lowest verified final cost</option><option value="id">By ID</option>
     </select>
@@ -677,7 +682,6 @@ const candLines=(candidates.features||[]).filter(f=>f.properties.role==='candida
     psc_id:f.properties.psc_id, status:'Proposed',
     project_type:f.properties.project_type||'Sidewalk',
     residences_served:f.properties.dwelling_units,
-    gain_first_sidewalk_access:f.properties.new_units_served,
     trace_method:f.properties.trace_method||'whole road',...metadata.projects[f.properties.psc_id]}}));
 const allFeatures=tracedLines.concat(candLines).filter(f=>!f.properties.alias_of);
 
@@ -962,7 +966,7 @@ function projectRows(p){
   if(isRemoved(p))refs.push(['Inventory','Removed from consideration']);
   if(!isSidewalk(p))return refs.concat( [['Project type',TYPE[typeOf(p)][1]],['Location','Approximate reference point'],...costRows(p)]);
   const rows=refs.concat([['Route length',isRough(p)?'Extent needs verification':distBoth(p.length_ft)]]);
-  if(comparable(p))rows.push(['Nearby homes (¼-mile walk)',fmt(metric(p,'residences_served'))],['Mapped property locations',fmt(p.residential_properties)],['Nearby homes without sidewalk access',fmt(metric(p,'gain_first_sidewalk_access'))]);
+  if(comparable(p))rows.push(['Nearby homes (¼-mile walk)',fmt(metric(p,'residences_served'))],['Mapped property locations',fmt(p.residential_properties)],['Homes fronting the new sidewalk',fmt(metric(p,'fronting_homes'))],['Homes connecting within the walk',fmt(metric(p,'connecting_homes'))],['Properties along the route (any use)',fmt(metric(p,'fronting_properties'))]);
   if(!isRough(p)&&p.existing_sidewalk_pct!=null)rows.push(['Route already beside a sidewalk',p.existing_sidewalk_pct+'%']);
   return rows.concat(costRows(p));
 }
@@ -1270,13 +1274,13 @@ redrawList=()=>{
   const numericAllowed=projectView==='sidewalk'||(projectView==='meeting'&&[...meetingIds].every(id=>typeOf(allFeatures.find(f=>f.properties.psc_id===id).properties)==='sidewalk'));
   document.querySelector('#scheme [data-s="impact"]').disabled=!numericAllowed;
   document.querySelector('#sortby option[value="actual"]').textContent=Object.values(costData.projects).some(r=>r.actual!=null)?'Lowest verified final cost':'Final costs — awaiting records';
-  document.querySelectorAll('#sortby option').forEach(o=>{o.disabled=o.value==='actual'?!Object.values(costData.projects).some(r=>r.actual!=null):['reach','new'].includes(o.value)?!numericAllowed:o.value==='len'&&!['sidewalk','rebuild'].includes(projectView);});
-  if(!numericAllowed&&['reach','new'].includes($('sortby').value))$('sortby').value='id';
+  document.querySelectorAll('#sortby option').forEach(o=>{o.disabled=o.value==='actual'?!Object.values(costData.projects).some(r=>r.actual!=null):['reach','connect','front'].includes(o.value)?!numericAllowed:o.value==='len'&&!['sidewalk','rebuild'].includes(projectView);});
+  if(!numericAllowed&&['reach','connect','front'].includes($('sortby').value))$('sortby').value='id';
   $('viewnote').textContent=projectView==='requests'?'Projects recorded through request intake.':projectView==='meeting'?'Numbered on the map in the order you picked them.':'';
   const scroll=box.scrollTop,sort=$('sortby').value;
   const items=allFeatures.filter(f=>visible(f.properties)).map(f=>f.properties);
   $('copyshown').disabled=!items.length;
-  const metric=sort==='len'?'length_ft':sort==='new'?'gain_first_sidewalk_access':'residences_served';
+  const metric=sort==='len'?'length_ft':sort==='connect'?'connecting_homes':sort==='front'?'fronting_properties':'residences_served';
   items.sort((a,b)=>sort==='previous_cs'||sort==='proposed_cs'?PSCCosts.compare(a,b,p=>{const n=sort==='previous_cs'?p.previous_cs_number||p.cs_parts?.[0]:p.proposed_cs_number;return n?csOrder(n):null;}):['cost','actual'].includes(sort)?PSCCosts.compare(a,b,p=>sort==='cost'?costFor(p)?.amount:costData.projects[p.psc_id]?.actual):sort==='id'?a.psc_id.localeCompare(b.psc_id):num(PSCProjectPolicy.sortable(b,metric))-num(PSCProjectPolicy.sortable(a,metric))||a.psc_id.localeCompare(b.psc_id));
   if(projectView==='meeting')items.sort((a,b)=>ordinalOf(a.psc_id)-ordinalOf(b.psc_id));
   $('projcount').textContent=items.length+' '+(items.length===1?'project':'projects');
@@ -1386,8 +1390,12 @@ const COMPARE_ROWS=[
     list=>{const t=totals(list);return t.routes?dist(t.feet):null;}],
   ['Nearby homes (\u00bc-mile walk)',p=>comparable(p)
     ?fmt(metric(p,'residences_served')):null],
-  ['Nearby homes without sidewalk access',p=>comparable(p)
-    ?fmt(metric(p,'gain_first_sidewalk_access')):null],
+  ['Homes fronting the new sidewalk',p=>comparable(p)
+    ?fmt(metric(p,'fronting_homes')):null],
+  ['Homes connecting within the walk',p=>comparable(p)
+    ?fmt(metric(p,'connecting_homes')):null],
+  ['Properties along the route (any use)',p=>comparable(p)
+    ?fmt(metric(p,'fronting_properties')):null],
   ['Route already beside a sidewalk',p=>!isRough(p)&&p.existing_sidewalk_pct!=null
     ?p.existing_sidewalk_pct+'%':null],
   ['Estimated cost',p=>{const c=costFor(p);return c?money(c.amount):null;},
