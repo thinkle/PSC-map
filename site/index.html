@@ -914,8 +914,8 @@ function costContext(p){
       parts.push(terms.join(' + ')+' = '+money(r.estimate)+'.');
     }
     if(r.scope_mismatch)parts.push('Quote covers Blanchard–Main, rather than the short mapped link.');
-    else if(p.psc_id==='PSC-0032')parts.push('Includes Patten sidewalk improvements and WA crossings.');
-    else if(p.psc_id==='PSC-0018')parts.push('Shelly–BFRT scope; Sleigh extension not included.');
+    else if(p.psc_id==='PSC-048')parts.push('Includes Patten sidewalk improvements and WA crossings.');
+    else if(p.psc_id==='PSC-012')parts.push('Shelly–BFRT scope; Sleigh extension not included.');
     if(r.unit_note)parts.push(esc(r.unit_note));
     else if(r.length_warning&&!r.scope_mismatch)parts.push('Source and mapped lengths differ; verify extent.');
     if(r.shared_project_ids?.length>1)parts.push('Same estimate as '+r.shared_project_ids.filter(id=>id!==p.psc_id).map(esc).join(', ')+'.');

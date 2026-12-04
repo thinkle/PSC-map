@@ -18,7 +18,7 @@
     "warning": "Quantities appear to mix feet and meters; no uniform per-foot rate is established."
   },
   "projects": {
-    "PSC-0005": {
+    "PSC-009": {
       "estimate": 300000.0,
       "source": "PSC source spreadsheet \u00b7 Sidewalk row 7",
       "estimate_date": null,
@@ -26,7 +26,7 @@
       "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
       "actual": null
     },
-    "PSC-0007": {
+    "PSC-003": {
       "estimate": 75000.0,
       "source": "PSC source spreadsheet \u00b7 Sidewalk row 9",
       "estimate_date": null,
@@ -34,7 +34,7 @@
       "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
       "actual": null
     },
-    "PSC-0008": {
+    "PSC-004": {
       "estimate": 125000.0,
       "source": "PSC source spreadsheet \u00b7 Sidewalk row 10",
       "estimate_date": null,
@@ -42,7 +42,7 @@
       "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
       "actual": null
     },
-    "PSC-0009": {
+    "PSC-001": {
       "estimate": 225000.0,
       "source": "PSC source spreadsheet \u00b7 Sidewalk row 11",
       "estimate_date": null,
@@ -50,7 +50,7 @@
       "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
       "actual": null
     },
-    "PSC-0010": {
+    "PSC-002": {
       "estimate": 300000.0,
       "source": "PSC source spreadsheet \u00b7 Sidewalk row 13",
       "estimate_date": null,
@@ -58,7 +58,7 @@
       "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
       "actual": null
     },
-    "PSC-0011": {
+    "PSC-006": {
       "estimate": 525000.0,
       "source": "PSC source spreadsheet \u00b7 Sidewalk row 14",
       "estimate_date": null,
@@ -74,7 +74,7 @@
         }
       ]
     },
-    "PSC-0012": {
+    "PSC-011": {
       "estimate": 225000.0,
       "source": "PSC source spreadsheet \u00b7 Sidewalk row 15",
       "estimate_date": null,
@@ -82,7 +82,7 @@
       "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
       "actual": null
     },
-    "PSC-0018": {
+    "PSC-012": {
       "estimate": 236000,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R10",
@@ -103,7 +103,7 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R10",
       "shared_project_ids": [
-        "PSC-0018"
+        "PSC-012"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula. Quote is Shelly Lane to BFRT; the later proposed Sleigh Road extension is not priced here.",
       "length_warning": "Source length: 590 LF; mapped route: 2,035 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
@@ -120,7 +120,7 @@
         }
       ]
     },
-    "PSC-0019": {
+    "PSC-015": {
       "estimate": 1125000.0,
       "source": "PSC source spreadsheet \u00b7 Sidewalk row 23",
       "estimate_date": null,
@@ -128,7 +128,7 @@
       "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
       "actual": null
     },
-    "PSC-0020": {
+    "PSC-016": {
       "estimate": 200000.0,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R14",
@@ -142,7 +142,7 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R14",
       "shared_project_ids": [
-        "PSC-0020"
+        "PSC-016"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "actual": null,
@@ -157,7 +157,7 @@
         }
       ]
     },
-    "PSC-0025": {
+    "PSC-013": {
       "estimate": 875000.0,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R11",
@@ -171,7 +171,7 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R11",
       "shared_project_ids": [
-        "PSC-0025"
+        "PSC-013"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "actual": null,
@@ -186,7 +186,7 @@
         }
       ]
     },
-    "PSC-0026": {
+    "PSC-014": {
       "estimate": 250000.0,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R12",
@@ -200,8 +200,8 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R12",
       "shared_project_ids": [
-        "PSC-0026",
-        "PSC-0039"
+        "PSC-014",
+        "PSC-014X"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "actual": null,
@@ -216,7 +216,7 @@
         }
       ]
     },
-    "PSC-0028": {
+    "PSC-007": {
       "estimate": 500000.0,
       "source": "PSC source spreadsheet \u00b7 Sidewalk row 32",
       "estimate_date": null,
@@ -224,7 +224,7 @@
       "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
       "actual": null
     },
-    "PSC-0036": {
+    "PSC-008": {
       "estimate": 500000.0,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R8",
@@ -238,7 +238,7 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R8",
       "shared_project_ids": [
-        "PSC-0036"
+        "PSC-008"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "actual": null,
@@ -253,7 +253,7 @@
         }
       ]
     },
-    "PSC-0037": {
+    "PSC-009X": {
       "estimate": 300000.0,
       "source": "PSC source spreadsheet \u00b7 Non-Sidewalk row 6",
       "estimate_date": null,
@@ -261,7 +261,7 @@
       "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
       "actual": null
     },
-    "PSC-0038": {
+    "PSC-010": {
       "estimate": 250000.0,
       "source": "PSC source spreadsheet \u00b7 Non-Sidewalk row 7",
       "estimate_date": null,
@@ -269,7 +269,7 @@
       "notes": "Historical source-sheet estimate; date and current scope not verified. Includes the scope described in the source, which may include crossings or road work.",
       "actual": null
     },
-    "PSC-0039": {
+    "PSC-014X": {
       "estimate": 250000.0,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R12",
@@ -283,8 +283,8 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R12",
       "shared_project_ids": [
-        "PSC-0026",
-        "PSC-0039"
+        "PSC-014",
+        "PSC-014X"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "actual": null,
@@ -299,7 +299,7 @@
         }
       ]
     },
-    "PSC-0041": {
+    "PSC-017": {
       "estimate": 75000.0,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R15",
@@ -313,7 +313,7 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R15",
       "shared_project_ids": [
-        "PSC-0041"
+        "PSC-017"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "actual": null,
@@ -328,7 +328,7 @@
         }
       ]
     },
-    "PSC-0042": {
+    "PSC-018": {
       "estimate": 60000.0,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R16",
@@ -342,7 +342,7 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R16",
       "shared_project_ids": [
-        "PSC-0042"
+        "PSC-018"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "actual": null,
@@ -357,7 +357,7 @@
         }
       ]
     },
-    "PSC-0002": {
+    "PSC-037": {
       "estimate": 2110000,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R17",
@@ -378,14 +378,14 @@
       "additional_allowance": 1500000,
       "shared_estimate_key": "kf-2026-R17",
       "shared_project_ids": [
-        "PSC-0002"
+        "PSC-037"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "length_warning": "Source length: 1,525 LF; mapped route: 1,164 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
       "unit_note": "Source quantity does not closely match the mapped extent.",
       "actual": null
     },
-    "PSC-0013": {
+    "PSC-032": {
       "estimate": 200000,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R18",
@@ -406,12 +406,12 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R18",
       "shared_project_ids": [
-        "PSC-0013"
+        "PSC-032"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "actual": null
     },
-    "PSC-0003": {
+    "PSC-023": {
       "estimate": 2974000,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R19",
@@ -432,13 +432,13 @@
       "additional_allowance": 1500000,
       "shared_estimate_key": "kf-2026-R19",
       "shared_project_ids": [
-        "PSC-0003",
-        "PSC-0021"
+        "PSC-023",
+        "PSC-023B"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "actual": null
     },
-    "PSC-0021": {
+    "PSC-023B": {
       "estimate": 2974000,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R19",
@@ -459,13 +459,13 @@
       "additional_allowance": 1500000,
       "shared_estimate_key": "kf-2026-R19",
       "shared_project_ids": [
-        "PSC-0003",
-        "PSC-0021"
+        "PSC-023",
+        "PSC-023B"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "actual": null
     },
-    "PSC-0032": {
+    "PSC-048": {
       "estimate": 998000,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R20",
@@ -492,12 +492,12 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R20",
       "shared_project_ids": [
-        "PSC-0032"
+        "PSC-048"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula. Bundled scope includes 1,065 LF new sidewalk and 2,860 LF improvements/crossings; not just the mapped Cold Spring line. Overlaps other WA/Patten estimates.",
       "actual": null
     },
-    "PSC-0033": {
+    "PSC-049": {
       "estimate": 1026000,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R21",
@@ -518,14 +518,14 @@
       "additional_allowance": 500000,
       "shared_estimate_key": "kf-2026-R21",
       "shared_project_ids": [
-        "PSC-0033"
+        "PSC-049"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "length_warning": "Source length: 1,315 LF; mapped route: 4,353 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
       "unit_note": "Sheet labels LF; quantity resembles a meter measurement.",
       "actual": null
     },
-    "PSC-0034": {
+    "PSC-050": {
       "estimate": 620000,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R22",
@@ -546,14 +546,14 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R22",
       "shared_project_ids": [
-        "PSC-0034"
+        "PSC-050"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula.",
       "length_warning": "Source length: 1,550 LF; mapped route: 5,121 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
       "unit_note": "Sheet labels LF; quantity resembles a meter measurement.",
       "actual": null
     },
-    "PSC-0035": {
+    "PSC-051": {
       "estimate": 440000,
       "source_kind": "engineering",
       "source": "Complete Streets \u00b7 kf edits September 2026 \u00b7 CS Prioritization Plan!R23",
@@ -574,7 +574,7 @@
       "additional_allowance": 0,
       "shared_estimate_key": "kf-2026-R23",
       "shared_project_ids": [
-        "PSC-0035"
+        "PSC-051"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula. The map was narrowed by the chair to 11\u201317 Graniteville Road (367 ft); the quote covers Blanchard Lane to Main Street (1,100 LF as stated). This is a wider-scope reference, not the cost of the short mapped link.",
       "length_warning": "Source length: 1,100 LF; mapped route: 367 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",

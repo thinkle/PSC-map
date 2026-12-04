@@ -1,6 +1,6 @@
 /* Stable, shareable project sets. Tolerate duplicates and malformed input. */
 (function(root){
-  const valid=id=>/^(PSC-\d{4}|NEW-\d+)$/.test(id);
+  const valid=id=>/^(PSC-\d{3}[A-Z]?|NEW-\d+)$/.test(id);
   function parse(hash,known,aliases={}){
     const allowed=known?new Set(known):null,out=[];
     for(const value of String(hash||'').replace(/^#/,'').split(/[&,]/)){
