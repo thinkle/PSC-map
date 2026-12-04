@@ -1213,7 +1213,7 @@ function quick(label,fn){const b=document.createElement('button');b.className='m
 function resetView(view,phases=presets[view]?.phases||(viewTypes[view]?activePhases():phasesPresent)){
   const preset=presets[view];
   selectedId=null;if(view!=='meeting')clearProjectLink();map.closePopup();
-  projectView=view;$('projectview').value=view;includeRequests=!!preset;includeRemoved=false;$('cslistfilter').value=preset?.list||'all';
+  projectView=view;$('projectview').value=view;includeRequests=true;includeRemoved=false;$('cslistfilter').value=preset?.list||'all';
   if(view!=='sidewalk'&&scheme==='impact'){scheme='phase';document.querySelectorAll('#scheme button').forEach(b=>{b.classList.toggle('on',b.dataset.s===scheme);b.setAttribute('aria-pressed',String(b.dataset.s===scheme));});}
   setValues(showPhase,phases);setValues(showType,typesFor(view));
   $('projfilter').value='';$('sortby').value=view==='sidewalk'?'reach':view==='previous'?'previous_cs':view==='proposed_list'?'proposed_cs':'id';
