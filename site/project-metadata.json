@@ -27,7 +27,9 @@
       "previous_cs_number": "12",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
       "planning_group": "previous",
-      "proposed_cs_number": "3"
+      "proposed_cs_number": "3",
+      "reviewed_limits": "Shelly Ln north to the Bruce Freeman Rail Trail crossing (near 45 Acton Rd)",
+      "scope_note": "Accessible sidewalk link from Shelly Ln to the BFRT crossing, replacing today's informal foot path. Matches Engineering's 590 LF quote."
     },
     "PSC-013": {
       "draft_list_number": "13",
@@ -246,7 +248,9 @@
       "list_membership": "previous",
       "previous_cs_number": "11",
       "previous_cs_source": "Previous town Complete Streets plan · 18-project list (PDF supplied by the chair)",
-      "planning_group": "previous"
+      "planning_group": "previous",
+      "reviewed_limits": "Vose Hill Rd to the Bruce Freeman Rail Trail crossing (near 45 Acton Rd)",
+      "scope_note": "Built from Vose Hill Rd south to the BFRT crossing only; it does not reach Shelly Ln. Shelly Ln connects to the trail by an informal, non-accessible foot path; the accessible link is CS #12 (PSC-012)."
     },
     "PSC-038": {
       "list_membership": "proposed_addition",

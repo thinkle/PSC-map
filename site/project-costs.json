@@ -106,8 +106,6 @@
         "PSC-012"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula. Quote is Shelly Lane to BFRT; the later proposed Sleigh Road extension is not priced here.",
-      "length_warning": "Source length: 590 LF; mapped route: 2,035 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
-      "unit_note": "Sheet labels LF; quantity resembles a meter measurement.",
       "actual": null,
       "prior_estimates": [
         {
@@ -577,7 +575,6 @@
         "PSC-051"
       ],
       "notes": "Engineering planning estimate from the September 2026 Complete Streets workbook. Source lengths and total retained; not recalculated from map geometry. Additional allowances are not itemized by purpose in the formula. The map was narrowed by the chair to 11\u201317 Graniteville Road (367 ft); the quote covers Blanchard Lane to Main Street (1,100 LF as stated). This is a wider-scope reference, not the cost of the short mapped link.",
-      "length_warning": "Source length: 1,100 LF; mapped route: 367 ft. Lengths differ by more than 20%; confirm units and project scope. Source estimate retained unchanged.",
       "scope_mismatch": true,
       "actual": null
     }
