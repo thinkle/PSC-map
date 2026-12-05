@@ -366,7 +366,8 @@
       "status": "Proposed"
     },
     "PSC-045": {
-      "planning_group": "other_psc"
+      "planning_group": "other_psc",
+      "scope_note": "A full Nutting Rd sidewalk (Plain to Rt 40) faces a hill and the cemetery near Nutting & Depot, plus the old trolley line bridge footings on Nutting: likely prohibitively expensive, and not on the Complete Streets list. The Plain Rd end is easier and partly started."
     },
     "PSC-020": {
       "planning_group": "other_psc",
@@ -390,7 +391,8 @@
     },
     "PSC-030": {
       "planning_group": "other_psc",
-      "status": "Proposed"
+      "status": "Proposed",
+      "scope_note": "On the list because we hoped the Wemberly Place development would pay for a sidewalk design from Wemberly Place to Nutting & Depot. That design never happened, so there is no Nutting Rd plan; the mapped extent is a whole-road guess."
     },
     "PSC-043": {
       "planning_group": "other_psc"
@@ -430,7 +432,8 @@
     },
     "PSC-033": {
       "planning_group": "other_psc",
-      "status": "Proposed"
+      "status": "Proposed",
+      "scope_note": "A marked, signed crossing would need an ADA-compliant crossing first, and the trail is on power company land, so a crossing here looks unlikely for now."
     },
     "PSC-034": {
       "planning_group": "other_psc",
@@ -441,7 +444,8 @@
       "status": "Proposed"
     },
     "PSC-041": {
-      "planning_group": "other_psc"
+      "planning_group": "other_psc",
+      "status": "Completed"
     },
     "PSC-042": {
       "planning_group": "other_psc",
